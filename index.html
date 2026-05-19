@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>KKA SMAN 9 Makassar</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+body{
+    font-family:'Inter',sans-serif;
+    background: linear-gradient(-45deg,#eff6ff,#ffffff,#f5f3ff,#ecfeff);
+    background-size: 400% 400%;
+    animation: gradientBG 12s ease infinite;
+}
+
+@keyframes gradientBG{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+.animate-fade-in{
+    animation:fadeIn .6s ease-in-out;
+}
+
+@keyframes fadeIn{
+    from{opacity:0;transform:translateY(-10px);}
+    to{opacity:1;transform:translateY(0);}
+}
+
+.active{
+    color:#2563eb;
+    font-weight:600;
+}
+</style>
+
+</head>
+
+<body class="flex flex-col min-h-screen">
+
+<!-- HEADER -->
+<header class="bg-white/80 backdrop-blur-md shadow-md sticky top-0 z-50 border-b">
+
+<div class="px-6 md:px-16 py-3 flex justify-between items-center">
+
+    <div class="flex items-center gap-3 animate-fade-in">
+        <img src="https://www.dbl.id/uploads/school/26433/775-SMAN_9_MAKASSAR.png"
+        class="w-11 h-11 object-contain">
+        <h1 class="font-bold text-lg md:text-xl text-blue-600">
+            KKA SMAN 9 MAKASSAR
+        </h1>
+    </div>
+
+    <nav class="flex gap-6 text-sm md:text-base font-medium">
+        <a href="#" onclick="loadPage('beranda.html','beranda'); return false;" class="active">Beranda</a>
+        <a href="#" onclick="loadPage('kelas.html','kelas'); return false;">Kelas</a>
+        <a href="#" onclick="loadPage('simulator.html','simulator'); return false;">Simulator</a>
+
+    </nav>
+
+</div>
+
+</header>
+
+<!-- CONTENT -->
+<main id="content" class="flex-grow"></main>
+
+<!-- FOOTER -->
+<footer class="bg-white border-t mt-10">
+<div class="px-6 md:px-16 py-4 text-center text-sm text-gray-500">
+    © 2026 SMAN 9 MAKASSAR — AMSP PTIK UNM 2026
+</div>
+</footer>
+
+<script>
+function loadPage(page, menu){
+
+    fetch(page)
+    .then(res => res.text())
+    .then(html => {
+
+        const content = document.getElementById("content");
+
+        // 🔥 RESET CONTENT
+        content.innerHTML = "";
+
+        // TEMP CONTAINER
+        const temp = document.createElement("div");
+        temp.innerHTML = html;
+
+        // AMBIL SCRIPT
+        const scripts = temp.querySelectorAll("script");
+
+        // HAPUS SCRIPT DARI HTML
+        scripts.forEach(s => s.remove());
+
+        // MASUKKAN HTML BERSIH
+        content.innerHTML = temp.innerHTML;
+
+        // 🔥 JALANKAN SCRIPT SEKALI SAJA
+        scripts.forEach(oldScript => {
+            const newScript = document.createElement("script");
+
+            if(oldScript.src){
+                newScript.src = oldScript.src;
+            } else {
+                newScript.textContent = oldScript.textContent;
+            }
+
+            document.body.appendChild(newScript);
+        });
+
+    });
+
+    // RESET ACTIVE
+    document.querySelectorAll("nav a").forEach(a => a.classList.remove("active"));
+
+    // SET ACTIVE MENU
+    if(menu === 'kelas'){
+        document.querySelectorAll("nav a")[1].classList.add("active");
+    }
+    else if(menu === 'simulator'){
+        document.querySelectorAll("nav a")[2].classList.add("active");
+    }
+    else if(menu === 'perangkatajar'){
+        document.querySelectorAll("nav a")[3].classList.add("active");
+    }
+    else{
+        document.querySelectorAll("nav a")[0].classList.add("active");
+    }
+
+    // SCROLL KE ATAS BIAR RAPI
+    window.scrollTo(0,0);
+}
+
+// DEFAULT LOAD
+window.onload = () => {
+    loadPage('beranda.html','beranda');
+}
+</script>
+
+</body>
+</html>

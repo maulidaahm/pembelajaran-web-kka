@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pengantar AI & Machine Learning</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap');
+
+    @keyframes blob {
+      0% { transform: translate(0px, 0px) scale(1); }
+      33% { transform: translate(30px, -50px) scale(1.1); }
+      66% { transform: translate(-20px, 20px) scale(0.9); }
+      100% { transform: translate(0px, 0px) scale(1); }
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #f0f4f8;
+      color: #1e293b;
+      background-image:
+        radial-gradient(at 0% 0%, rgba(37,99,235,0.1) 0px, transparent 50%),
+        radial-gradient(at 100% 0%, rgba(124,58,237,0.1) 0px, transparent 50%);
+    }
+
+    .glass {
+      background: rgba(255,255,255,0.7);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.5);
+    }
+
+    .hero-gradient {
+      background: linear-gradient(135deg,#2563eb 0%,#7c3aed 100%);
+    }
+
+    .section-card:hover {
+      transform: translateY(-5px);
+      transition: .3s;
+    }
+
+    pre {
+      overflow-x: auto;
+    }
+  </style>
+</head>
+<body class="leading-relaxed">
+
+<!-- SIDEBAR NAVIGATION -->
+<nav class="fixed left-4 top-1/2 -translate-y-1/2 z-40 hidden lg:flex flex-col gap-3">
+
+    <!-- Tombol Kembali -->
+    <a href="#"
+    onclick="event.preventDefault(); loadPage('kelas_xii.html','kelas');"
+    class="group relative inline-flex items-center gap-3 px-4 py-3 rounded-2xl
+    bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600
+    text-white font-semibold shadow-lg hover:scale-105
+    transition duration-300 overflow-hidden mb-2">
+    
+    <div class="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center">
+    <i class="fa-solid fa-arrow-left"></i>
+    </div>
+    
+    <div class="leading-tight">
+    <span class="text-xs text-blue-100 block">Kembali ke</span>
+    <span class="font-bold text-sm">Kelas XII</span>
+    </div>
+    
+    </a>
+    
+    <a href="#ai"
+    class="glass px-4 py-3 rounded-xl text-sm font-semibold hover:scale-105 transition">
+    AI
+    </a>
+    
+    <a href="#jenis"
+    class="glass px-4 py-3 rounded-xl text-sm font-semibold hover:scale-105 transition">
+    Jenis AI
+    </a>
+    
+    <a href="#ml"
+    class="glass px-4 py-3 rounded-xl text-sm font-semibold hover:scale-105 transition">
+    ML
+    </a>
+    
+    <a href="#cara"
+    class="glass px-4 py-3 rounded-xl text-sm font-semibold hover:scale-105 transition">
+    Cara Kerja
+    </a>
+    
+    <a href="#lib"
+    class="glass px-4 py-3 rounded-xl text-sm font-semibold hover:scale-105 transition">
+    Library
+    </a>
+    
+    <a href="#data"
+    class="glass px-4 py-3 rounded-xl text-sm font-semibold hover:scale-105 transition">
+    Jenis Data
+    </a>
+    
+    <a href="#alg"
+    class="glass px-4 py-3 rounded-xl text-sm font-semibold hover:scale-105 transition">
+    Algoritma
+    </a>
+    
+    <a href="#simulatorai"
+    onclick="event.preventDefault(); loadPage('simulator_ai.html','simulator');"
+    class="bg-blue-600 text-white px-4 py-3 rounded-xl text-sm font-bold text-center hover:bg-blue-700">
+    
+    🎮 Simulator
+    </a>
+    
+    </nav>
+<header class="hero-gradient text-white py-24 px-6 text-center relative overflow-hidden">
+  <div class="relative z-10">
+    <h1 class="text-5xl md:text-7xl font-extrabold mb-4">Pengantar AI & Machine Learning</h1>
+    <p class="text-xl md:text-2xl text-blue-100 font-medium">Materi Informatika Kelas XII</p>
+  </div>
+</header>
+
+<main class="max-w-7xl mx-auto pl-28 pr-6 py-12">
+
+    <section id="ai" class="mb-16">
+    <div class="glass p-8 md:p-12 rounded-[2.5rem] border-l-[12px] border-blue-600 shadow-sm">
+      <h2 class="text-3xl font-bold mb-6 text-blue-700">Apa itu Artificial Intelligence?</h2>
+      <p class="text-gray-700 text-lg leading-loose text-justify">
+        Artificial Intelligence adalah simulasi kecerdasan manusia yang dibantu dengan menggunakan teknologi. Sejauh ini AI masih tidak sepandai manusia sehingga pengoperasiannya tetap menggunakan otak manusia. Meski begitu, kecerdasan buatan atau AI yang ini banyak membantu manusia dalam menyelesaikan berbagai tugas.
+      </p>
+    </div>
+  </section>
+  <section id="jenis" class="mb-20">
+    <!-- Grid -->
+  <div class="grid md:grid-cols-2 gap-8">
+      <!-- Heading -->
+
+    <div class="glass p-8 rounded-3xl section-card hover:scale-105 transition duration-300 shadow-xl">
+        <h3 class="text-2xl font-bold mb-4 text-blue-600">Jenis AI</h3>
+  
+  
+        <div class="bg-blue-50 p-4 rounded-2xl mb-4">
+          <p><strong>ANI (Artificial Narrow Intelligence)</strong></p>
+          <ul class="list-disc pl-5 mt-2 text-gray-700">
+            <li>AI yang hanya dapat menjalankan satu tugas khusus. Contoh: rekomendasi YouTube.</li>
+            <p><strong>AGI (Artificial General Intelligence)</strong></p>
+          <ul class="list-disc pl-5 mt-2 text-gray-700">
+            <li>AI hipotetis yang mampu berpikir dan memahami layaknya manusia di berbagai konteks.</li>
+            <p><strong>ASI (Artificial Super Intelligence)</strong></p>
+          <ul class="list-disc pl-5 mt-2 text-gray-700">
+            <li>AI yang melampaui seluruh kecerdasan manusia (masih bersifat teoretis).</li>
+          </ul>
+        </div>
+    </div>
+  
+      <!-- Paragraph -->
+      <div class="glass p-8 rounded-3xl section-card hover:scale-105 transition duration-300 shadow-xl">
+        <h3 class="text-2xl font-bold mb-4 text-green-600">Contoh AI</h3>
+  
+        <p class="text-justify text-gray-700 leading-8 mb-4">
+            AI sebenarnya sangat dekat dengan kehidupan sehari-hari. Beberapa contohnya:
+        </p>
+  
+        <div class="bg-green-50 p-4 rounded-2xl mb-4">
+          <ul class="list-disc pl-5 mt-2 text-gray-700">
+            <li>Asisten virtual, seperti Google Assistant atau Siri</li>
+            <li>Pengenalan wajah pada smartphone</li>
+            <li>Rekomendasi video di YouTube</li>
+          </ul>
+        </div>
+  
+  </section>
+
+  <section id="ml" class="mb-20">
+    <div class="grid md:grid-cols-2 gap-12 items-center">
+      <div>
+        <h2 class="text-4xl font-bold mb-6">Apa itu Machine Learning?</h2>
+        <p class="text-gray-600 text-lg leading-relaxed text-justify mb-8">
+            Machine learning adalah cabang kecerdasan buatan (Artificial Intelligence/AI) yang berfungsi untuk membuat komputer mampu memproses data sehingga dapat mengenali pola, dan membuat prediksi atau keputusan berdasarkan informasi yang diperoleh.
+        </p>
+        <div class="grid grid-cols-1 gap-1">
+          <div class="bg-blue-100 p-4 rounded-xl font-bold">
+            Contoh: 
+            Komputer diberi banyak data gambar kucing dan anjing. Setelah belajar dari data tersebut, komputer bisa menebak apakah gambar baru termasuk kucing atau anjing.
+            </div>
+          
+        </div>
+      </div>
+
+      <div class="bg-white p-4 rounded-[2rem] shadow-xl rotate-3">
+        <img src="https://indi.tech/wp-content/uploads/2024/04/Machine_Learning.jpg" class="rounded-[1.5rem]" alt="HTML">
+      </div>
+    </div>
+  </section>
+<section id="struktur" class="relative py-24 overflow-hidden">
+
+  <!-- Animated Background -->
+  <div class="absolute inset-0 -z-10 overflow-hidden">
+    <div class="absolute top-0 left-0 w-96 h-96 bg-blue-400/20 blur-[140px] rounded-full animate-pulse"></div>
+    <div class="absolute bottom-0 right-0 w-96 h-96 bg-cyan-400/20 blur-[140px] rounded-full animate-pulse"></div>
+    <div class="absolute top-1/2 left-1/2 w-72 h-72 bg-purple-400/10 blur-[120px] rounded-full animate-pulse"></div>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+
+    <!-- CARA KERJA MACHINE LEARNING -->
+<section id="cara" class="mb-24 relative overflow-hidden">
+    <div class="text-center mb-12">
+    <h2 class="text-4xl font-bold bg-gradient-to-r from-blue-600 via-cyan-500 to-purple-500 bg-clip-text text-transparent">
+    ⚙ Cara Kerja Machine Learning
+    </h2>
+    
+    <p class="text-gray-600 mt-4">
+    Secara umum machine learning bekerja melalui beberapa tahap:
+    </p>
+    </div>
+    
+    
+    <div class="grid md:grid-cols-3 gap-6">
+
+
+        <!-- 1 -->
+        
+        <div class="glass p-6 rounded-3xl shadow-xl">
+        
+        <div class="text-4xl mb-4">
+            <i class="fa-solid fa-database"></i>
+        </div>
+        
+        <h3 class="font-bold text-xl text-blue-600 mb-4">
+        1) Mengumpulkan Data
+        </h3>
+        
+        <p class="leading-8">
+        Data bisa berupa angka, kategori,
+        teks, gambar, atau suara.
+        </p>
+        
+        <div class="mt-5 bg-white p-4 rounded-2xl border overflow-auto">
+        
+        <table class="w-full text-center">
+        
+        <tr class="font-bold bg-blue-50">
+        <td class="border p-2">Jam Belajar</td>
+        <td class="border p-2">Kehadiran</td>
+        <td class="border p-2">Nilai</td>
+        </tr>
+        
+        <tr>
+        <td class="border p-2">2</td>
+        <td class="border p-2">80</td>
+        <td class="border p-2">70</td>
+        </tr>
+        
+        <tr>
+        <td class="border p-2">4</td>
+        <td class="border p-2">85</td>
+        <td class="border p-2">75</td>
+        </tr>
+        
+        <tr>
+        <td class="border p-2">6</td>
+        <td class="border p-2">90</td>
+        <td class="border p-2">88</td>
+        </tr>
+        
+        </table>
+        
+        </div>
+        
+        </div>
+        
+        
+        
+        
+        <!-- 2 -->
+        
+        <div class="glass p-6 rounded-3xl shadow-xl">
+        
+        <div class="text-4xl mb-4">
+            <i class="fa-solid fa-broom"></i>
+        </div>
+        
+        <h3 class="font-bold text-xl text-green-600 mb-4">
+        2) Membersihkan Data
+        </h3>
+        
+        <p class="leading-8">
+        Data yang kosong,
+        salah,
+        atau tidak rapi
+        diperbaiki terlebih dahulu.
+        </p>
+        
+        </div>
+        
+        
+        
+        
+        <!-- 3 -->
+        
+        <div class="glass p-6 rounded-3xl shadow-xl">
+        
+        <div class="text-4xl mb-4">
+            <i class="fa-solid fa-microchip"></i>
+        </div>
+        
+        <h3 class="font-bold text-xl text-purple-600 mb-4">
+        3) Memilih Algoritma
+        </h3>
+        
+        <p class="leading-8">
+        Algoritma dipilih sesuai tujuan:
+        
+        </p>
+        
+        <ul class="list-disc pl-5 mt-3">
+        
+        <li>Prediksi</li>
+        
+        <li>Klasifikasi</li>
+        
+        <li>Pengelompokan</li>
+        
+        </ul>
+        
+        </div>
+        
+        
+        
+        
+        <!-- 4 -->
+<div class="glass p-6 rounded-3xl shadow-xl md:col-span-1 md:col-start-1">
+
+    <div class="text-4xl mb-4">
+        <i class="fa-solid fa-laptop-code"></i>
+    </div>
+    
+    <h3 class="font-bold text-xl text-pink-600 mb-4">
+    4) Melatih Model
+    </h3>
+    
+    <p class="mb-4">
+    Komputer belajar dari data yang diberikan
+    </p>
+    
+    <pre class="bg-slate-900 text-white p-4 rounded-2xl">
+    <code>
+    model.fit(X_train,y_train)
+    
+    X_train → data input
+    
+    y_train → target
+    </code>
+    </pre>
+    
+    </div>
+    
+    
+    
+    <!-- 5 -->
+    <div class="glass p-6 rounded-3xl shadow-xl md:col-span-1 md:col-start-2">
+    
+    <div class="text-4xl mb-4">
+        <i class="fa-solid fa-chart-line"></i>
+    </div>
+    
+    <h3 class="font-bold text-xl text-orange-600 mb-4">
+    5) Melihat Prediksi
+    </h3>
+    
+    <p class="mb-4">
+    Model digunakan
+    untuk memprediksi
+    data baru
+    </p>
+    
+    <pre class="bg-slate-900 text-white p-4 rounded-2xl">
+    <code>
+    hasil=model.predict([[5]])
+    
+    print(hasil)
+    
+    Output:
+    [88]
+    </code>
+    </pre>
+    
+    <div class="bg-orange-50 p-4 rounded-xl mt-4">
+    
+    Jika input jam belajar = 5 jam,
+    maka nilai diprediksi sekitar
+    <strong>88</strong>
+    
+    </div>
+    
+    </div>
+    </div>
+    </section>
+    
+    <!-- LIBRARY -->
+    
+    <section id="lib"  class="mb-24">
+    
+    <div class="glass p-10 rounded-[35px]">
+    
+    <h2 class="text-4xl font-bold text-center mb-10">
+    📚 Library Yang Sering Digunakan
+    </h2>
+    
+    <pre class="bg-slate-900 text-white p-6 rounded-3xl">
+    <code>
+    import numpy as np
+    import pandas as pd
+    import matplotlib.pyplot as plt
+    
+    from sklearn.model_selection import train_test_split
+    from sklearn.linear_model import LinearRegression
+    </code>
+    </pre>
+    
+    
+    <div class="grid md:grid-cols-2 gap-5 mt-8">
+    
+    <div class="bg-blue-50 p-5 rounded-2xl">
+    numpy → operasi matematika
+    </div>
+    
+    <div class="bg-purple-50 p-5 rounded-2xl">
+    pandas → membaca data
+    </div>
+    
+    <div class="bg-cyan-50 p-5 rounded-2xl">
+    matplotlib → visualisasi
+    </div>
+    
+    <div class="bg-pink-50 p-5 rounded-2xl">
+    sklearn → machine learning
+    </div>
+    
+    </div>
+    
+    
+    <h3 class="font-bold text-2xl mt-10 mb-5">
+    Contoh Sederhana
+    </h3>
+    
+    <pre class="bg-slate-900 text-white p-6 rounded-3xl">
+    <code>
+    import numpy as np
+    
+    data=np.array([10,20,30,40])
+    
+    print(data.mean())
+    
+    Output:
+    25
+    </code>
+    </pre>
+    
+    </div>
+    
+    </section>
+    
+    
+    
+    <!-- JENIS DATA -->
+    
+    <section id="data" class="mb-24">
+    
+    <h2 class="text-4xl text-center font-bold mb-10">
+    🗂 Jenis Data Machine Learning
+    </h2>
+    
+    <div class="grid md:grid-cols-3 gap-6">
+    
+    <div class="glass p-8 rounded-3xl">
+    
+    <h3 class="font-bold text-blue-600 text-2xl">
+    Data Numerik
+    </h3>
+    <p class="mb-4">
+        Data numerik adalah data berbentuk angka. Data numerik sering digunakan untuk membuat prediksi angka.</p>
+    <ul class="list-disc pl-5 mt-5">
+    <li>Jam belajar</li>
+    <li>Nilai tugas</li>
+    <li>Kehadiran</li>
+    <li>Harga barang</li>
+    <li>Jumlah transaksi</li>
+    </ul>
+    
+    <pre class="bg-slate-900 text-white p-4 rounded-2xl mt-5">
+    <code>
+    jam_belajar=[2,4,6,8]
+    </code>
+    </pre>
+    
+    </div>
+    
+    
+    
+    <div class="glass p-8 rounded-3xl">
+    
+    <h3 class="font-bold text-green-600 text-2xl">
+    Data Kategorikal
+    </h3>
+    <p class="mb-4">
+    Data kategorikal adalah data berbentuk kelompok atau kategori dan sering digunakan untuk klasifikasi. </p>
+    <ul class="list-disc pl-5 mt-5">
+    <li>Lulus/Tidak</li>
+    <li>Ya/Tidak</li>
+    <li>Pria/Wanita</li>
+    </ul>
+    
+    <pre class="bg-slate-900 text-white p-4 rounded-2xl mt-5">
+    <code>
+    status=["Lulus","Tidak","Lulus"]
+    </code>
+    </pre>
+    
+    </div>
+    
+    
+    <div class="glass p-8 rounded-3xl">
+    
+    <h3 class="font-bold text-pink-600 text-2xl">
+    Data Teks
+    </h3>
+    <p class="mb-4">
+    Data teks adalah data berbentuk tulisan. Data teks biasanya digunakan untuk analisis sentimen, chatbot, atau deteksi spam.</p>
+    <ul class="list-disc pl-5 mt-5">
+    <li>Komentar</li>
+    <li>Email</li>
+    <li>Chat</li>
+    </ul>
+    
+    <pre class="bg-slate-900 text-white p-4 rounded-2xl mt-5">
+    <code>
+    komentar=[
+    "Produk sangat bagus",
+    "Pelayanan lambat"
+    ]
+    </code>
+    </pre>
+    
+    </div>
+    
+    </div>
+    
+    </section>
+    
+    
+    
+    
+    <!-- ALGORITMA -->
+    
+    <section id="alg" class="mb-24">
+    
+    <h2 class="text-4xl font-bold text-center mb-12">
+    🤖 Algoritma Machine Learning
+    </h2>
+    
+    <div class="space-y-8">
+    
+    <div class="glass p-8 rounded-3xl">
+    
+    <h3 class="font-bold text-2xl text-blue-600 mb-5">
+    1. Linear Regression
+    </h3>
+    
+    <p class="mb-4">
+    Linear Regression adalah algoritma yang digunakan untuk memprediksi nilai berupa angka. 
+    </p>
+    <div class="bg-blue-50 p-5 rounded-2xl mb-6">
+
+        <p class="font-bold mb-3">
+            Contoh:
+        </p>
+
+        <p class="mb-3">
+            Memprediksi nilai akhir siswa berdasarkan:
+        </p>
+
+        <ul class="list-disc pl-6 space-y-2">
+            <li>Jam belajar</li>
+            <li>Kehadiran</li>
+            <li>Nilai tugas</li>
+        </ul>
+
+    </div>
+
+
+    <!-- HASIL -->
+
+    <div class="bg-cyan-50 border border-cyan-200 p-5 rounded-2xl mb-6">
+
+        <p class="font-semibold text-cyan-700 mb-2">
+            Contoh Hasil:
+        </p>
+
+        <p class="text-cyan-700">
+            Memprediksi nilai akhir berdasarkan:
+            <strong>Jam belajar</strong>
+        </p>
+
+    </div>
+
+
+    <!-- DATASET -->
+
+    <div class="mt-6 bg-white rounded-2xl overflow-hidden shadow border">
+
+        <div class="bg-blue-500 text-white px-5 py-3 font-bold">
+            Dataset Linear Regression
+        </div>
+
+        <table class="w-full text-center">
+
+            <thead class="bg-blue-50">
+
+                <tr>
+                    <th class="border p-3">
+                        Jam Belajar
+                    </th>
+
+                    <th class="border p-3">
+                        Nilai
+                    </th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                <tr class="hover:bg-gray-50">
+                    <td class="border p-3">2</td>
+                    <td class="border p-3">60</td>
+                </tr>
+
+                <tr class="hover:bg-gray-50">
+                    <td class="border p-3">4</td>
+                    <td class="border p-3">70</td>
+                </tr>
+
+                <tr class="hover:bg-gray-50">
+                    <td class="border p-3">6</td>
+                    <td class="border p-3">80</td>
+                </tr>
+
+                <tr class="hover:bg-gray-50">
+                    <td class="border p-3">8</td>
+                    <td class="border p-3">90</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <!-- CODE -->
+
+    <div class="relative group mt-8">
+
+        <div class="absolute -inset-1 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-[28px] blur opacity-30"></div>
+
+        <div class="relative bg-[#08142b] rounded-[28px] overflow-hidden shadow-2xl border border-slate-700">
+
+            <div class="px-6 py-4 bg-[#1b263b] border-b border-slate-700 text-gray-300 text-sm">
+                Contoh Kode Linear Regression
+            </div>
+
+<pre class="p-6 overflow-x-auto leading-8 text-white">
+<code>
+import numpy as np
+from sklearn.linear_model import LinearRegression
+
+X = np.array([2,4,6,8]).reshape(-1,1)
+
+y = np.array([60,70,80,90])
+
+model = LinearRegression()
+
+model.fit(X,y)
+
+prediksi = model.predict([[5]])
+
+print(prediksi)
+
+Output:
+[75.]
+</code>
+</pre>
+
+        </div>
+
+    </div>
+
+
+    <!-- KESIMPULAN -->
+
+    <div class="mt-6 bg-green-50 border border-green-200 p-5 rounded-2xl">
+
+        <p class="text-green-700 font-semibold">
+            Artinya jika siswa belajar selama
+            <strong>5 jam</strong>,
+            maka nilai diprediksi sekitar
+            <strong>75</strong>.
+        </p>
+
+    </div>
+
+    <div class="glass p-8 rounded-3xl">
+    
+    <h3 class="font-bold text-2xl text-purple-600 mb-5">
+    2. K-Nearest Neighbors(KNN)
+    </h3>
+    <p class="mb-4">KNN adalah algoritma yang digunakan untuk klasifikasi. Cara kerjanya adalah membandingkan data baru dengan data lama yang paling mirip.</p>
+    
+      <div class="bg-purple-50 p-5 rounded-2xl mb-6">
+
+        <p class="font-bold mb-3">
+            Contoh:
+        </p>
+
+        <p class="mb-3">
+            Memprediksi apakah siswa <strong>Lulus</strong> atau
+            <strong>Tidak Lulus</strong> berdasarkan:
+        </p>
+
+        <ul class="list-disc pl-6 space-y-2">
+            <li>Nilai tugas</li>
+            <li>Nilai ujian</li>
+        </ul>
+
+    </div>
+
+
+    <!-- DATASET -->
+
+    <div class="mt-6 bg-white rounded-2xl overflow-hidden shadow border">
+
+        <div class="bg-purple-500 text-white px-5 py-3 font-bold">
+            Dataset KNN
+        </div>
+
+        <table class="w-full text-center">
+
+            <thead class="bg-purple-50">
+
+                <tr>
+                    <th class="border p-3">Tugas</th>
+                    <th class="border p-3">Ujian</th>
+                    <th class="border p-3">Status</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                <tr class="hover:bg-gray-50">
+                    <td class="border p-3">80</td>
+                    <td class="border p-3">85</td>
+                    <td class="border p-3">Lulus</td>
+                </tr>
+
+                <tr class="hover:bg-gray-50">
+                    <td class="border p-3">40</td>
+                    <td class="border p-3">45</td>
+                    <td class="border p-3">Tidak</td>
+                </tr>
+
+                <tr class="hover:bg-gray-50">
+                    <td class="border p-3">75</td>
+                    <td class="border p-3">80</td>
+                    <td class="border p-3">Lulus</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    <!-- CODE -->
+
+    <div class="relative group mt-8">
+
+        <div class="absolute -inset-1 bg-gradient-to-r from-purple-500 to-pink-500 rounded-[28px] blur opacity-30"></div>
+
+        <div class="relative bg-[#08142b] rounded-[28px] overflow-hidden shadow-2xl border border-slate-700">
+
+            <div class="px-6 py-4 bg-[#1b263b] border-b border-slate-700 text-gray-300 text-sm">
+                Contoh Kode KNN
+            </div>
+
+<pre class="p-6 overflow-x-auto leading-8 text-white">
+<code>
+from sklearn.neighbors import KNeighborsClassifier
+import numpy as np
+
+X=np.array([
+[80,85],
+[40,45],
+[75,80]
+])
+
+y=["Lulus","Tidak","Lulus"]
+
+model=KNeighborsClassifier(n_neighbors=3)
+
+model.fit(X,y)
+
+hasil=model.predict([[78,82]])
+
+print(hasil)
+
+Output:
+['Lulus']
+</code>
+</pre>
+
+        </div>
+
+    </div>
+
+
+    <div class="mt-6 bg-green-50 border border-green-200 p-5 rounded-2xl">
+
+        <p class="text-green-700 font-semibold">
+            Karena data baru mirip dengan siswa yang lulus,
+            maka hasil prediksi adalah <strong>Lulus</strong>.
+        </p>
+
+    </div>
+
+</div>
+    
+    
+    <div class="glass p-8 rounded-3xl">
+    
+    <h3 class="font-bold text-2xl text-green-600 mb-5">
+    3. K-Means Clustering
+    </h3>
+    <p  class="mb-4">K-Means adalah algoritma yang digunakan untuk mengelompokkan data tanpa label.</p>
+    <div class="bg-green-50 p-5 rounded-2xl mb-6">
+
+        <p class="font-bold mb-3">
+            Contoh:
+        </p>
+
+        <p class="mb-3">
+            Mengelompokkan pelanggan berdasarkan:
+        </p>
+
+        <ul class="list-disc pl-6 space-y-2">
+            <li>Total belanja</li>
+            <li>Jumlah transaksi</li>
+        </ul>
+
+    </div>
+
+
+    <!-- DATASET -->
+
+    <div class="mt-6 bg-white rounded-2xl overflow-hidden shadow border">
+
+        <div class="bg-green-500 text-white px-5 py-3 font-bold">
+            Dataset K-Means
+        </div>
+
+        <table class="w-full text-center">
+
+            <thead class="bg-green-50">
+
+                <tr>
+                    <th class="border p-3">Belanja</th>
+                    <th class="border p-3">Transaksi</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                <tr class="hover:bg-gray-50">
+                    <td class="border p-3">200</td>
+                    <td class="border p-3">2</td>
+                </tr>
+
+                <tr class="hover:bg-gray-50">
+                    <td class="border p-3">250</td>
+                    <td class="border p-3">3</td>
+                </tr>
+
+                <tr class="hover:bg-gray-50">
+                    <td class="border p-3">1000</td>
+                    <td class="border p-3">10</td>
+                </tr>
+
+                <tr class="hover:bg-gray-50">
+                    <td class="border p-3">1200</td>
+                    <td class="border p-3">12</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    <!-- CODE -->
+
+    <div class="relative group mt-8">
+
+        <div class="absolute -inset-1 bg-gradient-to-r from-green-500 to-emerald-500 rounded-[28px] blur opacity-30"></div>
+
+        <div class="relative bg-[#08142b] rounded-[28px] overflow-hidden shadow-2xl border border-slate-700">
+
+            <div class="px-6 py-4 bg-[#1b263b] border-b border-slate-700 text-gray-300 text-sm">
+                Contoh Kode K-Means
+            </div>
+
+<pre class="p-6 overflow-x-auto leading-8 text-white">
+<code>
+import numpy as np
+from sklearn.cluster import KMeans
+
+X=np.array([
+[200,2],
+[250,3],
+[1000,10],
+[1200,12]
+])
+
+model=KMeans(n_clusters=2)
+
+model.fit(X)
+
+print(model.labels_)
+
+Output:
+[0 0 1 1]
+</code>
+</pre>
+
+        </div>
+
+    </div>
+
+
+    <!-- HASIL -->
+
+    <div class="mt-6 bg-emerald-50 border border-emerald-200 p-5 rounded-2xl">
+
+        <h4 class="font-bold text-emerald-700 mb-3">
+            Artinya:
+        </h4>
+
+        <ul class="space-y-2 text-emerald-700">
+            <li><strong>Cluster 0</strong> → pelanggan rendah</li>
+            <li><strong>Cluster 1</strong> → pelanggan tinggi</li>
+        </ul>
+
+    </div>
+
+</section>
+ <div class="text-center py-20 bg-blue-600 rounded-[3rem] text-white shadow-2xl shadow-blue-200">
+            <h2 class="text-3xl font-bold mb-6">Sudah Paham Materinya?</h2>
+            <p class="mb-10 text-blue-100 max-w-md mx-auto">Mari uji kemampuanmu dengan mencoba simulator interaktif sekarang!</p>
+          <a href="#"
+onclick="event.preventDefault(); loadPage('simulator_ai.html','simulator');" class="inline-block bg-white text-blue-600 px-12 py-5 rounded-2xl text-xl font-extrabold hover:scale-105 transition-transform shadow-xl">
+                🎮 Mulai Simulator
+            </a>
+        </div>
+</main>
+
+</body>
+</html>

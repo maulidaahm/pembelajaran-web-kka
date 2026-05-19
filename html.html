@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Materi HTML & Struktur Web</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap');
+
+    @keyframes blob {
+      0% { transform: translate(0px, 0px) scale(1); }
+      33% { transform: translate(30px, -50px) scale(1.1); }
+      66% { transform: translate(-20px, 20px) scale(0.9); }
+      100% { transform: translate(0px, 0px) scale(1); }
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #f0f4f8;
+      color: #1e293b;
+      background-image:
+        radial-gradient(at 0% 0%, rgba(37,99,235,0.1) 0px, transparent 50%),
+        radial-gradient(at 100% 0%, rgba(124,58,237,0.1) 0px, transparent 50%);
+    }
+
+    .glass {
+      background: rgba(255,255,255,0.7);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.5);
+    }
+
+    .hero-gradient {
+      background: linear-gradient(135deg,#2563eb 0%,#7c3aed 100%);
+    }
+
+    .section-card:hover {
+      transform: translateY(-5px);
+      transition: .3s;
+    }
+
+    pre {
+      overflow-x: auto;
+    }
+  </style>
+</head>
+<body class="leading-relaxed">
+
+<!-- SIDEBAR NAVIGATION -->
+<nav class="fixed left-6 top-1/2 -translate-y-1/2 z-40 hidden lg:flex flex-col gap-4">
+
+      <!-- Tombol Kembali -->
+<a href="#"
+onclick="event.preventDefault(); loadPage('kelas_xi.html','kelas');"
+class="group relative inline-flex items-center gap-3 px-6 py-3 rounded-2xl
+bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600
+text-white font-semibold shadow-lg shadow-blue-200
+hover:shadow-2xl hover:scale-105 active:scale-95
+transition duration-300 overflow-hidden mb-2">
+
+  <!-- Glow Effect -->
+  <div class="absolute inset-0 bg-white/20 translate-x-[-100%] group-hover:translate-x-[100%] transition duration-700"></div>
+
+  <!-- Icon -->
+  <div class="relative z-10 w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center backdrop-blur-md">
+    ⬅
+  </div>
+
+  <!-- Text -->
+  <div class="relative z-10 flex flex-col leading-tight">
+    <span class="text-sm text-blue-100">Kembali ke</span>
+    <span class="font-bold">Kelas XI</span>
+  </div>
+
+</a>
+
+    <!-- Pengertian -->
+    <a href="#html"
+       class="glass px-5 py-3 rounded-2xl text-gray-700 font-semibold hover:scale-105 hover:text-blue-600 transition shadow-md">
+        📘 Pengertian
+    </a>
+
+    <!-- Struktur -->
+    <a href="#struktur"
+       class="glass px-5 py-3 rounded-2xl text-gray-700 font-semibold hover:scale-105 hover:text-blue-600 transition shadow-md">
+        🧱 Struktur
+    </a>
+
+    <!-- Tag Dasar -->
+    <a href="#tag"
+       class="glass px-5 py-3 rounded-2xl text-gray-700 font-semibold hover:scale-105 hover:text-blue-600 transition shadow-md">
+        🏷 Tag Dasar
+    </a>
+
+    <!-- Form -->
+    <a href="#form"
+       class="glass px-5 py-3 rounded-2xl text-gray-700 font-semibold hover:scale-105 hover:text-blue-600 transition shadow-md">
+        📝 Form
+    </a>
+
+    <!-- Simulator -->
+   <a href="#"
+onclick="event.preventDefault(); loadPage('simulatorhtml.html','simulator');"
+       class="bg-blue-600 text-white px-5 py-3 rounded-2xl font-bold hover:bg-blue-700 transition shadow-lg">
+        🎮 Simulator
+    </a>
+
+</nav>
+
+<header class="hero-gradient text-white py-24 px-6 text-center relative overflow-hidden">
+  <div class="relative z-10">
+    <h1 class="text-5xl md:text-7xl font-extrabold mb-4">🌐 HTML & Struktur Web</h1>
+    <p class="text-xl md:text-2xl text-blue-100 font-medium">Materi Informatika Kelas XI</p>
+  </div>
+</header>
+
+<main class="max-w-6xl mx-auto px-6 py-12">
+
+  <section class="mb-16">
+    <div class="glass p-8 md:p-12 rounded-[2.5rem] border-l-[12px] border-blue-600 shadow-sm">
+      <h2 class="text-3xl font-bold mb-6 text-blue-700">🎯 Tujuan Pembelajaran</h2>
+      <p class="text-gray-700 text-lg leading-loose text-justify">
+        Setelah mempelajari materi ini, siswa mampu memahami fungsi HTML sebagai bahasa markup, memahami struktur dasar HTML, menggunakan tag dasar HTML, memahami atribut, membuat layout website sederhana, serta membuat form input dasar.
+      </p>
+    </div>
+  </section>
+
+  <section id="html" class="mb-20">
+    <div class="grid md:grid-cols-2 gap-12 items-center">
+      <div>
+        <h2 class="text-4xl font-bold mb-6">🧠 Apa itu HTML?</h2>
+        <p class="text-gray-600 text-lg leading-relaxed text-justify mb-8">
+          HTML (HyperText Markup Language) adalah bahasa markup yang digunakan untuk membuat struktur halaman website. HTML menjadi dasar utama dalam pembuatan website karena mengatur elemen-elemen seperti judul, paragraf, gambar, tombol, dan form. HTML bukan bahasa pemrograman, melainkan bahasa penanda yang memberi struktur pada konten website.
+        </p>
+        <div class="grid grid-cols-3 gap-4">
+          <div class="bg-blue-100 p-4 rounded-2xl text-center font-bold">HTML = Kerangka</div>
+          <div class="bg-purple-100 p-4 rounded-2xl text-center font-bold">CSS = Desain</div>
+          <div class="bg-indigo-100 p-4 rounded-2xl text-center font-bold">JS = Interaksi</div>
+        </div>
+      </div>
+      <div class="bg-white p-4 rounded-[2rem] shadow-xl rotate-3">
+        <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6" class="rounded-[1.5rem]" alt="HTML">
+      </div>
+    </div>
+  </section>
+<section id="struktur" class="relative py-24 overflow-hidden">
+
+  <!-- Animated Background -->
+  <div class="absolute inset-0 -z-10 overflow-hidden">
+    <div class="absolute top-0 left-0 w-96 h-96 bg-blue-400/20 blur-[140px] rounded-full animate-pulse"></div>
+    <div class="absolute bottom-0 right-0 w-96 h-96 bg-cyan-400/20 blur-[140px] rounded-full animate-pulse"></div>
+    <div class="absolute top-1/2 left-1/2 w-72 h-72 bg-purple-400/10 blur-[120px] rounded-full animate-pulse"></div>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+
+    <!-- Heading -->
+    <div class="text-center mb-16">
+      <span class="inline-block px-4 py-2 rounded-full bg-blue-100 text-blue-700 text-sm font-semibold mb-4">
+        Materi HTML Dasar
+      </span>
+
+      <h2 class="text-4xl md:text-5xl font-bold bg-gradient-to-r from-blue-600 via-cyan-500 to-purple-500 bg-clip-text text-transparent mb-5">
+        🧱 Struktur Dasar HTML
+      </h2>
+
+      <p class="text-gray-600 text-lg max-w-3xl mx-auto leading-8">
+        HTML memiliki struktur utama yang wajib dipahami agar halaman web dapat berjalan dengan baik.
+        Setiap bagian memiliki fungsi yang berbeda dan saling melengkapi.
+      </p>
+    </div>
+
+    <!-- Main Card -->
+    <div class="backdrop-blur-xl bg-white/70 border border-white/40 shadow-2xl rounded-[32px] p-8 md:p-12">
+
+      <!-- Intro -->
+      <div class="mb-12">
+        <p class="text-gray-700 text-lg leading-9 text-justify">
+          Struktur dasar HTML terdiri dari beberapa bagian penting yaitu 
+          <span class="font-bold text-blue-600">DOCTYPE</span>,
+          <span class="font-bold text-cyan-600">HTML</span>,
+          <span class="font-bold text-purple-600">HEAD</span>, dan
+          <span class="font-bold text-pink-600">BODY</span>.
+          Setiap bagian memiliki peran masing-masing dalam membangun halaman website.
+        </p>
+      </div>
+
+      <!-- Card Penjelasan -->
+      <div class="grid md:grid-cols-2 xl:grid-cols-4 gap-6 mb-14">
+
+        <!-- DOCTYPE -->
+        <div class="group bg-white p-6 rounded-3xl shadow-lg hover:-translate-y-2 hover:shadow-2xl transition duration-300 border border-blue-100">
+          <div class="text-4xl mb-4">📄</div>
+          <h3 class="font-bold text-xl text-blue-600 mb-3">DOCTYPE</h3>
+          <p class="text-gray-600 text-justify leading-7">
+            Mendefinisikan jenis dokumen yang digunakan, biasanya HTML5.
+          </p>
+        </div>
+
+        <!-- HTML -->
+        <div class="group bg-white p-6 rounded-3xl shadow-lg hover:-translate-y-2 hover:shadow-2xl transition duration-300 border border-cyan-100">
+          <div class="text-4xl mb-4">🌐</div>
+          <h3 class="font-bold text-xl text-cyan-600 mb-3">HTML</h3>
+          <p class="text-gray-600 text-justify leading-7">
+            Tag utama yang membungkus seluruh isi halaman web.
+          </p>
+        </div>
+
+        <!-- HEAD -->
+        <div class="group bg-white p-6 rounded-3xl shadow-lg hover:-translate-y-2 hover:shadow-2xl transition duration-300 border border-purple-100">
+          <div class="text-4xl mb-4">⚙</div>
+          <h3 class="font-bold text-xl text-purple-600 mb-3">HEAD</h3>
+          <p class="text-gray-600 text-justify leading-7">
+            Berisi judul halaman, metadata, stylesheet, dan script.
+          </p>
+        </div>
+
+        <!-- BODY -->
+        <div class="group bg-white p-6 rounded-3xl shadow-lg hover:-translate-y-2 hover:shadow-2xl transition duration-300 border border-pink-100">
+          <div class="text-4xl mb-4">🖥</div>
+          <h3 class="font-bold text-xl text-pink-600 mb-3">BODY</h3>
+          <p class="text-gray-600 text-justify leading-7">
+            Berisi seluruh konten yang tampil di browser.
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Code Editor -->
+      <div class="relative group">
+
+        <!-- Glow -->
+        <div class="absolute -inset-1 bg-gradient-to-r from-blue-500 via-cyan-500 to-purple-500 rounded-[28px] blur opacity-30 group-hover:opacity-60 transition duration-500"></div>
+
+        <div class="relative bg-[#08142b] rounded-[28px] overflow-hidden shadow-2xl border border-slate-700">
+
+          <!-- Header -->
+          <div class="flex justify-between items-center px-6 py-4 bg-[#1b263b] border-b border-slate-700">
+            <div class="flex gap-2">
+              <div class="w-3 h-3 bg-red-400 rounded-full"></div>
+              <div class="w-3 h-3 bg-yellow-400 rounded-full"></div>
+              <div class="w-3 h-3 bg-green-400 rounded-full"></div>
+            </div>
+            <span class="text-gray-300 text-sm font-medium">Contoh Struktur HTML</span>
+          </div>
+
+          <!-- Code Area -->
+          <div class="grid grid-cols-[60px_1fr] font-mono text-base">
+
+            <!-- Line Numbers -->
+            <div class="bg-[#0d1a33] text-slate-500 p-6 text-right leading-8 select-none">
+              1<br>2<br>3<br>4<br>5<br>6<br>7<br>8<br>9<br>10<br>11
+            </div>
+
+            <!-- Code -->
+            <pre class="p-6 overflow-x-auto leading-8 text-white">
+<code>
+<span class="text-blue-400">&lt;!DOCTYPE html&gt;</span>
+<span class="text-cyan-400">&lt;html&gt;</span>
+
+   <span class="text-purple-400">&lt;head&gt;</span>
+      <span class="text-pink-400">&lt;title&gt;</span>
+         Website Pertama
+      <span class="text-pink-400">&lt;/title&gt;</span>
+   <span class="text-purple-400">&lt;/head&gt;</span>
+
+   <span class="text-green-400">&lt;body&gt;</span>
+      <span class="text-yellow-400">&lt;h1&gt;</span>Halo Dunia<span class="text-yellow-400">&lt;/h1&gt;</span>
+      <span class="text-orange-400">&lt;p&gt;</span>Ini website pertama saya<span class="text-orange-400">&lt;/p&gt;</span>
+   <span class="text-green-400">&lt;/body&gt;</span>
+
+<span class="text-cyan-400">&lt;/html&gt;</span>
+</code>
+            </pre>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Penjelasan -->
+      <div class="mt-10 bg-gradient-to-r from-blue-50 via-cyan-50 to-purple-50 p-8 rounded-3xl border border-blue-100">
+
+        <h3 class="font-bold text-2xl mb-6 text-blue-700 flex items-center gap-2">
+          📌 Penjelasan Kode
+        </h3>
+
+        <div class="grid md:grid-cols-2 gap-5 text-gray-700">
+
+          <div class="bg-white p-4 rounded-2xl shadow-sm">
+            <strong>Baris 1</strong><br>
+            Menentukan jenis dokumen HTML5.
+          </div>
+
+          <div class="bg-white p-4 rounded-2xl shadow-sm">
+            <strong>Baris 2</strong><br>
+            Tag pembuka HTML.
+          </div>
+
+          <div class="bg-white p-4 rounded-2xl shadow-sm">
+            <strong>Baris 4–8</strong><br>
+            Bagian HEAD untuk informasi halaman.
+          </div>
+
+          <div class="bg-white p-4 rounded-2xl shadow-sm">
+            <strong>Baris 10–13</strong><br>
+            Bagian BODY untuk isi halaman.
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</section>
+ <section id="tag" class="mb-20 relative">
+
+  <!-- Background Gradient Blur -->
+  <div class="absolute inset-0 -z-10">
+    <div class="absolute top-10 left-20 w-72 h-72 bg-blue-400/20 blur-[120px] rounded-full animate-pulse"></div>
+    <div class="absolute bottom-10 right-20 w-72 h-72 bg-purple-400/20 blur-[120px] rounded-full animate-pulse"></div>
+  </div>
+
+  <!-- Header -->
+  <div class="text-center mb-14">
+    <h2 class="text-4xl font-bold mb-4 bg-gradient-to-r from-blue-600 via-cyan-500 to-purple-500 bg-clip-text text-transparent">
+      🧾 Tag HTML Dasar
+    </h2>
+    <p class="text-gray-500 max-w-3xl mx-auto leading-8">
+      Tag HTML adalah elemen dasar yang digunakan untuk menyusun isi sebuah website. 
+      Setiap tag memiliki fungsi yang berbeda seperti membuat judul, paragraf, link, dan gambar.
+    </p>
+  </div>
+
+  <!-- Grid -->
+  <div class="grid md:grid-cols-2 gap-8">
+
+    <!-- Heading -->
+    <div class="glass p-8 rounded-3xl section-card hover:scale-105 transition duration-300 shadow-xl">
+      <h3 class="text-2xl font-bold mb-4 text-blue-600">📌 Tag Heading</h3>
+
+      <p class="text-justify text-gray-700 leading-8 mb-4">
+        Tag heading digunakan untuk membuat judul dan subjudul pada halaman website.
+        Heading memiliki tingkatan dari 
+        <strong>h1</strong> sampai <strong>h6</strong>.
+      </p>
+
+      <div class="bg-blue-50 p-4 rounded-2xl mb-4">
+        <p><strong>Fungsi:</strong></p>
+        <ul class="list-disc pl-5 mt-2 text-gray-700">
+          <li>Membuat judul utama</li>
+          <li>Membuat subjudul</li>
+          <li>Merapikan struktur konten</li>
+        </ul>
+      </div>
+
+      <!-- Code -->
+      <pre class="bg-slate-900 text-white p-5 rounded-2xl overflow-x-auto">
+<code>
+&lt;h1&gt;Judul Utama&lt;/h1&gt;
+&lt;h2&gt;Sub Judul&lt;/h2&gt;
+&lt;h3&gt;Sub Bagian&lt;/h3&gt;
+</code>
+      </pre>
+
+      <div class="mt-4 p-4 bg-white rounded-2xl border">
+        <h1 class="text-2xl font-bold">Judul Utama</h1>
+        <h2 class="text-xl font-bold">Sub Judul</h2>
+        <h3 class="text-lg font-bold">Sub Bagian</h3>
+      </div>
+    </div>
+
+    <!-- Paragraph -->
+    <div class="glass p-8 rounded-3xl section-card hover:scale-105 transition duration-300 shadow-xl">
+      <h3 class="text-2xl font-bold mb-4 text-green-600">📌 Tag Paragraf</h3>
+
+      <p class="text-justify text-gray-700 leading-8 mb-4">
+        Tag paragraf digunakan untuk membuat teks dalam bentuk paragraf.
+        Biasanya digunakan untuk isi materi atau penjelasan.
+      </p>
+
+      <div class="bg-green-50 p-4 rounded-2xl mb-4">
+        <p><strong>Fungsi:</strong></p>
+        <ul class="list-disc pl-5 mt-2 text-gray-700">
+          <li>Menampilkan teks penjelasan</li>
+          <li>Membuat isi artikel</li>
+        </ul>
+      </div>
+
+      <pre class="bg-slate-900 text-white p-5 rounded-2xl overflow-x-auto">
+<code>
+&lt;p&gt;
+Saya sedang belajar HTML
+&lt;/p&gt;
+</code>
+      </pre>
+
+      <div class="mt-4 p-4 bg-white rounded-2xl border">
+        <p>Saya sedang belajar HTML</p>
+      </div>
+    </div>
+
+    <!-- Link -->
+    <div class="glass p-8 rounded-3xl section-card hover:scale-105 transition duration-300 shadow-xl">
+      <h3 class="text-2xl font-bold mb-4 text-purple-600">📌 Tag Link</h3>
+
+      <p class="text-justify text-gray-700 leading-8 mb-4">
+        Tag link digunakan untuk menghubungkan halaman website ke halaman lain
+        atau ke website lain menggunakan atribut href.
+      </p>
+
+      <div class="bg-purple-50 p-4 rounded-2xl mb-4">
+        <p><strong>Fungsi:</strong></p>
+        <ul class="list-disc pl-5 mt-2 text-gray-700">
+          <li>Membuka halaman lain</li>
+          <li>Membuat navigasi menu</li>
+        </ul>
+      </div>
+
+      <pre class="bg-slate-900 text-white p-5 rounded-2xl overflow-x-auto">
+<code>
+&lt;a href=""&gt;
+Klik Disini
+&lt;/a&gt;
+</code>
+      </pre>
+
+      <div class="mt-4 p-4 bg-white rounded-2xl border">
+        <a href="#" class="text-blue-600 underline">Klik Disini</a>
+      </div>
+    </div>
+
+    <!-- Image -->
+    <div class="glass p-8 rounded-3xl section-card hover:scale-105 transition duration-300 shadow-xl">
+      <h3 class="text-2xl font-bold mb-4 text-pink-600">📌 Tag Gambar</h3>
+
+      <p class="text-justify text-gray-700 leading-8 mb-4">
+        Tag gambar digunakan untuk menampilkan gambar pada halaman website.
+        Menggunakan atribut src dan alt.
+      </p>
+
+      <div class="bg-pink-50 p-4 rounded-2xl mb-4">
+        <p><strong>Fungsi:</strong></p>
+        <ul class="list-disc pl-5 mt-2 text-gray-700">
+          <li>Menampilkan foto</li>
+          <li>Menampilkan ilustrasi</li>
+        </ul>
+      </div>
+
+      <pre class="bg-slate-900 text-white p-5 rounded-2xl overflow-x-auto">
+<code>
+&lt;img src="gambar.jpg" 
+alt="gambar"&gt;
+</code>
+      </pre>
+
+      <div class="mt-4 p-4 bg-white rounded-2xl border">
+        <img src="https://via.placeholder.com/200" class="rounded-xl" alt="contoh gambar">
+      </div>
+    </div>
+
+  </div>
+
+ 
+
+<section class="mt-24 mb-20 relative overflow-hidden">
+
+  <!-- Background Blur -->
+  <div class="absolute inset-0 -z-10">
+    <div class="absolute top-10 left-20 w-72 h-72 bg-cyan-400/20 blur-[120px] rounded-full animate-pulse"></div>
+    <div class="absolute bottom-10 right-20 w-72 h-72 bg-blue-500/20 blur-[120px] rounded-full animate-pulse"></div>
+  </div>
+
+  <!-- Main Container -->
+  <div class="glass p-10 rounded-[35px] shadow-2xl border border-white/20 backdrop-blur-xl">
+
+    <!-- Header Section -->
+    <div class="text-center mb-10">
+      <div class="inline-block px-6 py-2 rounded-full bg-gradient-to-r from-blue-500 to-cyan-500 text-white text-sm font-semibold mb-5 shadow-lg">
+        Materi HTML
+      </div>
+
+      <h2 class="text-4xl font-bold mb-4 bg-gradient-to-r from-blue-600 via-cyan-500 to-purple-500 bg-clip-text text-transparent">
+        🧩 Struktur Konten Website
+      </h2>
+
+      <p class="text-gray-600 max-w-3xl mx-auto leading-8 text-justify">
+        Dalam pembuatan website, struktur konten sangat penting agar tampilan lebih teratur, 
+        rapi, dan mudah dipahami. Struktur utama website biasanya terdiri dari 
+        <strong>Header</strong>, 
+        <strong>Navigation</strong>, 
+        <strong>Main Content</strong>, dan 
+        <strong>Footer</strong>. 
+        Setiap bagian memiliki fungsi masing-masing untuk membangun halaman website yang baik.
+      </p>
+    </div>
+
+    <!-- Visual Structure -->
+    <div class="grid md:grid-cols-4 gap-6">
+
+      <!-- Header -->
+      <div class="group bg-gradient-to-br from-blue-500 to-blue-600 p-6 rounded-3xl text-white shadow-xl hover:scale-105 transition duration-300">
+        <div class="text-4xl mb-4 group-hover:rotate-6 transition duration-300">🔝</div>
+        <h3 class="text-xl font-bold mb-3">Header</h3>
+        <p class="text-sm leading-7 text-justify">
+          Bagian paling atas website yang berisi logo, judul, atau identitas website.
+        </p>
+      </div>
+
+      <!-- Navigation -->
+      <div class="group bg-gradient-to-br from-green-500 to-emerald-600 p-6 rounded-3xl text-white shadow-xl hover:scale-105 transition duration-300">
+        <div class="text-4xl mb-4 group-hover:rotate-6 transition duration-300">🧭</div>
+        <h3 class="text-xl font-bold mb-3">Navigation</h3>
+        <p class="text-sm leading-7 text-justify">
+          Menu navigasi untuk berpindah antar halaman website.
+          
+          Contoh : Beranda | Kelas | Materi
+        </p>
+      </div>
+
+      <!-- Main -->
+      <div class="group bg-gradient-to-br from-purple-500 to-violet-600 p-6 rounded-3xl text-white shadow-xl hover:scale-105 transition duration-300">
+        <div class="text-4xl mb-4 group-hover:rotate-6 transition duration-300">📄</div>
+        <h3 class="text-xl font-bold mb-3">Main Content</h3>
+        <p class="text-sm leading-7 text-justify">
+          Bagian utama yang berisi isi materi, artikel, gambar, atau video.
+        </p>
+      </div>
+
+      <!-- Footer -->
+      <div class="group bg-gradient-to-br from-pink-500 to-rose-600 p-6 rounded-3xl text-white shadow-xl hover:scale-105 transition duration-300">
+        <div class="text-4xl mb-4 group-hover:rotate-6 transition duration-300">🔻</div>
+        <h3 class="text-xl font-bold mb-3">Footer</h3>
+        <p class="text-sm leading-7 text-justify">
+          Bagian paling bawah website yang berisi informasi tambahan atau copyright.
+        </p>
+      </div>
+
+    </div>
+
+    <!-- Flow Visual -->
+    <div class="mt-12 flex flex-wrap items-center justify-center gap-4 text-center">
+
+      <div class="bg-blue-500 text-white px-6 py-3 rounded-2xl shadow-lg">HEADER</div>
+      <div class="text-2xl text-gray-400">↓</div>
+
+      <div class="bg-green-500 text-white px-6 py-3 rounded-2xl shadow-lg">NAVIGATION</div>
+      <div class="text-2xl text-gray-400">↓</div>
+
+      <div class="bg-purple-500 text-white px-6 py-3 rounded-2xl shadow-lg">MAIN CONTENT</div>
+      <div class="text-2xl text-gray-400">↓</div>
+
+      <div class="bg-pink-500 text-white px-6 py-3 rounded-2xl shadow-lg">FOOTER</div>
+
+    </div>
+
+  </div>
+
+</section>
+
+  <!-- Visual Structure -->
+  
+
+  <!-- Code Editor Style -->
+  <div class="relative group mb-10">
+
+    <!-- Glow -->
+    <div class="absolute -inset-1 bg-gradient-to-r from-blue-500 via-cyan-500 to-purple-500 rounded-[28px] blur opacity-30 group-hover:opacity-60 transition duration-500"></div>
+
+    <div class="relative bg-[#08142b] rounded-[28px] overflow-hidden shadow-2xl border border-slate-700">
+
+      <!-- Header Editor -->
+      <div class="flex justify-between items-center px-6 py-4 bg-[#1b263b] border-b border-slate-700">
+        <div class="flex gap-3">
+          <div class="w-4 h-4 bg-red-400 rounded-full"></div>
+          <div class="w-4 h-4 bg-yellow-400 rounded-full"></div>
+          <div class="w-4 h-4 bg-green-400 rounded-full"></div>
+        </div>
+        <span class="text-gray-300 text-sm">Contoh Struktur Website</span>
+      </div>
+
+      <!-- Code -->
+      <pre class="p-8 overflow-x-auto leading-9 text-lg font-mono text-white">
+<code>
+<span class="text-blue-400">&lt;header&gt;</span>
+   Logo Website
+<span class="text-blue-400">&lt;/header&gt;</span>
+
+<span class="text-green-400">&lt;nav&gt;</span>
+   Menu Navigasi
+<span class="text-green-400">&lt;/nav&gt;</span>
+
+<span class="text-purple-400">&lt;main&gt;</span>
+   Isi Konten Website
+<span class="text-purple-400">&lt;/main&gt;</span>
+
+<span class="text-pink-400">&lt;footer&gt;</span>
+   Copyright Website
+<span class="text-pink-400">&lt;/footer&gt;</span>
+</code>
+      </pre>
+    </div>
+  </div>
+
+  <!-- Simulasi Website -->
+  <div class="glass p-8 rounded-3xl shadow-xl">
+    <h3 class="text-2xl font-bold mb-6 text-center">🖥 Simulasi Tampilan Website</h3>
+
+    <div class="border rounded-3xl overflow-hidden shadow-lg">
+
+      <div class="bg-blue-500 text-white p-5 text-center font-bold">
+        HEADER
+      </div>
+
+      <div class="bg-green-500 text-white p-4 text-center flex justify-center gap-8">
+        <span>Beranda</span>
+        <span>Materi</span>
+        <span>Kontak</span>
+      </div>
+
+      <div class="bg-white p-10 text-center min-h-[150px]">
+        MAIN CONTENT
+      </div>
+
+      <div class="bg-pink-500 text-white p-5 text-center">
+        FOOTER
+      </div>
+
+    </div>
+  </div>
+
+</section>
+
+<!-- ATRIBUT HTML -->
+<section class="mb-24 mt-24 relative overflow-hidden">
+
+  <!-- Background Gradient -->
+  <div class="absolute inset-0 -z-10">
+    <div class="absolute top-10 left-10 w-72 h-72 bg-blue-400/20 blur-[120px] rounded-full animate-pulse"></div>
+    <div class="absolute bottom-10 right-10 w-72 h-72 bg-purple-400/20 blur-[120px] rounded-full animate-pulse"></div>
+  </div>
+
+  <div class="glass p-10 rounded-[35px] shadow-2xl border border-white/20">
+
+  
+<!-- LIST HTML -->
+<section class="mb-20 relative overflow-hidden">
+
+  <!-- Background Gradient -->
+  <div class="absolute inset-0 -z-10">
+    <div class="absolute top-10 right-10 w-72 h-72 bg-pink-400/20 blur-[120px] rounded-full animate-pulse"></div>
+    <div class="absolute bottom-10 left-10 w-72 h-72 bg-orange-400/20 blur-[120px] rounded-full animate-pulse"></div>
+  </div>
+
+  <div class="glass p-10 rounded-[35px] shadow-2xl border border-white/20">
+
+    <!-- Title -->
+    <div class="text-center mb-12">
+      <div class="inline-block px-6 py-2 rounded-full bg-gradient-to-r from-pink-500 to-orange-500 text-white text-sm font-semibold mb-4 shadow-lg">
+        Materi HTML
+      </div>
+
+      <h2 class="text-4xl font-bold mb-4 bg-gradient-to-r from-pink-600 via-orange-500 to-yellow-500 bg-clip-text text-transparent">
+        📋 List HTML
+      </h2>
+
+      <p class="text-gray-600 max-w-3xl mx-auto leading-8 text-justify">
+        List HTML digunakan untuk membuat daftar data atau informasi.
+        Ada dua jenis utama yaitu unordered list (daftar tidak berurutan) 
+        dan ordered list (daftar berurutan).
+      </p>
+    </div>
+
+    <!-- Grid List -->
+    <div class="grid md:grid-cols-2 gap-8">
+
+      <!-- Unordered -->
+      <div class="bg-gradient-to-br from-blue-500 to-cyan-500 p-8 rounded-3xl text-white shadow-xl hover:scale-105 transition duration-300">
+        <h3 class="text-2xl font-bold mb-4">🔹 Unordered List (ul)</h3>
+
+        <p class="leading-8 text-justify mb-4">
+          Digunakan untuk membuat daftar tanpa nomor.
+        </p>
+
+        <pre class="bg-black/20 p-4 rounded-2xl text-sm overflow-x-auto mb-4">
+&lt;ul&gt;
+   &lt;li&gt;HTML&lt;/li&gt;
+   &lt;li&gt;CSS&lt;/li&gt;
+&lt;/ul&gt;
+        </pre>
+
+        <div class="bg-white text-gray-700 p-4 rounded-2xl">
+          <ul class="list-disc pl-6">
+            <li>HTML</li>
+            <li>CSS</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Ordered -->
+      <div class="bg-gradient-to-br from-purple-500 to-pink-500 p-8 rounded-3xl text-white shadow-xl hover:scale-105 transition duration-300">
+        <h3 class="text-2xl font-bold mb-4">🔢 Ordered List (ol)</h3>
+
+        <p class="leading-8 text-justify mb-4">
+          Digunakan untuk membuat daftar dengan nomor urut.
+        </p>
+
+        <pre class="bg-black/20 p-4 rounded-2xl text-sm overflow-x-auto mb-4">
+&lt;ol&gt;
+   &lt;li&gt;Bangun&lt;/li&gt;
+   &lt;li&gt;Belajar&lt;/li&gt;
+&lt;/ol&gt;
+        </pre>
+
+        <div class="bg-white text-gray-700 p-4 rounded-2xl">
+          <ol class="list-decimal pl-6">
+            <li>Bangun</li>
+            <li>Belajar</li>
+          </ol>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Tambahan -->
+    <div class="mt-10 bg-white/70 p-6 rounded-3xl">
+      <h3 class="font-bold text-xl mb-4">✨ Perbedaan ul dan ol</h3>
+
+      <ul class="space-y-3 text-gray-700 leading-8">
+        <li><strong>ul</strong> → daftar tanpa nomor (•)</li>
+        <li><strong>ol</strong> → daftar dengan nomor (1,2,3)</li>
+      </ul>
+    </div>
+
+  </div>
+
+</section>
+
+  <section id="form" class="mb-24 mt-24 relative overflow-hidden">
+
+  <!-- Background Gradient Blur -->
+  <div class="absolute inset-0 -z-10">
+    <div class="absolute top-10 left-10 w-72 h-72 bg-cyan-400/20 blur-[120px] rounded-full animate-pulse"></div>
+    <div class="absolute bottom-10 right-10 w-72 h-72 bg-purple-400/20 blur-[120px] rounded-full animate-pulse"></div>
+  </div>
+
+  <!-- Main Container -->
+  <div class="glass p-10 rounded-[35px] shadow-2xl border border-white/20 backdrop-blur-xl">
+
+    <!-- Header -->
+    <div class="text-center mb-12">
+      <div class="inline-block px-6 py-2 rounded-full bg-gradient-to-r from-blue-500 to-purple-500 text-white text-sm font-semibold mb-4 shadow-lg">
+        Materi HTML
+      </div>
+
+      <h2 class="text-4xl font-bold mb-4 bg-gradient-to-r from-cyan-500 via-blue-500 to-purple-500 bg-clip-text text-transparent">
+        🧾 Form Input Dasar
+      </h2>
+
+      <p class="text-gray-600 max-w-3xl mx-auto leading-8 text-justify">
+        Form HTML digunakan untuk menerima data atau input dari pengguna. 
+        Data tersebut bisa berupa nama, email, password, nomor telepon, dan informasi lainnya. 
+        Form sangat penting karena hampir semua website menggunakan form, seperti halaman login, 
+        pendaftaran, pencarian, dan pengisian data.
+      </p>
+    </div>
+
+    <!-- Penjelasan Jenis Input -->
+    <div class="grid md:grid-cols-3 gap-6 mb-12">
+
+      <!-- Text -->
+      <div class="bg-gradient-to-br from-blue-500 to-cyan-500 p-6 rounded-3xl text-white shadow-xl hover:scale-105 transition duration-300">
+        <div class="text-4xl mb-4">👤</div>
+        <h3 class="text-2xl font-bold mb-3">Input Text</h3>
+        <p class="leading-8 text-justify">
+          Digunakan untuk memasukkan teks seperti nama.
+        </p>
+      </div>
+
+      <!-- Email -->
+      <div class="bg-gradient-to-br from-green-500 to-emerald-500 p-6 rounded-3xl text-white shadow-xl hover:scale-105 transition duration-300">
+        <div class="text-4xl mb-4">📧</div>
+        <h3 class="text-2xl font-bold mb-3">Input Email</h3>
+        <p class="leading-8 text-justify">
+          Digunakan untuk memasukkan alamat email.
+        </p>
+      </div>
+
+      <!-- Password -->
+      <div class="bg-gradient-to-br from-purple-500 to-pink-500 p-6 rounded-3xl text-white shadow-xl hover:scale-105 transition duration-300">
+        <div class="text-4xl mb-4">🔒</div>
+        <h3 class="text-2xl font-bold mb-3">Input Password</h3>
+        <p class="leading-8 text-justify">
+          Digunakan untuk memasukkan kata sandi yang disembunyikan.
+        </p>
+      </div>
+
+    </div>
+
+    <!-- Code Editor -->
+    <div class="relative group mb-10">
+
+      <!-- Glow -->
+      <div class="absolute -inset-1 bg-gradient-to-r from-cyan-500 via-blue-500 to-purple-500 rounded-[28px] blur opacity-30 group-hover:opacity-60 transition duration-500"></div>
+
+      <div class="relative bg-[#08142b] rounded-[28px] overflow-hidden shadow-2xl border border-slate-700">
+
+        <!-- Editor Header -->
+        <div class="flex justify-between items-center px-6 py-4 bg-[#1b263b] border-b border-slate-700">
+          <div class="flex gap-3">
+            <div class="w-4 h-4 bg-red-400 rounded-full"></div>
+            <div class="w-4 h-4 bg-yellow-400 rounded-full"></div>
+            <div class="w-4 h-4 bg-green-400 rounded-full"></div>
+          </div>
+          <span class="text-gray-300 text-sm">Contoh Form HTML</span>
+        </div>
+
+        <!-- Code -->
+        <pre class="p-8 overflow-x-auto leading-9 text-lg font-mono text-white">
+<code>
+<span class="text-blue-400">&lt;form&gt;</span>
+
+Nama:
+<span class="text-cyan-400">&lt;input type="text"&gt;</span>
+
+Email:
+<span class="text-green-400">&lt;input type="email"&gt;</span>
+
+Password:
+<span class="text-purple-400">&lt;input type="password"&gt;</span>
+
+<span class="text-pink-400">&lt;button&gt;</span>Kirim<span class="text-pink-400">&lt;/button&gt;</span>
+
+<span class="text-blue-400">&lt;/form&gt;</span>
+</code>
+        </pre>
+      </div>
+    </div>
+
+    <!-- Simulasi Form -->
+    <div class="glass p-8 rounded-3xl shadow-xl">
+
+      <h3 class="text-2xl font-bold mb-6 text-center text-gray-700">
+        🖥 Simulasi Form
+      </h3>
+
+      <form class="space-y-5">
+
+        <div>
+          <label class="block mb-2 font-semibold text-gray-700">Nama</label>
+          <input 
+            type="text" 
+            placeholder="Masukkan nama"
+            class="w-full p-4 rounded-2xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-cyan-500"
+          >
+        </div>
+
+        <div>
+          <label class="block mb-2 font-semibold text-gray-700">Email</label>
+          <input 
+            type="email" 
+            placeholder="Masukkan email"
+            class="w-full p-4 rounded-2xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-green-500"
+          >
+        </div>
+
+        <div>
+          <label class="block mb-2 font-semibold text-gray-700">Password</label>
+          <input 
+            type="password" 
+            placeholder="Masukkan password"
+            class="w-full p-4 rounded-2xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-purple-500"
+          >
+        </div>
+
+        <button 
+          type="button"
+          class="w-full py-4 rounded-2xl bg-gradient-to-r from-cyan-500 to-purple-500 text-white font-bold shadow-lg hover:scale-105 transition duration-300"
+        >
+          Kirim
+        </button>
+
+      </form>
+
+    </div>
+
+    <!-- Kesimpulan -->
+    <div class="mt-10 bg-white/70 p-6 rounded-3xl">
+      <h3 class="font-bold text-xl mb-4">📌 Kesimpulan</h3>
+      <p class="text-gray-700 text-justify leading-8">
+        Form HTML adalah elemen penting untuk menerima data dari pengguna. 
+        Dengan form, website dapat melakukan login, pendaftaran, pencarian, 
+        dan berbagai interaksi lainnya.
+      </p>
+    </div>
+
+  </div>
+
+</section>
+<section class="mb-24 mt-24 relative overflow-hidden">
+
+  <!-- Background Blur Gradient -->
+  <div class="absolute inset-0 -z-10">
+    <div class="absolute top-10 left-10 w-72 h-72 bg-red-400/20 blur-[120px] rounded-full animate-pulse"></div>
+    <div class="absolute bottom-10 right-10 w-72 h-72 bg-orange-400/20 blur-[120px] rounded-full animate-pulse"></div>
+  </div>
+
+  <!-- Main Container -->
+  <div class="glass p-10 rounded-[35px] shadow-2xl border border-white/20">
+
+    <!-- Header -->
+    <div class="text-center mb-12">
+
+      <div class="inline-block px-6 py-2 rounded-full bg-gradient-to-r from-red-500 to-orange-500 text-white text-sm font-semibold mb-4 shadow-lg">
+        Wajib Dihindari
+      </div>
+
+      <h2 class="text-4xl font-bold mb-4 bg-gradient-to-r from-red-500 via-orange-500 to-yellow-500 bg-clip-text text-transparent">
+        🐞 Kesalahan Umum HTML
+      </h2>
+
+      <p class="text-gray-600 max-w-3xl mx-auto leading-8 text-justify">
+        Saat belajar HTML, ada beberapa kesalahan yang sering dilakukan pemula. 
+        Kesalahan ini dapat menyebabkan halaman website tidak berjalan dengan baik 
+        atau tampil tidak sesuai yang diinginkan.
+      </p>
+
+    </div>
+
+    <!-- Error Cards -->
+    <div class="grid md:grid-cols-3 gap-6">
+
+      <!-- Error 1 -->
+      <div class="bg-gradient-to-br from-red-500 to-rose-600 p-6 rounded-3xl text-white shadow-xl hover:scale-105 transition duration-300">
+        <div class="text-4xl mb-4">❌</div>
+        <h3 class="text-2xl font-bold mb-3">Lupa Menutup Tag</h3>
+        <p class="leading-8 text-justify mb-4">
+          Tag pembuka harus memiliki tag penutup agar struktur HTML benar.
+        </p>
+
+        <div class="bg-black/20 p-4 rounded-2xl text-sm">
+          Salah: &lt;p&gt;Halo
+          <br><br>
+          Benar: &lt;p&gt;Halo&lt;/p&gt;
+        </div>
+      </div>
+
+      <!-- Error 2 -->
+      <div class="bg-gradient-to-br from-orange-500 to-amber-600 p-6 rounded-3xl text-white shadow-xl hover:scale-105 transition duration-300">
+        <div class="text-4xl mb-4">⚠️</div>
+        <h3 class="text-2xl font-bold mb-3">Salah Menulis Atribut</h3>
+        <p class="leading-8 text-justify mb-4">
+          Penulisan atribut harus benar agar elemen berjalan sesuai fungsi.
+        </p>
+
+        <div class="bg-black/20 p-4 rounded-2xl text-sm">
+          Salah: href=google
+          <br><br>
+          Benar: href="google.com"
+        </div>
+      </div>
+
+      <!-- Error 3 -->
+      <div class="bg-gradient-to-br from-yellow-500 to-orange-500 p-6 rounded-3xl text-white shadow-xl hover:scale-105 transition duration-300">
+        <div class="text-4xl mb-4">🖼</div>
+        <h3 class="text-2xl font-bold mb-3">Tidak Pakai Alt</h3>
+        <p class="leading-8 text-justify mb-4">
+          Gambar sebaiknya memiliki atribut alt untuk deskripsi gambar.
+        </p>
+
+        <div class="bg-black/20 p-4 rounded-2xl text-sm">
+          Salah: &lt;img src="foto.jpg"&gt;
+          <br><br>
+          Benar: &lt;img src="foto.jpg" alt="Foto"&gt;
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Tips Box -->
+    <div class="mt-10 bg-gradient-to-r from-red-50 to-orange-50 p-6 rounded-3xl border border-red-100">
+
+      <h3 class="text-xl font-bold mb-4 text-red-600">
+        💡 Tips Menghindari Kesalahan
+      </h3>
+
+      <ul class="space-y-3 text-gray-700 leading-8">
+        <li>✔ Periksa kembali tag pembuka dan penutup.</li>
+        <li>✔ Pastikan atribut ditulis dengan benar.</li>
+        <li>✔ Gunakan alt pada gambar.</li>
+        <li>✔ Uji hasil kode di browser.</li>
+      </ul>
+
+    </div>
+
+  </div>
+
+</section>
+ <div class="text-center py-20 bg-blue-600 rounded-[3rem] text-white shadow-2xl shadow-blue-200">
+            <h2 class="text-3xl font-bold mb-6">Sudah Paham Materinya?</h2>
+            <p class="mb-10 text-blue-100 max-w-md mx-auto">Mari uji kemampuanmu dengan mencoba simulator interaktif sekarang!</p>
+          <a href="#"
+onclick="event.preventDefault(); loadPage('simulatorhtml.html','simulator');" class="inline-block bg-white text-blue-600 px-12 py-5 rounded-2xl text-xl font-extrabold hover:scale-105 transition-transform shadow-xl">
+                🎮 Mulai Simulator
+            </a>
+        </div>
+</main>
+
+</body>
+</html>

@@ -1,0 +1,1549 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Materi Struktur Data Python</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap');
+
+body{
+font-family:'Plus Jakarta Sans',sans-serif;
+background:#f8fafc;
+background-image:
+radial-gradient(at 0% 0%, rgba(59,130,246,.15) 0px, transparent 50%),
+radial-gradient(at 100% 0%, rgba(168,85,247,.15) 0px, transparent 50%);
+}
+
+.glass{
+background:rgba(255,255,255,.7);
+backdrop-filter:blur(12px);
+border:1px solid rgba(255,255,255,.5);
+}
+
+.hero-gradient{
+background:linear-gradient(135deg,#2563eb 0%,#7c3aed 100%);
+}
+
+pre{
+overflow-x:auto;
+}
+</style>
+</head>
+
+<body class="leading-relaxed text-slate-800">
+
+<!-- SIDEBAR -->
+<nav class="fixed left-6 top-1/2 -translate-y-1/2 z-40 hidden lg:flex flex-col gap-4">
+
+<a href="#"
+onclick="event.preventDefault(); loadPage('kelas_xi.html','kelas');"
+class="group relative inline-flex items-center gap-3 px-6 py-3 rounded-2xl
+bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600
+text-white font-semibold shadow-lg hover:scale-105 transition duration-300 overflow-hidden mb-2">
+
+<div class="absolute inset-0 bg-white/20 translate-x-[-100%] group-hover:translate-x-[100%] transition duration-700"></div>
+
+<div class="relative z-10 w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center">
+⬅
+</div>
+
+<div class="relative z-10 flex flex-col leading-tight">
+<span class="text-sm text-blue-100">Kembali ke</span>
+<span class="font-bold">Kelas XI</span>
+</div>
+
+</a>
+
+<a href="#struktur" class="glass px-5 py-3 rounded-2xl font-semibold">🧠 Struktur Data</a>
+<a href="#list" class="glass px-5 py-3 rounded-2xl font-semibold">📦 List</a>
+<a href="#tuple" class="glass px-5 py-3 rounded-2xl font-semibold">📌 Tuple</a>
+<a href="#dictionary" class="glass px-5 py-3 rounded-2xl font-semibold">📚 Dictionary</a>
+<a href="#set" class="glass px-5 py-3 rounded-2xl font-semibold">🎯 Set</a>
+<a href="#kombinasi" class="glass px-5 py-3 rounded-2xl font-semibold">🔄 Kombinasi</a>
+
+<a href="#simulator"
+class="bg-blue-600 text-white px-5 py-3 rounded-2xl font-bold shadow-lg">
+🎮 Simulator
+</a>
+
+</nav>
+
+<!-- HERO -->
+<header class="hero-gradient text-white py-24 px-6 text-center relative overflow-hidden">
+<div class="relative z-10">
+
+<h1 class="text-5xl md:text-7xl font-extrabold mb-4">
+📊 Struktur Data Python
+</h1>
+
+<p class="text-xl md:text-2xl text-blue-100 font-medium">
+Materi Informatika Kelas XI
+</p>
+
+</div>
+</header>
+
+<main class="max-w-6xl mx-auto px-6 py-12">
+
+<!-- TUJUAN -->
+<section class="mb-16">
+<div class="glass p-10 rounded-[2.5rem] border-l-[12px] border-blue-500">
+
+<h2 class="text-3xl font-bold mb-6 text-blue-600">
+🎯 Tujuan Pembelajaran
+</h2>
+
+<ul class="space-y-3 text-lg text-gray-700">
+<li>✅ Memahami struktur data Python</li>
+<li>✅ Menggunakan List</li>
+<li>✅ Menggunakan Tuple</li>
+<li>✅ Menggunakan Dictionary</li>
+<li>✅ Menggunakan Set</li>
+<li>✅ Mengolah data dalam program</li>
+</ul>
+
+</div>
+</section>
+
+<!-- APA ITU -->
+<section id="struktur" class="mb-24 scroll-mt-24">
+  <div class="glass p-10 rounded-[35px] shadow-2xl hover:shadow-indigo-200 transition duration-500">
+
+    <!-- Header -->
+    <div class="flex items-center gap-4 mb-8">
+      <div class="w-16 h-16 rounded-2xl bg-gradient-to-r from-indigo-500 to-purple-500 flex items-center justify-center text-3xl shadow-lg">
+        🧠
+      </div>
+      <div>
+        <h2 class="text-4xl font-bold text-indigo-700">
+          Apa itu Struktur Data?
+        </h2>
+        <p class="text-gray-500 mt-2">
+          Memahami cara data disimpan dan dikelola dalam program
+        </p>
+      </div>
+    </div>
+
+    <!-- Penjelasan -->
+    <div class="space-y-6">
+
+      <p class="text-lg text-gray-700 leading-8 text-justify">
+        Struktur data adalah cara menyimpan, mengatur, dan mengelola data
+        agar data tersebut dapat digunakan dengan efisien di dalam program.
+      </p>
+
+      <p class="text-lg text-gray-700 leading-8 text-justify">
+        Dalam dunia pemrograman, data bisa berupa angka, teks, daftar nilai,
+        data siswa, hingga data transaksi.
+      </p>
+
+      <p class="text-lg text-gray-700 leading-8 text-justify">
+        Jika data tidak memiliki struktur yang baik, maka program akan sulit
+        mencari, mengubah, atau menghapus data tersebut.
+      </p>
+
+    </div>
+
+    <!-- Card interaktif -->
+    <div class="grid md:grid-cols-2 gap-8 mt-12">
+
+      <div class="group bg-gradient-to-br from-blue-50 to-blue-100 p-8 rounded-3xl hover:scale-105 transition duration-500 shadow-lg">
+        <div class="text-4xl mb-4 group-hover:rotate-12 transition">
+          📚
+        </div>
+        <h3 class="font-bold text-2xl mb-4 text-blue-700">
+          Analogi Buku
+        </h3>
+
+        <p class="mb-3 text-gray-700">
+          <strong>Buku</strong> = Data
+        </p>
+
+        <p class="mb-3 text-gray-700">
+          <strong>Rak Buku</strong> = Struktur Data
+        </p>
+
+        <p class="text-gray-600 leading-7">
+          Sama seperti buku yang disusun di rak agar mudah ditemukan,
+          data juga perlu disusun dengan struktur yang baik.
+        </p>
+      </div>
+
+      <div class="group bg-gradient-to-br from-purple-50 to-purple-100 p-8 rounded-3xl hover:scale-105 transition duration-500 shadow-lg">
+        <div class="text-4xl mb-4 group-hover:rotate-12 transition">
+          ⚡
+        </div>
+        <h3 class="font-bold text-2xl mb-4 text-purple-700">
+          Fungsi Struktur Data
+        </h3>
+
+        <ul class="space-y-3 text-gray-700">
+          <li>✅ Menyimpan data dengan rapi</li>
+          <li>✅ Memudahkan pencarian data</li>
+          <li>✅ Mempercepat pengolahan data</li>
+          <li>✅ Menghapus data lebih mudah</li>
+          <li>✅ Menambah data lebih praktis</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Penting -->
+    <div class="mt-12 p-8 rounded-3xl bg-gradient-to-r from-indigo-500 to-blue-500 text-white shadow-xl hover:scale-[1.02] transition duration-500">
+
+      <h3 class="text-2xl font-bold mb-4">
+        🎯 Mengapa Struktur Data Penting?
+      </h3>
+
+      <p class="leading-8 text-white/90">
+        Struktur data membantu program bekerja lebih cepat, lebih efisien,
+        dan lebih mudah dikelola terutama ketika jumlah data semakin besar.
+      </p>
+
+    </div>
+
+    <!-- Contoh kehidupan -->
+    <div class="mt-12">
+      <h3 class="text-2xl font-bold mb-6 text-green-700">
+        🌍 Contoh Struktur Data dalam Kehidupan
+      </h3>
+
+      <div class="grid md:grid-cols-2 gap-5">
+
+        <div class="bg-green-50 p-5 rounded-2xl hover:shadow-lg transition">
+          📱 Kontak HP
+        </div>
+
+        <div class="bg-green-50 p-5 rounded-2xl hover:shadow-lg transition">
+          🎵 Playlist Lagu
+        </div>
+
+        <div class="bg-green-50 p-5 rounded-2xl hover:shadow-lg transition">
+          🛒 Keranjang Belanja
+        </div>
+
+        <div class="bg-green-50 p-5 rounded-2xl hover:shadow-lg transition">
+          🏫 Data Siswa
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Code Block Style seperti gambar -->
+    <div class="mt-14">
+
+      <h3 class="text-2xl font-bold mb-6 text-yellow-600">
+        💻 Contoh Struktur Data di Python
+      </h3>
+
+      <div class="rounded-[30px] overflow-hidden shadow-2xl border border-slate-700">
+
+        <!-- top bar -->
+        <div class="bg-slate-800 px-6 py-4 flex justify-between items-center">
+
+          <div class="flex gap-3">
+            <div class="w-4 h-4 rounded-full bg-red-400"></div>
+            <div class="w-4 h-4 rounded-full bg-yellow-400"></div>
+            <div class="w-4 h-4 rounded-full bg-green-400"></div>
+          </div>
+
+          <div class="text-gray-400 text-sm">
+            Contoh Code Python
+          </div>
+
+        </div>
+
+        <!-- code body -->
+        <div class="bg-[#07152d] p-8 overflow-x-auto">
+
+<pre class="text-lg leading-10"><code>
+<span class="text-blue-400"># Menyimpan daftar nama siswa</span>
+
+<span class="text-white">siswa</span> <span class="text-yellow-400">=</span> <span class="text-green-400">["Andi", "Budi", "Citra"]</span>
+
+<span class="text-purple-400">print</span><span class="text-white">(siswa)</span>
+
+<span class="text-purple-400">print</span><span class="text-white">(siswa[</span><span class="text-yellow-400">0</span><span class="text-white">])</span>
+<span class="text-blue-400"># mengambil data pertama</span>
+</code></pre>
+
+        </div>
+
+      </div>
+
+      <p class="mt-6 text-gray-600 leading-8 text-justify">
+        Pada contoh di atas, data siswa disimpan dalam 
+        <strong>List</strong>. Dengan struktur data, kita dapat
+        mengambil data berdasarkan urutan (index).
+      </p>
+
+    </div>
+
+    <!-- Kesimpulan -->
+    <div class="mt-14 bg-gradient-to-r from-yellow-50 to-orange-50 p-8 rounded-3xl border-l-4 border-yellow-500 shadow-lg">
+
+      <h3 class="text-2xl font-bold mb-4 text-yellow-700">
+        📌 Kesimpulan
+      </h3>
+
+      <p class="text-gray-700 leading-8 text-justify">
+        Struktur data adalah fondasi penting dalam pemrograman.
+        Dengan struktur data, data menjadi lebih terorganisir,
+        lebih cepat diproses, dan lebih mudah dikelola.
+      </p>
+
+    </div>
+
+  </div>
+</section>
+
+
+<!-- LIST -->
+<section id="list" class="mb-24 scroll-mt-24">
+  <div class="glass p-10 rounded-[35px] shadow-2xl border border-white/30">
+
+    <!-- Header Materi -->
+    <div class="flex items-center gap-5 mb-10">
+      <div class="w-20 h-20 rounded-3xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-4xl shadow-lg">
+        📦
+      </div>
+
+      <div>
+        <h2 class="text-4xl font-bold text-blue-700">
+          Struktur Data: List
+        </h2>
+        <p class="text-gray-500 mt-2 text-lg">
+          Menyimpan banyak data dalam satu variabel
+        </p>
+      </div>
+    </div>
+
+    <!-- Pengertian -->
+    <div class="bg-gradient-to-r from-blue-50 to-indigo-50 p-8 rounded-3xl mb-10">
+      <h3 class="text-2xl font-bold text-blue-700 mb-5">
+        📘 Pengertian List
+      </h3>
+
+      <p class="text-gray-700 leading-8 text-lg text-justify mb-5">
+        List adalah salah satu struktur data dalam Python yang digunakan untuk
+        menyimpan banyak data di dalam satu variabel.
+      </p>
+
+      <p class="text-gray-700 leading-8 text-lg text-justify mb-5">
+        Jika biasanya satu variabel hanya menyimpan satu nilai, maka List
+        memungkinkan kita menyimpan banyak nilai sekaligus secara berurutan.
+      </p>
+
+      <p class="text-gray-700 leading-8 text-lg text-justify">
+        Data di dalam List disimpan berdasarkan urutan dan setiap data memiliki
+        posisi yang disebut <strong>index</strong>.
+      </p>
+    </div>
+
+    <!-- Kenapa pakai list -->
+    <div class="grid md:grid-cols-2 gap-8 mb-10">
+
+      <div class="bg-white p-8 rounded-3xl shadow-lg hover:shadow-xl transition duration-500 border border-blue-100">
+        <h3 class="text-2xl font-bold text-indigo-700 mb-4">
+          🎯 Mengapa Menggunakan List?
+        </h3>
+
+        <ul class="space-y-4 text-gray-700 leading-8">
+          <li>✅ Menyimpan banyak data sekaligus</li>
+          <li>✅ Data lebih rapi dan terorganisir</li>
+          <li>✅ Mudah menambah data baru</li>
+          <li>✅ Mudah menghapus data</li>
+          <li>✅ Mudah mencari data tertentu</li>
+        </ul>
+      </div>
+
+      <div class="bg-white p-8 rounded-3xl shadow-lg hover:shadow-xl transition duration-500 border border-purple-100">
+        <h3 class="text-2xl font-bold text-purple-700 mb-4">
+          🧠 Analogi Sederhana
+        </h3>
+
+        <p class="text-gray-700 leading-8 text-justify">
+          Bayangkan List seperti rak sepatu.
+          Dalam satu rak, kita bisa menyimpan banyak sepatu.
+          Setiap sepatu memiliki posisi tertentu sehingga mudah ditemukan.
+        </p>
+
+        <div class="mt-5 bg-purple-50 p-5 rounded-2xl">
+          👟 Rak = List<br>
+          👟 Sepatu = Data
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Cara kerja -->
+    <div class="bg-green-50 p-8 rounded-3xl mb-10">
+      <h3 class="text-2xl font-bold text-green-700 mb-5">
+        ⚙ Cara Kerja List
+      </h3>
+
+      <p class="text-gray-700 leading-8 text-lg mb-4">
+        List menggunakan index untuk mengakses data.
+      </p>
+
+      <div class="grid md:grid-cols-3 gap-4">
+
+        <div class="bg-white p-5 rounded-2xl text-center shadow">
+          Index 0 → Andi
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl text-center shadow">
+          Index 1 → Budi
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl text-center shadow">
+          Index 2 → Citra
+        </div>
+
+      </div>
+
+      <p class="mt-5 text-gray-700 leading-8">
+        Index selalu dimulai dari angka 0.
+      </p>
+    </div>
+
+    <!-- Code -->
+    <div class="mb-10">
+
+      <h3 class="text-2xl font-bold text-yellow-600 mb-6">
+        💻 Contoh Program List
+      </h3>
+
+      <div class="rounded-[30px] overflow-hidden shadow-2xl">
+
+        <div class="bg-slate-800 px-6 py-4 flex items-center gap-3">
+          <div class="w-4 h-4 rounded-full bg-red-500"></div>
+          <div class="w-4 h-4 rounded-full bg-yellow-400"></div>
+          <div class="w-4 h-4 rounded-full bg-green-500"></div>
+          <span class="text-gray-300 ml-6 font-mono text-sm">list.py</span>
+        </div>
+
+<pre class="bg-slate-950 text-white p-8 text-lg"><code>
+data = ["Andi", "Budi", "Citra"]
+
+print(data)
+print(data[0])
+
+data.append("Dina")
+data.remove("Budi")
+
+print(data)
+</code></pre>
+
+      </div>
+    </div>
+
+    <!-- Penjelasan kode -->
+    <div class="bg-yellow-50 p-8 rounded-3xl mb-10">
+      <h3 class="text-2xl font-bold text-yellow-700 mb-5">
+        🔍 Penjelasan Program
+      </h3>
+
+      <div class="space-y-5">
+
+        <div class="bg-white p-5 rounded-2xl shadow">
+          <strong>Membuat List:</strong><br>
+          Menyimpan 3 nama dalam satu variabel.
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl shadow">
+          <strong>print(data):</strong><br>
+          Menampilkan semua isi List.
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl shadow">
+          <strong>print(data[0]):</strong><br>
+          Mengambil data pertama.
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl shadow">
+          <strong>append("Dina"):</strong><br>
+          Menambahkan data baru.
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl shadow">
+          <strong>remove("Budi"):</strong><br>
+          Menghapus data tertentu.
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Contoh penggunaan -->
+    <div class="bg-purple-50 p-8 rounded-3xl mb-10">
+      <h3 class="text-2xl font-bold text-purple-700 mb-5">
+        🌍 Contoh Penggunaan List
+      </h3>
+
+      <div class="grid md:grid-cols-2 gap-5">
+
+        <div class="bg-white p-5 rounded-2xl shadow hover:scale-105 transition">
+          👨‍🎓 Menyimpan nama siswa
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl shadow hover:scale-105 transition">
+          📚 Daftar buku perpustakaan
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl shadow hover:scale-105 transition">
+          🛒 Daftar belanja
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl shadow hover:scale-105 transition">
+          🎵 Playlist lagu
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Tips -->
+    <div class="bg-blue-50 p-8 rounded-3xl mb-10 border-l-4 border-blue-500">
+      <h3 class="text-2xl font-bold text-blue-700 mb-4">
+        💡 Tips Penting
+      </h3>
+
+      <p class="text-gray-700 leading-8">
+        Ingat: List menggunakan index mulai dari 0, bukan 1.
+        Jadi data pertama selalu berada pada index 0.
+      </p>
+    </div>
+
+    <!-- Kesimpulan -->
+    <div class="bg-gradient-to-r from-orange-50 to-yellow-50 p-8 rounded-3xl border-l-4 border-yellow-500">
+      <h3 class="text-2xl font-bold text-yellow-700 mb-4">
+        📌 Kesimpulan
+      </h3>
+
+      <p class="text-gray-700 leading-8 text-justify">
+        List adalah struktur data yang sangat berguna untuk menyimpan banyak
+        data dalam satu variabel. Dengan List, data menjadi lebih mudah
+        dikelola, diakses, ditambah, dan dihapus.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- TUPLE -->
+<section id="tuple" class="mb-24 scroll-mt-24">
+  <div class="glass p-10 rounded-[35px] shadow-2xl border border-white/30">
+
+    <!-- Header -->
+    <div class="flex items-center gap-5 mb-10">
+      <div class="w-20 h-20 rounded-3xl bg-gradient-to-br from-purple-500 to-pink-600 flex items-center justify-center text-4xl shadow-lg">
+        📌
+      </div>
+
+      <div>
+        <h2 class="text-4xl font-bold text-purple-700">
+          Struktur Data: Tuple
+        </h2>
+        <p class="text-gray-500 mt-2 text-lg">
+          Menyimpan data yang tetap dan tidak dapat diubah
+        </p>
+      </div>
+    </div>
+
+    <!-- Pengertian -->
+    <div class="bg-gradient-to-r from-purple-50 to-pink-50 p-8 rounded-3xl mb-10">
+      <h3 class="text-2xl font-bold text-purple-700 mb-5">
+        📘 Pengertian Tuple
+      </h3>
+
+      <p class="text-gray-700 leading-8 text-lg text-justify mb-5">
+        Tuple adalah struktur data di Python yang digunakan untuk menyimpan
+        banyak data dalam satu variabel, mirip seperti List.
+      </p>
+
+      <p class="text-gray-700 leading-8 text-lg text-justify mb-5">
+        Perbedaannya adalah Tuple bersifat <strong>immutable</strong>,
+        artinya data di dalam Tuple tidak dapat diubah setelah dibuat.
+      </p>
+
+      <p class="text-gray-700 leading-8 text-lg text-justify">
+        Tuple ditulis menggunakan tanda kurung biasa <strong>( )</strong>.
+      </p>
+    </div>
+
+    <!-- Fungsi & Analogi -->
+    <div class="grid md:grid-cols-2 gap-8 mb-10">
+
+      <div class="bg-white p-8 rounded-3xl shadow-lg border border-purple-100 hover:shadow-xl transition">
+        <h3 class="text-2xl font-bold text-purple-700 mb-4">
+          🎯 Fungsi Tuple
+        </h3>
+
+        <ul class="space-y-4 text-gray-700 leading-8">
+          <li>✅ Menyimpan data tetap</li>
+          <li>✅ Menjaga data agar tidak berubah</li>
+          <li>✅ Lebih aman untuk data penting</li>
+          <li>✅ Lebih cepat diproses dibanding List</li>
+        </ul>
+      </div>
+
+      <div class="bg-white p-8 rounded-3xl shadow-lg border border-pink-100 hover:shadow-xl transition">
+        <h3 class="text-2xl font-bold text-pink-700 mb-4">
+          🧠 Analogi Tuple
+        </h3>
+
+        <p class="text-gray-700 leading-8 text-justify">
+          Bayangkan Tuple seperti data tanggal lahir.
+          Setelah ditetapkan, tanggal lahir tidak berubah.
+          Jadi cocok menggunakan Tuple.
+        </p>
+
+        <div class="mt-5 bg-pink-50 p-5 rounded-2xl">
+          🎂 Tanggal lahir = Tuple
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Cara kerja -->
+    <div class="bg-purple-50 p-8 rounded-3xl mb-10">
+      <h3 class="text-2xl font-bold text-purple-700 mb-5">
+        ⚙ Cara Kerja Tuple
+      </h3>
+
+      <p class="text-gray-700 leading-8 mb-5">
+        Tuple menggunakan index seperti List.
+      </p>
+
+      <div class="grid md:grid-cols-3 gap-4">
+        <div class="bg-white p-5 rounded-2xl text-center shadow">
+          Index 0 → Andi
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl text-center shadow">
+          Index 1 → Budi
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl text-center shadow">
+          Index 2 → Citra
+        </div>
+      </div>
+    </div>
+
+    <!-- Code -->
+    <div class="mb-10">
+
+      <h3 class="text-2xl font-bold text-yellow-600 mb-6">
+        💻 Contoh Program Tuple
+      </h3>
+
+      <div class="rounded-[30px] overflow-hidden shadow-2xl">
+
+        <div class="bg-slate-800 px-6 py-4 flex items-center gap-3">
+          <div class="w-4 h-4 rounded-full bg-red-500"></div>
+          <div class="w-4 h-4 rounded-full bg-yellow-400"></div>
+          <div class="w-4 h-4 rounded-full bg-green-500"></div>
+        </div>
+
+<pre class="bg-slate-950 text-white p-8 text-lg"><code>
+data = ("Andi", "Budi", "Citra")
+
+print(data[0])
+</code></pre>
+
+      </div>
+    </div>
+
+    <!-- Penjelasan kode -->
+    <div class="bg-yellow-50 p-8 rounded-3xl mb-10">
+      <h3 class="text-2xl font-bold text-yellow-700 mb-5">
+        🔍 Penjelasan Program
+      </h3>
+
+      <div class="space-y-4 text-gray-700">
+        <p><strong>data = (...)</strong> → Membuat Tuple</p>
+        <p><strong>print(data[0])</strong> → Mengambil data pertama</p>
+      </div>
+    </div>
+
+    <!-- Contoh penggunaan -->
+    <div class="bg-blue-50 p-8 rounded-3xl mb-10">
+      <h3 class="text-2xl font-bold text-blue-700 mb-5">
+        🌍 Contoh Penggunaan Tuple
+      </h3>
+
+      <div class="grid md:grid-cols-2 gap-5">
+        <div class="bg-white p-5 rounded-2xl shadow">🎂 Tanggal lahir</div>
+        <div class="bg-white p-5 rounded-2xl shadow">🌍 Koordinat lokasi</div>
+        <div class="bg-white p-5 rounded-2xl shadow">📐 Ukuran tetap</div>
+        <div class="bg-white p-5 rounded-2xl shadow">📅 Hari dalam seminggu</div>
+      </div>
+    </div>
+
+    <!-- Kesimpulan -->
+    <div class="bg-gradient-to-r from-purple-50 to-pink-50 p-8 rounded-3xl border-l-4 border-purple-500">
+      <h3 class="text-2xl font-bold text-purple-700 mb-4">
+        📌 Kesimpulan
+      </h3>
+
+      <p class="text-gray-700 leading-8 text-justify">
+        Tuple cocok digunakan ketika data bersifat tetap dan tidak boleh berubah.
+        Struktur data ini lebih aman dan efisien untuk menyimpan data permanen.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- LOOP LIST -->
+<section id="loop-list" class="mb-24 scroll-mt-24">
+<div class="glass p-10 rounded-[35px] shadow-2xl border border-white/30">
+
+<div class="flex items-center gap-4 mb-8">
+<div class="w-16 h-16 rounded-2xl bg-gradient-to-r from-cyan-500 to-blue-500 flex items-center justify-center text-white text-3xl shadow-lg">
+🔁
+</div>
+
+<div>
+<h2 class="text-4xl font-bold text-cyan-700">
+Loop pada List
+</h2>
+<p class="text-gray-500 mt-1">
+Membaca semua data dalam list
+</p>
+</div>
+</div>
+
+<p class="text-gray-700 leading-8 mb-8">
+List biasanya digunakan bersama perulangan agar semua data bisa dibaca satu per satu.
+</p>
+
+<div class="rounded-[30px] overflow-hidden shadow-2xl">
+<div class="bg-slate-800 px-6 py-4 flex items-center gap-3">
+<div class="w-4 h-4 rounded-full bg-red-500"></div>
+<div class="w-4 h-4 rounded-full bg-yellow-400"></div>
+<div class="w-4 h-4 rounded-full bg-green-500"></div>
+<span class="text-gray-300 ml-6 font-mono text-sm">loop_list.py</span>
+</div>
+
+<pre class="bg-slate-950 text-white p-8 text-lg overflow-x-auto"><code>
+data = ["Andi", "Budi", "Citra"]
+
+for nama in data:
+    print(nama)
+</code></pre>
+</div>
+
+</div>
+</section>
+
+
+<!-- TUPLE -->
+<section id="tuple" class="mb-24 scroll-mt-24">
+<div class="glass p-10 rounded-[35px] shadow-2xl border border-white/30">
+
+<div class="flex items-center gap-4 mb-8">
+<div class="w-16 h-16 rounded-2xl bg-gradient-to-r from-purple-500 to-pink-500 flex items-center justify-center text-white text-3xl shadow-lg">
+📦
+</div>
+
+<div>
+<h2 class="text-4xl font-bold text-purple-700">
+Tuple
+</h2>
+<p class="text-gray-500 mt-1">
+Struktur data yang tidak bisa diubah
+</p>
+</div>
+</div>
+
+<p class="text-gray-700 leading-8 mb-8">
+Tuple mirip dengan List, tetapi isi datanya tetap (immutable).
+Cocok untuk data yang tidak boleh berubah.
+</p>
+
+<div class="rounded-[30px] overflow-hidden shadow-2xl mb-10">
+<div class="bg-slate-800 px-6 py-4 flex items-center gap-3">
+<div class="w-4 h-4 rounded-full bg-red-500"></div>
+<div class="w-4 h-4 rounded-full bg-yellow-400"></div>
+<div class="w-4 h-4 rounded-full bg-green-500"></div>
+<span class="text-gray-300 ml-6 font-mono text-sm">tuple.py</span>
+</div>
+
+<pre class="bg-slate-950 text-white p-8 text-lg overflow-x-auto"><code>
+data = ("Andi", "Budi", "Citra")
+
+print(data[0])
+</code></pre>
+</div>
+
+<!-- PERBANDINGAN -->
+<div class="mt-10">
+
+<h3 class="text-2xl font-bold text-pink-700 mb-6">
+📌 Perbandingan List dan Tuple
+</h3>
+
+<div class="grid md:grid-cols-2 gap-6">
+
+<div class="bg-blue-50 p-6 rounded-2xl border border-blue-200">
+<h4 class="font-bold text-blue-700 mb-4">
+List
+</h4>
+
+<ul class="space-y-2 text-gray-700">
+<li>✅ Bisa diubah</li>
+<li>✅ Bisa tambah data</li>
+<li>✅ Bisa hapus data</li>
+<li>📝 Menggunakan []</li>
+</ul>
+</div>
+
+<div class="bg-purple-50 p-6 rounded-2xl border border-purple-200">
+<h4 class="font-bold text-purple-700 mb-4">
+Tuple
+</h4>
+
+<ul class="space-y-2 text-gray-700">
+<li>❌ Tidak bisa diubah</li>
+<li>❌ Tidak bisa tambah data</li>
+<li>❌ Tidak bisa hapus data</li>
+<li>📝 Menggunakan ()</li>
+</ul>
+</div>
+
+</div>
+
+</div>
+
+</div>
+</section>
+
+
+<!-- DICTIONARY -->
+<section id="dictionary" class="mb-24 scroll-mt-24">
+<div class="glass p-10 rounded-[35px] shadow-2xl border border-white/30">
+
+<!-- Header -->
+<div class="flex items-center gap-4 mb-8">
+
+<div class="w-16 h-16 rounded-2xl bg-gradient-to-r from-green-500 to-emerald-500 flex items-center justify-center text-white text-3xl shadow-lg">
+📚
+</div>
+
+<div>
+<h2 class="text-4xl font-bold text-green-700">
+Dictionary
+</h2>
+<p class="text-gray-500 mt-1">
+Menyimpan data dalam pasangan key dan value
+</p>
+</div>
+
+</div>
+
+<!-- Penjelasan -->
+<div class="space-y-6 text-gray-700 leading-8">
+
+<p>
+Dictionary adalah struktur data yang digunakan untuk menyimpan data
+dalam bentuk pasangan <strong>key</strong> dan <strong>value</strong>.
+</p>
+
+<p>
+Key adalah nama atau label data, sedangkan value adalah isi data tersebut.
+</p>
+
+<p>
+Dictionary sangat berguna untuk menyimpan data yang lebih terstruktur,
+misalnya data siswa, data barang, data pengguna, dan lainnya.
+</p>
+
+</div>
+
+<!-- Analogi -->
+<div class="mt-10 grid md:grid-cols-2 gap-6">
+
+<div class="bg-green-50 p-6 rounded-2xl border border-green-200">
+<h3 class="font-bold text-green-700 text-xl mb-3">
+📌 Analogi Dictionary
+</h3>
+
+<ul class="space-y-2 text-gray-700">
+<li>Nama → Andi</li>
+<li>Umur → 16</li>
+<li>Kelas → XI</li>
+</ul>
+</div>
+
+<div class="bg-emerald-50 p-6 rounded-2xl border border-emerald-200">
+<h3 class="font-bold text-emerald-700 text-xl mb-3">
+⚡ Struktur
+</h3>
+
+<p class="font-mono text-lg">
+key : value
+</p>
+</div>
+
+</div>
+
+<!-- Contoh Dasar -->
+<div class="mt-14">
+
+<h3 class="text-2xl font-bold text-green-700 mb-5">
+💻 Contoh Dictionary
+</h3>
+
+<div class="rounded-[30px] overflow-hidden shadow-2xl">
+
+<div class="bg-slate-800 px-6 py-4 flex items-center gap-3">
+<div class="w-4 h-4 rounded-full bg-red-500"></div>
+<div class="w-4 h-4 rounded-full bg-yellow-400"></div>
+<div class="w-4 h-4 rounded-full bg-green-500"></div>
+<span class="text-gray-300 ml-6 font-mono text-sm">dictionary.py</span>
+</div>
+
+<pre class="bg-slate-950 text-white p-8 text-lg overflow-x-auto"><code>
+siswa = {
+    "nama": "Andi",
+    "umur": 16
+}
+
+print(siswa)
+</code></pre>
+
+</div>
+
+</div>
+
+<!-- Akses Data -->
+<div class="mt-14">
+
+<h3 class="text-2xl font-bold text-blue-700 mb-5">
+📌 Mengambil Data Dictionary
+</h3>
+
+<p class="text-gray-700 mb-6">
+Untuk mengambil data, gunakan nama key.
+</p>
+
+<div class="rounded-[30px] overflow-hidden shadow-2xl">
+
+<div class="bg-slate-800 px-6 py-4 flex items-center gap-3">
+<div class="w-4 h-4 rounded-full bg-red-500"></div>
+<div class="w-4 h-4 rounded-full bg-yellow-400"></div>
+<div class="w-4 h-4 rounded-full bg-green-500"></div>
+</div>
+
+<pre class="bg-slate-950 text-white p-8 text-lg overflow-x-auto"><code>
+print(siswa["nama"])
+print(siswa["umur"])
+</code></pre>
+
+</div>
+
+</div>
+
+<!-- Tambah Data -->
+<div class="mt-14">
+
+<h3 class="text-2xl font-bold text-purple-700 mb-5">
+➕ Menambah Data
+</h3>
+
+<div class="rounded-[30px] overflow-hidden shadow-2xl">
+
+<div class="bg-slate-800 px-6 py-4 flex items-center gap-3">
+<div class="w-4 h-4 rounded-full bg-red-500"></div>
+<div class="w-4 h-4 rounded-full bg-yellow-400"></div>
+<div class="w-4 h-4 rounded-full bg-green-500"></div>
+</div>
+
+<pre class="bg-slate-950 text-white p-8 text-lg overflow-x-auto"><code>
+siswa["kelas"] = "XI"
+
+print(siswa)
+</code></pre>
+
+</div>
+
+</div>
+
+<!-- Ubah Data -->
+<div class="mt-14">
+
+<h3 class="text-2xl font-bold text-orange-700 mb-5">
+✏ Mengubah Data
+</h3>
+
+<div class="rounded-[30px] overflow-hidden shadow-2xl">
+
+<div class="bg-slate-800 px-6 py-4 flex items-center gap-3">
+<div class="w-4 h-4 rounded-full bg-red-500"></div>
+<div class="w-4 h-4 rounded-full bg-yellow-400"></div>
+<div class="w-4 h-4 rounded-full bg-green-500"></div>
+</div>
+
+<pre class="bg-slate-950 text-white p-8 text-lg overflow-x-auto"><code>
+siswa["umur"] = 17
+
+print(siswa)
+</code></pre>
+
+</div>
+
+</div>
+
+<!-- Hapus Data -->
+<div class="mt-14">
+
+<h3 class="text-2xl font-bold text-red-700 mb-5">
+❌ Menghapus Data
+</h3>
+
+<div class="rounded-[30px] overflow-hidden shadow-2xl">
+
+<div class="bg-slate-800 px-6 py-4 flex items-center gap-3">
+<div class="w-4 h-4 rounded-full bg-red-500"></div>
+<div class="w-4 h-4 rounded-full bg-yellow-400"></div>
+<div class="w-4 h-4 rounded-full bg-green-500"></div>
+</div>
+
+<pre class="bg-slate-950 text-white p-8 text-lg overflow-x-auto"><code>
+del siswa["umur"]
+
+print(siswa)
+</code></pre>
+
+</div>
+
+</div>
+
+<!-- Loop -->
+<div class="mt-14">
+
+<h3 class="text-2xl font-bold text-pink-700 mb-5">
+🔁 Loop Dictionary
+</h3>
+
+<p class="text-gray-700 mb-6">
+Dictionary juga bisa dibaca menggunakan perulangan.
+</p>
+
+<div class="rounded-[30px] overflow-hidden shadow-2xl">
+
+<div class="bg-slate-800 px-6 py-4 flex items-center gap-3">
+<div class="w-4 h-4 rounded-full bg-red-500"></div>
+<div class="w-4 h-4 rounded-full bg-yellow-400"></div>
+<div class="w-4 h-4 rounded-full bg-green-500"></div>
+</div>
+
+<pre class="bg-slate-950 text-white p-8 text-lg overflow-x-auto"><code>
+for key in siswa:
+    print(key, siswa[key])
+</code></pre>
+
+</div>
+
+</div>
+
+<!-- Contoh Program -->
+<div class="mt-14">
+
+<h3 class="text-2xl font-bold text-indigo-700 mb-5">
+🧪 Contoh Program Lengkap
+</h3>
+
+<div class="rounded-[30px] overflow-hidden shadow-2xl">
+
+<div class="bg-slate-800 px-6 py-4 flex items-center gap-3">
+<div class="w-4 h-4 rounded-full bg-red-500"></div>
+<div class="w-4 h-4 rounded-full bg-yellow-400"></div>
+<div class="w-4 h-4 rounded-full bg-green-500"></div>
+</div>
+
+<pre class="bg-slate-950 text-white p-8 text-lg overflow-x-auto"><code>
+data_siswa = {
+    "nama": "Budi",
+    "kelas": "XI",
+    "nilai": 90
+}
+
+print("Nama :", data_siswa["nama"])
+print("Kelas:", data_siswa["kelas"])
+print("Nilai:", data_siswa["nilai"])
+</code></pre>
+
+</div>
+
+</div>
+
+<!-- Latihan -->
+
+
+</div>
+</section>
+
+
+<!-- SET -->
+<section id="set" class="mb-24 scroll-mt-24">
+<div class="glass p-10 rounded-[35px] shadow-2xl border border-white/30">
+
+<!-- Header -->
+<div class="flex items-center gap-4 mb-8">
+
+<div class="w-16 h-16 rounded-2xl bg-gradient-to-r from-orange-500 to-red-500 flex items-center justify-center text-white text-3xl shadow-lg">
+🎯
+</div>
+
+<div>
+<h2 class="text-4xl font-bold text-orange-700">
+Set
+</h2>
+<p class="text-gray-500 mt-1">
+Kumpulan data unik tanpa duplikat
+</p>
+</div>
+
+</div>
+
+<!-- Penjelasan -->
+<div class="space-y-6 text-gray-700 leading-8">
+
+<p>
+Set adalah struktur data di Python yang digunakan untuk menyimpan kumpulan data unik.
+Artinya, data yang sama tidak akan disimpan dua kali.
+</p>
+
+<p>
+Set sangat berguna ketika kita ingin menghapus data duplikat
+atau membandingkan kumpulan data.
+</p>
+
+<p>
+Berbeda dengan List, Set tidak memiliki urutan indeks tetap.
+Jadi data tidak bisa diakses menggunakan nomor indeks.
+</p>
+
+</div>
+
+<!-- Analogi -->
+<div class="mt-10 grid md:grid-cols-2 gap-6">
+
+<div class="bg-orange-50 p-6 rounded-2xl border border-orange-200">
+<h3 class="font-bold text-orange-700 text-xl mb-3">
+📌 Analogi Set
+</h3>
+
+<p>
+Bayangkan daftar hadir siswa.
+Jika nama "Andi" ditulis dua kali,
+set hanya akan menyimpan satu "Andi".
+</p>
+</div>
+
+<div class="bg-red-50 p-6 rounded-2xl border border-red-200">
+<h3 class="font-bold text-red-700 text-xl mb-3">
+⚡ Kegunaan Set
+</h3>
+
+<ul class="space-y-2 text-gray-700">
+<li>✅ Menghapus data duplikat</li>
+<li>✅ Membandingkan data</li>
+<li>✅ Menyimpan data unik</li>
+</ul>
+</div>
+
+</div>
+
+<!-- Contoh Dasar -->
+<div class="mt-14">
+
+<h3 class="text-2xl font-bold text-orange-700 mb-5">
+💻 Contoh Set
+</h3>
+
+<div class="rounded-[30px] overflow-hidden shadow-2xl">
+
+<div class="bg-slate-800 px-6 py-4 flex items-center gap-3">
+<div class="w-4 h-4 rounded-full bg-red-500"></div>
+<div class="w-4 h-4 rounded-full bg-yellow-400"></div>
+<div class="w-4 h-4 rounded-full bg-green-500"></div>
+
+<span class="text-gray-300 ml-6 font-mono text-sm">
+set.py
+</span>
+
+</div>
+
+<pre class="bg-slate-950 text-white p-8 text-lg overflow-x-auto"><code>
+angka = {1, 2, 3, 3, 4}
+
+print(angka)
+</code></pre>
+
+</div>
+
+<div class="mt-6 bg-orange-50 border-l-4 border-orange-500 p-6 rounded-2xl">
+<p class="text-gray-700">
+Output: {1, 2, 3, 4}
+<br><br>
+Angka 3 hanya muncul sekali karena Set tidak menyimpan data duplikat.
+</p>
+</div>
+
+</div>
+
+<!-- Menambah Data -->
+<div class="mt-14">
+
+<h3 class="text-2xl font-bold text-green-700 mb-5">
+➕ Menambah Data
+</h3>
+
+<p class="text-gray-700 mb-6">
+Untuk menambah data ke Set, gunakan <strong>add()</strong>.
+</p>
+
+<div class="rounded-[30px] overflow-hidden shadow-2xl">
+
+<div class="bg-slate-800 px-6 py-4 flex items-center gap-3">
+<div class="w-4 h-4 rounded-full bg-red-500"></div>
+<div class="w-4 h-4 rounded-full bg-yellow-400"></div>
+<div class="w-4 h-4 rounded-full bg-green-500"></div>
+</div>
+
+<pre class="bg-slate-950 text-white p-8 text-lg overflow-x-auto"><code>
+angka = {1, 2, 3}
+
+angka.add(4)
+
+print(angka)
+</code></pre>
+
+</div>
+
+</div>
+
+<!-- Menghapus Data -->
+<div class="mt-14">
+
+<h3 class="text-2xl font-bold text-red-700 mb-5">
+❌ Menghapus Data
+</h3>
+
+<p class="text-gray-700 mb-6">
+Untuk menghapus data gunakan <strong>remove()</strong>.
+</p>
+
+<div class="rounded-[30px] overflow-hidden shadow-2xl">
+
+<div class="bg-slate-800 px-6 py-4 flex items-center gap-3">
+<div class="w-4 h-4 rounded-full bg-red-500"></div>
+<div class="w-4 h-4 rounded-full bg-yellow-400"></div>
+<div class="w-4 h-4 rounded-full bg-green-500"></div>
+</div>
+
+<pre class="bg-slate-950 text-white p-8 text-lg overflow-x-auto"><code>
+angka = {1, 2, 3, 4}
+
+angka.remove(2)
+
+print(angka)
+</code></pre>
+
+</div>
+
+</div>
+
+<!-- Cek Data -->
+<div class="mt-14">
+
+<h3 class="text-2xl font-bold text-blue-700 mb-5">
+🔍 Mengecek Data
+</h3>
+
+<p class="text-gray-700 mb-6">
+Gunakan <strong>in</strong> untuk mengecek apakah data ada.
+</p>
+
+<div class="rounded-[30px] overflow-hidden shadow-2xl">
+
+<div class="bg-slate-800 px-6 py-4 flex items-center gap-3">
+<div class="w-4 h-4 rounded-full bg-red-500"></div>
+<div class="w-4 h-4 rounded-full bg-yellow-400"></div>
+<div class="w-4 h-4 rounded-full bg-green-500"></div>
+</div>
+
+<pre class="bg-slate-950 text-white p-8 text-lg overflow-x-auto"><code>
+angka = {1, 2, 3}
+
+if 2 in angka:
+    print("Ada")
+</code></pre>
+
+</div>
+
+</div>
+
+<!-- Loop -->
+<div class="mt-14">
+
+<h3 class="text-2xl font-bold text-purple-700 mb-5">
+🔁 Loop Set
+</h3>
+
+<p class="text-gray-700 mb-6">
+Set dapat dibaca menggunakan perulangan.
+</p>
+
+<div class="rounded-[30px] overflow-hidden shadow-2xl">
+
+<div class="bg-slate-800 px-6 py-4 flex items-center gap-3">
+<div class="w-4 h-4 rounded-full bg-red-500"></div>
+<div class="w-4 h-4 rounded-full bg-yellow-400"></div>
+<div class="w-4 h-4 rounded-full bg-green-500"></div>
+</div>
+
+<pre class="bg-slate-950 text-white p-8 text-lg overflow-x-auto"><code>
+buah = {"Apel", "Mangga", "Jeruk"}
+
+for item in buah:
+    print(item)
+</code></pre>
+
+</div>
+
+</div>
+
+<!-- Operasi Set -->
+<div class="mt-14">
+
+<h3 class="text-2xl font-bold text-pink-700 mb-6">
+⚡ Operasi pada Set
+</h3>
+
+<div class="grid md:grid-cols-3 gap-6">
+
+<div class="bg-pink-50 p-6 rounded-2xl border border-pink-200">
+<h4 class="font-bold text-pink-700 mb-4">
+Union
+</h4>
+
+<pre class="text-sm"><code>
+a = {1,2}
+b = {2,3}
+
+print(a | b)
+</code></pre>
+
+<p class="mt-3 text-gray-600">
+Menggabungkan semua data
+</p>
+</div>
+
+<div class="bg-blue-50 p-6 rounded-2xl border border-blue-200">
+<h4 class="font-bold text-blue-700 mb-4">
+Intersection
+</h4>
+
+<pre class="text-sm"><code>
+print(a & b)
+</code></pre>
+
+<p class="mt-3 text-gray-600">
+Mencari data yang sama
+</p>
+</div>
+
+<div class="bg-green-50 p-6 rounded-2xl border border-green-200">
+<h4 class="font-bold text-green-700 mb-4">
+Difference
+</h4>
+
+<pre class="text-sm"><code>
+print(a - b)
+</code></pre>
+
+<p class="mt-3 text-gray-600">
+Mencari data yang berbeda
+</p>
+</div>
+
+</div>
+
+</div>
+
+<!-- Program Lengkap -->
+<div class="mt-14">
+
+<h3 class="text-2xl font-bold text-indigo-700 mb-5">
+🧪 Contoh Program Lengkap
+</h3>
+
+<div class="rounded-[30px] overflow-hidden shadow-2xl">
+
+<div class="bg-slate-800 px-6 py-4 flex items-center gap-3">
+<div class="w-4 h-4 rounded-full bg-red-500"></div>
+<div class="w-4 h-4 rounded-full bg-yellow-400"></div>
+<div class="w-4 h-4 rounded-full bg-green-500"></div>
+</div>
+
+<pre class="bg-slate-950 text-white p-8 text-lg overflow-x-auto"><code>
+nama_siswa = ["Andi", "Budi", "Andi", "Citra"]
+
+unik = set(nama_siswa)
+
+print("Data asli:", nama_siswa)
+print("Data unik:", unik)
+</code></pre>
+
+</div>
+
+</div>
+
+
+
+</div>
+</section>
+
+
+<!-- KOMBINASI -->
+<section id="kombinasi" class="mb-24 scroll-mt-24">
+<div class="glass p-10 rounded-[35px] shadow-2xl border border-white/30">
+
+<div class="flex items-center gap-4 mb-8">
+<div class="w-16 h-16 rounded-2xl bg-gradient-to-r from-pink-500 to-rose-500 flex items-center justify-center text-white text-3xl shadow-lg">
+🔄
+</div>
+
+<div>
+<h2 class="text-4xl font-bold text-pink-700">
+Kombinasi Struktur Data
+</h2>
+<p class="text-gray-500 mt-1">
+Menggabungkan List dan Dictionary
+</p>
+</div>
+</div>
+
+<p class="text-gray-700 leading-8 mb-8">
+Dalam program nyata, struktur data sering digabungkan.
+Contohnya List berisi banyak Dictionary.
+</p>
+
+<div class="rounded-[30px] overflow-hidden shadow-2xl">
+<div class="bg-slate-800 px-6 py-4 flex items-center gap-3">
+<div class="w-4 h-4 rounded-full bg-red-500"></div>
+<div class="w-4 h-4 rounded-full bg-yellow-400"></div>
+<div class="w-4 h-4 rounded-full bg-green-500"></div>
+<span class="text-gray-300 ml-6 font-mono text-sm">kombinasi.py</span>
+</div>
+
+<pre class="bg-slate-950 text-white p-8 text-lg overflow-x-auto"><code>
+data = [
+    {"nama":"Andi","nilai":80},
+    {"nama":"Budi","nilai":70}
+]
+
+for siswa in data:
+    print(siswa["nama"], siswa["nilai"])
+</code></pre>
+</div>
+
+<div class="mt-8 bg-pink-50 border-l-4 border-pink-500 p-6 rounded-2xl">
+<p class="text-gray-700">
+👉 Ini sudah seperti database sederhana karena menyimpan banyak data terstruktur.
+</p>
+</div>
+
+</div>
+</section>
+
+
+<!-- PROGRAM LENGKAP -->
+<section id="program" class="mb-24 scroll-mt-24">
+<div class="glass p-10 rounded-[35px] shadow-2xl border border-white/30">
+
+<h2 class="text-4xl font-bold text-indigo-700 mb-8">
+🧪 Program Lengkap Data Siswa
+</h2>
+
+<div class="rounded-[30px] overflow-hidden shadow-2xl">
+<div class="bg-slate-800 px-6 py-4 flex items-center gap-3">
+<div class="w-4 h-4 rounded-full bg-red-500"></div>
+<div class="w-4 h-4 rounded-full bg-yellow-400"></div>
+<div class="w-4 h-4 rounded-full bg-green-500"></div>
+<span class="text-gray-300 ml-6 font-mono text-sm">program.py</span>
+</div>
+
+<pre class="bg-slate-950 text-white p-8 text-lg overflow-x-auto"><code>
+siswa = []
+
+for i in range(3):
+    nama = input("Nama: ")
+    nilai = int(input("Nilai: "))
+
+    siswa.append({
+        "nama": nama,
+        "nilai": nilai
+    })
+
+for data in siswa:
+    print(data["nama"], "-", data["nilai"])
+</code></pre>
+</div>
+
+</div>
+</section>
+
+
+<section id="simulator" class="mb-24 scroll-mt-24">
+<div class="text-center py-20 bg-blue-600 rounded-[3rem] text-white shadow-2xl">
+
+<h2 class="text-3xl font-bold mb-6">
+Sudah Paham Struktur Data?
+</h2>
+
+<p class="mb-10 text-blue-100 max-w-md mx-auto">
+Sekarang waktunya mencoba simulator Python interaktif.
+</p>
+
+<a href="#"
+onclick="event.preventDefault(); loadPage('simulatorpengelolaan.html','simulator');"
+class="inline-block bg-white text-blue-600 px-12 py-5 rounded-2xl text-xl font-extrabold hover:scale-105 transition">
+🎮 Mulai Simulator
+</a>
+
+</div>
+</section>
+
+</main>
+
+<script>
+function runCode() {
+let kode = document.getElementById("editorKode").value;
+document.getElementById("outputConsole").innerText =
+"Menjalankan simulasi...\n\n" + kode;
+}
+
+function resetCode() {
+document.getElementById("editorKode").value =
+`data = ["Andi", "Budi", "Citra"]
+
+for nama in data:
+    print(nama)`;
+
+document.getElementById("outputConsole").innerText =
+">> Output akan muncul di sini...";
+}
+</script>
+
+</body>
+</html>

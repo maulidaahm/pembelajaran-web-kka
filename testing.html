@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pengujian & Debugging</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap');
+
+    @keyframes blob {
+      0% { transform: translate(0px, 0px) scale(1); }
+      33% { transform: translate(30px, -50px) scale(1.1); }
+      66% { transform: translate(-20px, 20px) scale(0.9); }
+      100% { transform: translate(0px, 0px) scale(1); }
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #f0f4f8;
+      color: #1e293b;
+      background-image:
+        radial-gradient(at 0% 0%, rgba(37,99,235,0.1) 0px, transparent 50%),
+        radial-gradient(at 100% 0%, rgba(124,58,237,0.1) 0px, transparent 50%);
+    }
+
+    .glass {
+      background: rgba(255,255,255,0.7);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.5);
+    }
+
+    .hero-gradient {
+      background: linear-gradient(135deg,#2563eb 0%,#7c3aed 100%);
+    }
+
+    .section-card:hover {
+      transform: translateY(-5px);
+      transition: .3s;
+    }
+
+    pre {
+      overflow-x: auto;
+    }
+  </style>
+</head>
+<body class="leading-relaxed">
+
+<!-- SIDEBAR NAVIGATION -->
+<nav class="fixed left-4 top-1/2 -translate-y-1/2 z-40 hidden lg:flex flex-col gap-3">
+
+    <!-- Tombol Kembali -->
+    <a href="#"
+    onclick="event.preventDefault(); loadPage('kelas_xii.html','kelas');"
+    class="group relative inline-flex items-center gap-3 px-4 py-3 rounded-2xl
+    bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600
+    text-white font-semibold shadow-lg hover:scale-105
+    transition duration-300 overflow-hidden mb-2">
+    
+    <div class="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center">
+    <i class="fa-solid fa-arrow-left"></i>
+    </div>
+    
+    <div class="leading-tight">
+    <span class="text-xs text-blue-100 block">Kembali ke</span>
+    <span class="font-bold text-sm">Kelas XII</span>
+    </div>
+    
+    </a>
+    
+    <a href="#uji"
+    class="glass px-4 py-3 rounded-xl text-sm font-semibold hover:scale-105 transition">
+    Pengujian
+    </a>
+    
+    <a href="#deb"
+    class="glass px-4 py-3 rounded-xl text-sm font-semibold hover:scale-105 transition">
+    Debugging
+    </a>
+    
+    <a href="#eror"
+    class="glass px-4 py-3 rounded-xl text-sm font-semibold hover:scale-105 transition">
+    Jenis Error
+    </a>
+    
+    <a href="#tujuan"
+    class="glass px-4 py-3 rounded-xl text-sm font-semibold hover:scale-105 transition">
+    Tujuan
+    </a>
+    
+    <a href="#tahap"
+    class="glass px-4 py-3 rounded-xl text-sm font-semibold hover:scale-105 transition">
+    Tahapan
+    </a>
+    
+    <a href="#metode"
+    class="glass px-4 py-3 rounded-xl text-sm font-semibold hover:scale-105 transition">
+    Metode
+    </a>
+    
+    <a href="#teknik"
+    class="glass px-4 py-3 rounded-xl text-sm font-semibold hover:scale-105 transition">
+    Teknik
+    </a>
+    
+    <a href="#tugas"
+    class="glass px-4 py-3 rounded-xl text-sm font-semibold hover:scale-105 transition">
+    Tugas
+    </a>
+
+    <a href="#"
+    onclick="event.preventDefault(); loadPage('simulatordebug.html','simulator');"
+    class="bg-blue-600 text-white px-4 py-3 rounded-xl text-sm font-bold text-center hover:bg-blue-700">
+    
+    🎮 Simulator
+    </a>
+    
+    </nav>
+<header class="hero-gradient text-white py-24 px-6 text-center relative overflow-hidden">
+  <div class="relative z-10">
+    <h1 class="text-5xl md:text-7xl font-extrabold mb-4">Pengujian & Debugging</h1>
+    <p class="text-xl md:text-2xl text-blue-100 font-medium">Materi Informatika Kelas XII</p>
+  </div>
+</header>
+
+<main class="max-w-7xl mx-auto pl-28 pr-6 py-12">
+
+    <section id="uji" class="mb-16">
+    <div class="glass p-8 md:p-12 rounded-[2.5rem] border-l-[12px] border-blue-600 shadow-sm">
+      <h2 class="text-3xl font-bold mb-6 text-blue-700">Pengujian</h2>
+      <p class="text-gray-700 text-lg leading-loose text-justify">
+        Pengujian atau testing adalah proses untuk memeriksa, mengevaluasi, dan memastikan bahwa sebuah program atau aplikasi berjalan sesuai dengan tujuan yang telah dirancang sebelumnya. Dalam pengembangan perangkat lunak, pengujian menjadi tahap yang sangat penting karena sebuah program yang terlihat baik belum tentu berjalan dengan benar ketika digunakan oleh pengguna.
+      </p>
+    </div>
+  </section>
+
+  <section id="deb" class="mb-16">
+    <div class="glass p-8 md:p-12 rounded-[2.5rem] border-l-[12px] border-pink-600 shadow-sm">
+      <h3 class="text-3xl font-bold mb-6 text-blue-700">Debugging</h3>
+      <p class="text-gray-700 text-lg leading-loose text-justify">
+        Debugging adalah proses mencari, menganalisis, dan memperbaiki kesalahan atau bug yang ditemukan pada program komputer. Istilah bug digunakan untuk menyebut kesalahan atau masalah pada program yang menyebabkan aplikasi tidak berjalan sebagaimana mestinya. 
+      </p>
+    </div>
+  </section>
+
+  <!-- jenis error -->
+    
+  <section id="eror" class="mb-24">
+
+    <h2 class="text-4xl text-center font-bold mb-10">
+    🗂 Jenis-Jenis Error dalam Pemrograman
+    </h2>
+    
+    <div class="grid md:grid-cols-3 gap-6">
+    
+    
+    <!-- SYNTAX -->
+    
+    <div class="glass p-8 rounded-3xl">
+    
+    <h3 class="font-bold text-red-600 text-2xl mb-4">
+    Syntax Error
+    </h3>
+    
+    <p class="mb-4 leading-8">
+    Syntax error adalah kesalahan penulisan kode yang tidak sesuai dengan aturan atau struktur bahasa pemrograman.
+    </p>
+    
+    <div class="bg-red-50 p-5 rounded-2xl">
+    
+    <p class="font-bold mb-4 text-red-700">
+    Contoh Syntax Error
+    </p>
+    
+    <pre class="bg-slate-900 text-white p-4 rounded-2xl">
+    <code>
+    print("Hello"
+    </code>
+    </pre>
+    
+    <div class="mt-4 bg-white p-3 rounded-xl border">
+    Kode error karena tanda kurung penutup <strong>)</strong> tidak ada.
+    </div>
+    
+    </div>
+    
+    </div>
+    
+    
+    
+    <!-- LOGICAL -->
+    
+    <div class="glass p-8 rounded-3xl">
+    
+    <h3 class="font-bold text-green-600 text-2xl mb-4">
+    Logical Error
+    </h3>
+    
+    <p class="mb-4 leading-8">
+    Logical error adalah kesalahan logika program sehingga hasil output tidak sesuai tujuan.
+    </p>
+    
+    <pre class="bg-slate-900 text-white p-4 rounded-2xl">
+    <code>
+    panjang = 10
+    lebar = 5
+    
+    luas = panjang + lebar
+    
+    print(luas)
+    </code>
+    </pre>
+    
+    <div class="mt-4 bg-green-50 p-4 rounded-xl">
+    Program berjalan normal, tetapi rumus salah karena seharusnya memakai <strong>*</strong>
+    </div>
+    
+    </div>
+    
+    
+    
+    
+    <!-- RUNTIME -->
+    
+    <div class="glass p-8 rounded-3xl">
+    
+    <h3 class="font-bold text-pink-600 text-2xl mb-4">
+    Runtime Error
+    </h3>
+    
+    <p class="mb-4 leading-8">
+    Runtime error terjadi ketika program sedang dijalankan.
+    </p>
+    
+    <pre class="bg-slate-900 text-white p-4 rounded-2xl">
+    <code>
+    angka = 10 / 0
+    </code>
+    </pre>
+    
+    <div class="mt-4 bg-pink-50 p-4 rounded-xl">
+    Program error karena pembagian dengan nol tidak diperbolehkan.
+    </div>
+    
+    </div>
+    
+    
+    </div>
+    </section>
+    
+    <section id="tujuan" class="mb-24">
+
+        <div class="text-center mb-12">
+        
+        <h2 class="text-4xl font-bold">
+        Tujuan Pengujian & Debugging
+        </h2>
+        
+        <p class="text-gray-600 mt-4">
+        Tujuan utama testing dan debugging dalam pengembangan program
+        </p>
+        
+        </div>
+        
+        
+        <div class="grid md:grid-cols-2 gap-8">
+        
+        
+        <!-- PENGUJIAN -->
+        
+        <div class="glass p-8 rounded-3xl section-card hover:scale-105 transition duration-300 shadow-xl">
+        
+        <div class="flex items-center gap-4 mb-6">
+        
+        <div class="w-16 h-16 rounded-2xl bg-blue-100 flex items-center justify-center">
+        
+        <i class="fa-solid fa-vial-circle-check text-3xl text-blue-600"></i>
+        
+        </div>
+        
+        <div>
+        
+        <h3 class="text-2xl font-bold text-blue-600">
+        Pengujian
+        </h3>
+        
+        <p class="text-sm text-gray-500">
+        Testing Program
+        </p>
+        
+        </div>
+        
+        </div>
+        
+        
+        <div class="bg-blue-50 p-5 rounded-2xl">
+        
+        <p class="text-gray-700 leading-8 text-justify">
+        Pengujian bertujuan memastikan semua fitur program berjalan dengan baik dan sesuai kebutuhan pengguna.
+        Melalui proses testing, programmer dapat mengetahui apakah sistem sudah bekerja dengan benar atau masih terdapat bug yang perlu diperbaiki.
+        </p>
+        
+        </div>
+        
+        
+        <div class="mt-5 bg-white p-4 rounded-xl border">
+        
+        <ul class="space-y-2 text-blue-700">
+        
+        <li>✔ Memastikan program berjalan baik</li>
+        
+        <li>✔ Menemukan bug</li>
+        
+        <li>✔ Menjaga kualitas aplikasi</li>
+        
+        </ul>
+        
+        </div>
+        
+        </div>
+        
+        
+        
+        <!-- DEBUGGING -->
+        
+        <div class="glass p-8 rounded-3xl section-card hover:scale-105 transition duration-300 shadow-xl">
+        
+        <div class="flex items-center gap-4 mb-6">
+        
+        <div class="w-16 h-16 rounded-2xl bg-green-100 flex items-center justify-center">
+        
+        <i class="fa-solid fa-bug text-3xl text-green-600"></i>
+        
+        </div>
+        
+        <div>
+        
+        <h3 class="text-2xl font-bold text-green-600">
+        Debugging
+        </h3>
+        
+        <p class="text-sm text-gray-500">
+        Perbaikan Program
+        </p>
+        
+        </div>
+        
+        </div>
+        
+        
+        <div class="bg-green-50 p-5 rounded-2xl">
+        
+        <p class="text-gray-700 leading-8 text-justify">
+        Debugging bertujuan menemukan dan memperbaiki kesalahan pada program agar aplikasi lebih stabil,
+        efisien, dan berjalan dengan baik.
+        </p>
+        
+        </div>
+        
+        
+        <div class="mt-5 bg-white p-4 rounded-xl border">
+        
+        <ul class="space-y-2 text-green-700">
+        
+        <li>✔ Menemukan sumber masalah</li>
+        
+        <li>✔ Memperbaiki kesalahan</li>
+        
+        <li>✔ Meningkatkan stabilitas sistem</li>
+        
+        </ul>
+        
+        </div>
+        
+        </div>
+        
+        
+        </div>
+        
+        </section>
+
+        <section id="tahap" class="mb-28 relative overflow-hidden">
+
+            <!-- BACKGROUND -->
+            <div class="absolute inset-0 -z-10 overflow-hidden">
+            
+            <div class="absolute top-0 left-0 w-96 h-96 bg-blue-400/20 blur-[140px] rounded-full animate-pulse"></div>
+            
+            <div class="absolute bottom-0 right-0 w-96 h-96 bg-purple-400/20 blur-[140px] rounded-full animate-pulse"></div>
+            
+            </div>
+            
+            
+            <!-- TITLE -->
+            
+            <div class="text-center mb-14">
+            
+            <h2 class="text-5xl font-extrabold bg-gradient-to-r from-blue-600 via-cyan-500 to-purple-600 bg-clip-text text-transparent">
+            📋 Tahapan Pengujian Program
+            </h2>
+            
+            <p class="text-gray-600 mt-5 text-lg">
+            Langkah-langkah penting dalam proses testing program
+            </p>
+            
+            </div>
+            
+            
+            
+            <!-- GRID -->
+            
+            <div class="grid lg:grid-cols-4 md:grid-cols-2 gap-8">
+            
+            
+            <!-- 1 -->
+            
+            <div class="glass p-8 rounded-[2rem] shadow-xl section-card hover:scale-105 transition duration-300 relative overflow-hidden">
+            
+            <div class="absolute top-0 right-0 text-[120px] font-black text-blue-100 opacity-40">
+            1
+            </div>
+            
+            <div class="w-16 h-16 rounded-2xl bg-blue-100 flex items-center justify-center mb-6">
+            
+            <i class="fa-solid fa-clipboard-list text-3xl text-blue-600"></i>
+            
+            </div>
+            
+            <h3 class="text-2xl font-bold text-blue-600 mb-5">
+            Perencanaan
+            </h3>
+            
+            <p class="leading-8 text-gray-700 text-justify">
+            Menentukan bagian program yang akan diuji,
+            metode testing,
+            data pengujian,
+            dan hasil yang diharapkan.
+            </p>
+            
+            </div>
+            
+            
+            
+            
+            <!-- 2 -->
+            
+            <div class="glass p-8 rounded-[2rem] shadow-xl section-card hover:scale-105 transition duration-300 relative overflow-hidden">
+            
+            <div class="absolute top-0 right-0 text-[120px] font-black text-green-100 opacity-40">
+            2
+            </div>
+            
+            <div class="w-16 h-16 rounded-2xl bg-green-100 flex items-center justify-center mb-6">
+            
+            <i class="fa-solid fa-play text-3xl text-green-600"></i>
+            
+            </div>
+            
+            <h3 class="text-2xl font-bold text-green-600 mb-5">
+            Pelaksanaan
+            </h3>
+            
+            <p class="leading-8 text-gray-700 text-justify">
+            Program dijalankan menggunakan berbagai kondisi dan data
+            untuk menemukan bug atau kesalahan sistem.
+            </p>
+            
+            </div>
+            
+            
+            
+            
+            <!-- 3 -->
+            
+            <div class="glass p-8 rounded-[2rem] shadow-xl section-card hover:scale-105 transition duration-300 relative overflow-hidden">
+            
+            <div class="absolute top-0 right-0 text-[120px] font-black text-yellow-100 opacity-40">
+            3
+            </div>
+            
+            <div class="w-16 h-16 rounded-2xl bg-yellow-100 flex items-center justify-center mb-6">
+            
+            <i class="fa-solid fa-chart-column text-3xl text-yellow-600"></i>
+            
+            </div>
+            
+            <h3 class="text-2xl font-bold text-yellow-600 mb-5">
+            Analisis Hasil
+            </h3>
+            
+            <p class="leading-8 text-gray-700 text-justify">
+            Membandingkan output program dengan hasil yang seharusnya diperoleh
+            untuk mengetahui adanya error.
+            </p>
+            
+            </div>
+            
+            
+            
+            
+            <!-- 4 -->
+            
+            <div class="glass p-8 rounded-[2rem] shadow-xl section-card hover:scale-105 transition duration-300 relative overflow-hidden">
+            
+            <div class="absolute top-0 right-0 text-[120px] font-black text-red-100 opacity-40">
+            4
+            </div>
+            
+            <div class="w-16 h-16 rounded-2xl bg-red-100 flex items-center justify-center mb-6">
+            
+            <i class="fa-solid fa-screwdriver-wrench text-3xl text-red-600"></i>
+            
+            </div>
+            
+            <h3 class="text-2xl font-bold text-red-600 mb-5">
+            Perbaikan
+            </h3>
+            
+            <p class="leading-8 text-gray-700 text-justify">
+            Memperbaiki kesalahan yang ditemukan
+            agar sistem berjalan sesuai kebutuhan pengguna.
+            </p>
+            
+            </div>
+            
+            </div>
+            
+            
+            
+            <!-- BOTTOM CARD -->
+            
+            <div class="flex justify-center mt-10">
+            
+            <div class="glass p-8 rounded-[2rem] shadow-xl max-w-2xl w-full section-card hover:scale-105 transition duration-300 relative overflow-hidden">
+            
+            <div class="absolute top-0 right-0 text-[120px] font-black text-purple-100 opacity-40">
+            5
+            </div>
+            
+            <div class="flex items-center gap-5 mb-6">
+            
+            <div class="w-16 h-16 rounded-2xl bg-purple-100 flex items-center justify-center">
+            
+            <i class="fa-solid fa-rotate-right text-3xl text-purple-600"></i>
+            
+            </div>
+            
+            <div>
+            
+            <h3 class="text-3xl font-bold text-purple-600">
+            Pengujian Ulang
+            </h3>
+            
+            <p class="text-gray-500">
+            Retesting Program
+            </p>
+            
+            </div>
+            
+            </div>
+            
+            <p class="leading-8 text-gray-700 text-justify">
+            Pengujian ulang dilakukan setelah program diperbaiki
+            untuk memastikan bahwa error benar-benar telah terselesaikan
+            dan tidak menimbulkan masalah baru pada sistem.
+            </p>
+            
+            </div>
+            
+            </div>
+            
+            </section>
+
+            <section id="metode" class="mb-28 relative overflow-hidden">
+
+                <!-- BACKGROUND -->
+                <div class="absolute inset-0 -z-10">
+                
+                <div class="absolute top-0 left-0 w-96 h-96 bg-purple-400/20 blur-[140px] rounded-full animate-pulse"></div>
+                
+                <div class="absolute bottom-0 right-0 w-96 h-96 bg-cyan-400/20 blur-[140px] rounded-full animate-pulse"></div>
+                
+                </div>
+                
+                
+                <!-- TITLE -->
+                
+                <div class="text-center mb-14">
+                
+                <h2 class="text-5xl font-extrabold bg-gradient-to-r from-purple-600 via-pink-500 to-cyan-500 bg-clip-text text-transparent">
+                🧪 Metode Pengujian Program
+                </h2>
+                
+                <p class="text-gray-600 mt-5 text-lg">
+                Metode yang digunakan untuk menguji kualitas program
+                </p>
+                
+                </div>
+                
+                
+                
+                
+                <div class="grid lg:grid-cols-2 gap-10">
+                
+                
+                
+                <!-- BLACK BOX -->
+                
+                <div class="relative overflow-hidden rounded-[2.5rem]
+                bg-gradient-to-br from-purple-600 via-purple-500 to-pink-500
+                text-white p-10 shadow-2xl hover:scale-[1.02]
+                transition duration-300">
+                
+                
+                <div class="absolute right-0 top-0 text-[160px] opacity-10 font-black">
+                01
+                </div>
+                
+                <div class="flex items-center gap-5 mb-8">
+                
+                <div class="w-20 h-20 rounded-3xl bg-white/20 backdrop-blur flex items-center justify-center">
+                
+                <i class="fa-solid fa-box text-4xl"></i>
+                
+                </div>
+                
+                
+                <div>
+                
+                <p class="text-purple-100 text-sm">
+                Metode Pengujian
+                </p>
+                
+                <h3 class="text-3xl font-bold">
+                Black Box Testing
+                </h3>
+                
+                </div>
+                
+                </div>
+                
+                
+                <p class="leading-8 text-justify text-purple-50">
+                
+                Black Box Testing adalah metode pengujian yang dilakukan tanpa melihat kode program di dalam sistem.
+                
+                Penguji hanya fokus pada fungsi, input, dan output aplikasi untuk memastikan program berjalan sesuai kebutuhan pengguna.
+                
+                </p>
+                
+                
+                <div class="bg-white/10 backdrop-blur p-6 rounded-3xl mt-8">
+                
+                <h4 class="font-bold mb-4 text-xl">
+                Digunakan untuk:
+                </h4>
+                
+                <ul class="space-y-3">
+                
+                <li>✔ Mengecek tombol aplikasi</li>
+                
+                <li>✔ Menguji formulir</li>
+                
+                <li>✔ Menu dan navigasi</li>
+                
+                <li>✔ Penyimpanan data</li>
+                
+                </ul>
+                
+                </div>
+                
+                
+                <div class="mt-6 bg-white text-purple-600 p-4 rounded-2xl font-semibold">
+                
+                Fokus pada sudut pandang pengguna
+                
+                </div>
+                
+                
+                </div>
+                
+                
+                
+                
+                
+                
+                <!-- WHITE BOX -->
+                
+                <div class="relative overflow-hidden rounded-[2.5rem]
+                bg-gradient-to-br from-cyan-600 via-blue-500 to-indigo-600
+                text-white p-10 shadow-2xl hover:scale-[1.02]
+                transition duration-300">
+                
+                
+                <div class="absolute right-0 top-0 text-[160px] opacity-10 font-black">
+                02
+                </div>
+                
+                <div class="flex items-center gap-5 mb-8">
+                
+                <div class="w-20 h-20 rounded-3xl bg-white/20 backdrop-blur flex items-center justify-center">
+                
+                <i class="fa-solid fa-code-branch text-4xl"></i>
+                
+                </div>
+                
+                <div>
+                
+                <p class="text-cyan-100 text-sm">
+                Metode Pengujian
+                </p>
+                
+                <h3 class="text-3xl font-bold">
+                White Box Testing
+                </h3>
+                
+                </div>
+                
+                </div>
+                
+                
+                <p class="leading-8 text-justify text-cyan-50">
+                
+                White Box Testing dilakukan dengan memeriksa struktur, logika, dan kode program secara langsung.
+                
+                Pengujian ini biasanya dilakukan oleh programmer karena membutuhkan pemahaman algoritma.
+                
+                </p>
+                
+                
+                <div class="bg-white/10 backdrop-blur p-6 rounded-3xl mt-8">
+                
+                <h4 class="font-bold mb-4 text-xl">
+                Digunakan untuk:
+                </h4>
+                
+                <ul class="space-y-3">
+                
+                <li>✔ Memeriksa logika program</li>
+                
+                <li>✔ Mengecek percabangan</li>
+                
+                <li>✔ Memeriksa perulangan</li>
+                
+                <li>✔ Meningkatkan efisiensi kode</li>
+                
+                </ul>
+                
+                </div>
+                
+                
+                <div class="mt-6 bg-white text-cyan-600 p-4 rounded-2xl font-semibold">
+                
+                Fokus pada struktur program
+                
+                </div>
+                
+                
+                </div>
+                
+                </div>
+                
+                </section>
+
+                <section id="debugging" class="mb-28 relative overflow-hidden">
+
+                    <!-- BACKGROUND -->
+                    
+                    <div class="absolute inset-0 -z-10">
+                    
+                    <div class="absolute top-0 left-0 w-96 h-96 bg-red-400/20 blur-[140px] rounded-full animate-pulse"></div>
+                    
+                    <div class="absolute bottom-0 right-0 w-96 h-96 bg-green-400/20 blur-[140px] rounded-full animate-pulse"></div>
+                    
+                    </div>
+                    
+                    
+                    
+                    <!-- TITLE -->
+                    <section id="teknik" class="mb-28 relative overflow-hidden"></section>
+                    <div class="text-center mb-14">
+                    
+                    <h2 class="text-5xl font-extrabold bg-gradient-to-r from-red-500 via-orange-500 to-green-500 bg-clip-text text-transparent">
+                    🐞 Teknik Debugging
+                    </h2>
+                    
+                    <p class="text-gray-600 mt-5 text-lg">
+                    Teknik yang digunakan untuk menemukan dan memperbaiki kesalahan program
+                    </p>
+                    
+                    </div>
+                    
+                    
+                    
+                    
+                    <div class="grid lg:grid-cols-3 gap-8">
+                    
+                    
+                    
+                    <!-- CARD 1 -->
+                    
+                    <div class="glass rounded-[2rem] overflow-hidden shadow-2xl section-card hover:scale-[1.02] transition">
+                    
+                    <img
+                    src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1200"
+                    class="h-56 w-full object-cover">
+                    
+                    <div class="p-8">
+                    
+                    <div class="w-16 h-16 rounded-2xl bg-red-100 flex items-center justify-center mb-5">
+                    
+                    <i class="fa-solid fa-triangle-exclamation text-3xl text-red-600"></i>
+                    
+                    </div>
+                    
+                    <h3 class="text-2xl font-bold text-red-600 mb-5">
+                    Membaca Pesan Error
+                    </h3>
+                    
+                    <p class="leading-8 text-gray-700 text-justify">
+                    
+                    Membaca pesan error merupakan teknik debugging paling dasar dengan memperhatikan informasi kesalahan yang ditampilkan sistem.
+                    
+                    Pesan error membantu mengetahui jenis kesalahan dan lokasi error pada kode.
+                    
+                    </p>
+                    
+                    </div>
+                    
+                    </div>
+                    
+                    
+                    
+                    
+                    
+                    <!-- CARD 2 -->
+                    
+                    <div class="glass rounded-[2rem] overflow-hidden shadow-2xl section-card hover:scale-[1.02] transition">
+                    
+                    <img
+                    src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?q=80&w=1200"
+                    class="h-56 w-full object-cover">
+                    
+                    <div class="p-8">
+                    
+                    <div class="w-16 h-16 rounded-2xl bg-blue-100 flex items-center justify-center mb-5">
+                    
+                    <i class="fa-solid fa-print text-3xl text-blue-600"></i>
+                    
+                    </div>
+                    
+                    <h3 class="text-2xl font-bold text-blue-600 mb-5">
+                    Print Debugging
+                    </h3>
+                    
+                    <p class="leading-8 text-gray-700 text-justify">
+                    
+                    Print debugging dilakukan dengan menampilkan isi variabel menggunakan <strong>print()</strong> untuk memeriksa alur program.
+                    
+                    Teknik ini membantu mengetahui kesalahan logika.
+                    
+                    </p>
+                    
+                    <div class="bg-slate-900 text-white p-4 rounded-2xl mt-6">
+                    
+                    <code>
+                    print(data)
+                    </code>
+                    
+                    </div>
+                    
+                    </div>
+                    
+                    </div>
+                    
+                    
+                    
+                    
+                    
+                    
+                    <!-- CARD 3 -->
+                    
+                    <div class="glass rounded-[2rem] overflow-hidden shadow-2xl section-card hover:scale-[1.02] transition">
+                    
+                    <img
+                    src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?q=80&w=1200"
+                    class="h-56 w-full object-cover">
+                    
+                    <div class="p-8">
+                    
+                    <div class="w-16 h-16 rounded-2xl bg-green-100 flex items-center justify-center mb-5">
+                    
+                    <i class="fa-solid fa-laptop-code text-3xl text-green-600"></i>
+                    
+                    </div>
+                    
+                    <h3 class="text-2xl font-bold text-green-600 mb-5">
+                    Debugger
+                    </h3>
+                    
+                    <p class="leading-8 text-gray-700 text-justify">
+                    
+                    Debugger membantu programmer menjalankan program langkah demi langkah.
+                    
+                    Program dapat dihentikan sementara, memeriksa variabel, dan melihat alur eksekusi secara detail.
+                    
+                    </p>
+                    
+                    </div>
+                    
+                    </div>
+                    
+                    
+                    </div>
+                    
+                    </section>
+
+                 <section id="tugas" class="mb-28 relative overflow-hidden"></section>
+                      <div class="glass p-8 md:p-12 rounded-[2.5rem] border-l-[12px] border-orange-600 shadow-sm">
+                        <h3 class="text-3xl font-bold mb-6 text-blue-700">tugas</h3>
+                        <p class="text-gray-700 text-lg leading-loose text-justify">
+                          Buatlah sintaks sederhana menggunakan pemahamanmu sendiri lalu uji pada simulator!
+                        </p>
+                      </div>
+                    </section>
+                    
+ <div class="text-center py-20 bg-blue-600 rounded-[3rem] text-white shadow-2xl shadow-blue-200">
+            <h2 class="text-3xl font-bold mb-6">Sudah Paham Materinya?</h2>
+            <p class="mb-10 text-blue-100 max-w-md mx-auto">Mari uji kemampuanmu dengan mencoba simulator interaktif sekarang!</p>
+          <a href="#"
+onclick="event.preventDefault(); loadPage('simulatordebug.html','simulator');" class="inline-block bg-white text-blue-600 px-12 py-5 rounded-2xl text-xl font-extrabold hover:scale-105 transition-transform shadow-xl">
+                🎮 Mulai Simulator
+            </a>
+        </div>
+</main>
+
+</body>
+</html>

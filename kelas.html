@@ -1,0 +1,138 @@
+<!-- SECTION PILIH KELAS -->
+<section class="relative overflow-hidden min-h-screen flex items-center">
+    
+    <!-- Background Gradient -->
+    <div class="absolute inset-0 bg-gradient-to-br from-blue-50 via-indigo-100 to-purple-100 animate-gradient"></div>
+
+    <!-- Blur Decoration -->
+    <div class="absolute top-20 left-20 w-72 h-72 bg-blue-300 rounded-full blur-3xl opacity-30 animate-pulse"></div>
+    <div class="absolute bottom-20 right-20 w-72 h-72 bg-purple-300 rounded-full blur-3xl opacity-30 animate-pulse"></div>
+
+    <div class="relative max-w-7xl mx-auto px-6 py-16 w-full">
+
+        <!-- 🔙 TOMBOL BACK -->
+    <!-- NAV BACK -->
+<nav class="mb-10 flex justify-start">
+    <a href="#"
+       onclick="event.preventDefault(); loadPage('beranda.html','beranda');"
+       class="group relative inline-flex items-center gap-3 px-6 py-3 rounded-2xl
+       bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600
+       text-white font-semibold shadow-lg shadow-blue-200
+       hover:shadow-2xl hover:scale-105 active:scale-95
+       transition duration-300 overflow-hidden">
+
+        <!-- Glow Effect -->
+        <div class="absolute inset-0 bg-white/20 translate-x-[-100%] 
+                    group-hover:translate-x-[100%] transition duration-700">
+        </div>
+
+        <!-- Icon -->
+        <div class="relative z-10 w-10 h-10 rounded-xl bg-white/20 
+                    flex items-center justify-center backdrop-blur-md">
+            ⬅
+        </div>
+
+        <!-- Text -->
+        <div class="relative z-10 flex flex-col leading-tight">
+            <span class="text-sm text-blue-100">Kembali ke</span>
+            <span class="font-bold">Halaman Beranda</span>
+        </div>
+    </a>
+</nav>
+
+        <!-- Heading -->
+        <div class="text-center mb-16">
+            <span class="px-4 py-2 bg-white/70 backdrop-blur-md rounded-full text-blue-600 font-semibold shadow-md">
+                📚 Materi Informatika
+            </span>
+
+            <h2 class="text-5xl font-extrabold mt-6 mb-4 bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+                Pilih Kelas
+            </h2>
+
+            <p class="text-gray-600 max-w-2xl mx-auto text-lg">
+                Pilih tingkat pembelajaran sesuai kelasmu dan mulai eksplorasi materi informatika dengan pengalaman belajar yang interaktif.
+            </p>
+        </div>
+
+        <!-- Card Grid -->
+        <div class="grid md:grid-cols-2 gap-10">
+
+            <!-- KELAS XI -->
+            <a href="#"
+               onclick="loadPage('kelas_xi.html', this)"
+               class="group relative bg-white/70 backdrop-blur-xl p-8 rounded-3xl shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-3 hover:scale-105 border border-white/50 overflow-hidden">
+
+                <div class="absolute inset-0 bg-gradient-to-r from-blue-500 to-cyan-500 opacity-0 group-hover:opacity-10 transition duration-500"></div>
+
+                <div class="w-20 h-20 rounded-2xl bg-gradient-to-r from-blue-500 to-cyan-500 flex items-center justify-center text-white text-3xl mb-6 shadow-lg group-hover:rotate-6 transition duration-500">
+                    💻
+                </div>
+
+                <span class="inline-block px-4 py-1 rounded-full bg-blue-100 text-blue-600 text-sm font-semibold mb-4">
+                    Level Dasar
+                </span>
+
+                <h3 class="text-3xl font-bold text-blue-600 mb-4">
+                    Kelas XI
+                </h3>
+
+                <p class="text-gray-600 leading-relaxed mb-8 text-justify">
+                    Belajar dasar pemrograman, struktur HTML, CSS, JavaScript, web development, serta logika coding untuk membangun pondasi yang kuat.
+                </p>
+
+                <div class="flex items-center gap-2 text-blue-500 font-semibold text-lg">
+                    Masuk
+                    <span class="group-hover:translate-x-2 transition duration-300">→</span>
+                </div>
+
+            </a>
+
+            <!-- KELAS XII -->
+            <a href="#"
+               onclick="loadPage('kelas_xii.html', this)"
+               class="group relative bg-white/70 backdrop-blur-xl p-8 rounded-3xl shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-3 hover:scale-105 border border-white/50 overflow-hidden">
+
+                <div class="absolute inset-0 bg-gradient-to-r from-purple-500 to-pink-500 opacity-0 group-hover:opacity-10 transition duration-500"></div>
+
+                <div class="w-20 h-20 rounded-2xl bg-gradient-to-r from-purple-500 to-pink-500 flex items-center justify-center text-white text-3xl mb-6 shadow-lg group-hover:rotate-6 transition duration-500">
+                    🚀
+                </div>
+
+                <span class="inline-block px-4 py-1 rounded-full bg-purple-100 text-purple-600 text-sm font-semibold mb-4">
+                    Level Lanjut
+                </span>
+
+                <h3 class="text-3xl font-bold text-purple-600 mb-4">
+                    Kelas XII
+                </h3>
+
+                <p class="text-gray-600 leading-relaxed mb-8 text-justify">
+                    Fokus pada backend development, database, cloud computing, artificial intelligence, dan proyek akhir berbasis teknologi modern.
+                </p>
+
+                <div class="flex items-center gap-2 text-purple-500 font-semibold text-lg">
+                    Masuk
+                    <span class="group-hover:translate-x-2 transition duration-300">→</span>
+                </div>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<style>
+@keyframes gradientMove {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+.animate-gradient {
+    background-size: 300% 300%;
+    animation: gradientMove 8s ease infinite;
+}
+</style>

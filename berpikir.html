@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap');
+@keyframes blob {
+  0% { transform: translate(0px, 0px) scale(1); }
+  33% { transform: translate(30px, -50px) scale(1.1); }
+  66% { transform: translate(-20px, 20px) scale(0.9); }
+  100% { transform: translate(0px, 0px) scale(1); }
+}
+
+.animate-blob {
+  animation: blob 12s infinite ease-in-out;
+}
+
+.animation-delay-2000 {
+  animation-delay: 2s;
+}
+
+.animation-delay-4000 {
+  animation-delay: 4s;
+} 
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f0f4f8;
+            color: #1e293b;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(37, 99, 235, 0.1) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(124, 58, 237, 0.1) 0px, transparent 50%);
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.05);
+        }
+
+        .hero-gradient {
+            background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+        }
+
+        .section-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .section-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-active {
+            color: #2563eb;
+            border-bottom: 2px solid #2563eb;
+        }
+
+        pre {
+            font-family: 'Fira Code', monospace;
+        }
+    </style>
+</head>
+<body class="leading-relaxed">
+
+<!-- SIDEBAR NAVIGATION -->
+<nav class="fixed left-6 top-1/2 -translate-y-1/2 z-40 hidden lg:flex flex-col">
+
+  <!-- Tombol Kembali -->
+     <a href="#"
+     onclick="loadPage('kelas_xi.html','kelas'); return false;"
+     class="group inline-flex items-center gap-3 px-5 py-3 rounded-2xl
+     bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600
+     text-white font-semibold shadow-lg mb-6">
+
+    <!-- Glow -->
+    <div class="absolute inset-0 bg-white/20 translate-x-[-100%] group-hover:translate-x-[100%] transition duration-700"></div>
+
+    <!-- Icon -->
+    <div class="relative z-10 w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center backdrop-blur-md">
+      ⬅
+    </div>
+
+    <!-- Text -->
+    <div class="relative z-10 flex flex-col leading-tight">
+      <span class="text-xs text-blue-100">Kembali ke</span>
+      <span class="font-bold text-sm">Kelas XI</span>
+    </div>
+
+  </a>
+
+<!-- Menu Section -->
+<div class="flex flex-col gap-3 bg-white p-4 rounded-3xl shadow-xl border border-gray-100">
+
+    <a href="#pengertian"
+       class="px-5 py-4 rounded-2xl bg-gray-50 text-gray-700 font-semibold 
+       hover:bg-blue-50 hover:text-blue-600 transition duration-300">
+        📖 Materi
+    </a>
+
+    <a href="#pilar"
+       class="px-5 py-4 rounded-2xl bg-gray-50 text-gray-700 font-semibold 
+       hover:bg-blue-50 hover:text-blue-600 transition duration-300">
+        🔍 Pilar CT
+    </a>
+
+    <a href="#flowchart"
+       class="px-5 py-4 rounded-2xl bg-gray-50 text-gray-700 font-semibold 
+       hover:bg-blue-50 hover:text-blue-600 transition duration-300">
+        🔄 Flowchart
+    </a>
+
+    <a href="#python"
+       class="px-5 py-4 rounded-2xl bg-gray-50 text-gray-700 font-semibold 
+       hover:bg-blue-50 hover:text-blue-600 transition duration-300">
+        🐍 Python
+    </a>
+    <a href="#contoh-flowchart"
+   class="px-5 py-4 rounded-2xl bg-gray-50 text-gray-700 font-semibold 
+   hover:bg-blue-50 hover:text-blue-600 transition duration-300">
+    📝 Contoh Flowchart
+</a>
+
+    <a href="#"
+       onclick="loadPage('simulatorberpikir.html','simulator'); return false;"
+       class="bg-gradient-to-r from-blue-600 to-purple-600 text-white 
+       px-5 py-4 rounded-2xl font-bold text-center hover:scale-105 transition">
+        🎮 Mulai Simulator
+    </a>
+
+</div>
+
+</nav>
+
+
+
+    <header class="hero-gradient text-white py-24 px-6 text-center relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10">
+            <svg width="100%" height="100%"><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="white" stroke-width="1"/></pattern><rect width="100%" height="100%" fill="url(#grid)" /></svg>
+        </div>
+        <div class="relative z-10">
+            <h1 class="text-5xl md:text-7xl font-extrabold mb-4">🧠 Berpikir Komputasional</h1>
+            <p class="text-xl md:text-2xl text-blue-100 font-medium">Materi Informatika Kelas XI</p>
+        </div>
+    </header>
+<main class="max-w-6xl mx-auto px-6 py-12 lg:ml-[320px]">
+        
+        <section id="tujuan" class="mb-16">
+            <div class="glass p-8 md:p-12 rounded-[2.5rem] border-l-[12px] border-blue-600 shadow-sm">
+                <h2 class="text-3xl font-bold mb-6 flex items-center gap-3 text-blue-700">
+                    🎯 Tujuan Pembelajaran
+                </h2>
+                <p class="text-gray-700 text-lg leading-loose text-justify">
+                    Setelah mempelajari materi ini, peserta didik diharapkan mampu memahami konsep <b>berpikir komputasional</b> sebagai dasar dalam pemecahan masalah, memahami <b>flowchart</b>, <b>pseudocode</b>, dan dasar pemrograman <b>Python</b> untuk membuat solusi secara logis, sistematis, dan terstruktur.
+                </p>
+            </div>
+        </section>
+
+        <section id="pengertian" class="mb-20">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="order-2 md:order-1">
+                    <h2 class="text-4xl font-bold mb-6 text-gray-800">📖 Pengertian Berpikir Komputasional</h2>
+                    <p class="text-gray-600 text-lg leading-relaxed text-justify mb-8">
+                        Berpikir komputasional adalah cara berpikir logis, sistematis, dan terstruktur dalam menyelesaikan masalah dengan tahapan yang jelas. Dalam berpikir komputasional, seseorang belajar memecah masalah besar menjadi kecil, mengenali pola, mengambil inti permasalahan, lalu membuat langkah-langkah penyelesaian yang terurut.
+                    </p>
+                    <div class="flex gap-4">
+                        <div class="bg-blue-100 text-blue-700 p-4 rounded-2xl flex-1 text-center font-bold">Logis</div>
+                        <div class="bg-purple-100 text-purple-700 p-4 rounded-2xl flex-1 text-center font-bold">Sistematis</div>
+                        <div class="bg-indigo-100 text-indigo-700 p-4 rounded-2xl flex-1 text-center font-bold">Terstruktur</div>
+                    </div>
+                </div>
+                <div class="order-1 md:order-2 bg-white p-4 rounded-[2rem] shadow-xl rotate-3">
+                    <img src="https://img.freepik.com/free-vector/thought-process-concept-illustration_114360-5023.jpg" alt="Thinking" class="rounded-[1.5rem]">
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-20">
+            <h2 class="text-3xl font-bold mb-10 text-center">📌 Contoh Berpikir Komputasional</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="glass p-8 rounded-3xl section-card border-t-4 border-yellow-400">
+                    <h3 class="text-2xl font-bold mb-6 flex items-center gap-2">🍵 Membuat Teh</h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-center gap-3 bg-white/50 p-3 rounded-xl border border-gray-100">
+                            <span class="w-8 h-8 bg-yellow-400 text-white rounded-full flex items-center justify-center font-bold text-sm">1</span>
+                            Siapkan gelas
+                        </li>
+                        <li class="flex items-center gap-3 bg-white/50 p-3 rounded-xl border border-gray-100">
+                            <span class="w-8 h-8 bg-yellow-400 text-white rounded-full flex items-center justify-center font-bold text-sm">2</span>
+                            Masukkan teh
+                        </li>
+                        <li class="flex items-center gap-3 bg-white/50 p-3 rounded-xl border border-gray-100">
+                            <span class="w-8 h-8 bg-yellow-400 text-white rounded-full flex items-center justify-center font-bold text-sm">3</span>
+                            Tuangkan air panas
+                        </li>
+                        <li class="flex items-center gap-3 bg-white/50 p-3 rounded-xl border border-gray-100">
+                            <span class="w-8 h-8 bg-yellow-400 text-white rounded-full flex items-center justify-center font-bold text-sm">4</span>
+                            Tambahkan gula
+                        </li>
+                        <li class="flex items-center gap-3 bg-white/50 p-3 rounded-xl border border-gray-100">
+                            <span class="w-8 h-8 bg-yellow-400 text-white rounded-full flex items-center justify-center font-bold text-sm">5</span>
+                            Aduk hingga larut
+                        </li>
+                    </ul>
+                </div>
+                <div class="glass p-8 rounded-3xl section-card border-t-4 border-green-500">
+    <h3 class="text-2xl font-bold mb-6 flex items-center gap-2">🕌 Contoh Algoritma Sholat</h3>
+
+    <div class="grid grid-cols-2 gap-3">
+
+        <div class="bg-green-50 p-3 rounded-xl">1. Berwudhu</div>
+        <div class="bg-green-50 p-3 rounded-xl">2. Berdiri menghadap kiblat</div>
+        <div class="bg-green-50 p-3 rounded-xl">3. Niat</div>
+        <div class="bg-green-50 p-3 rounded-xl">4. Takbiratul ihram</div>
+        <div class="bg-green-50 p-3 rounded-xl">5. Membaca Al-Fatihah</div>
+        <div class="bg-green-50 p-3 rounded-xl">6. Membaca surat pendek</div>
+        <div class="bg-green-50 p-3 rounded-xl">7. Rukuk</div>
+        <div class="bg-green-50 p-3 rounded-xl">8. I'tidal</div>
+        <div class="bg-green-50 p-3 rounded-xl">9. Sujud pertama</div>
+        <div class="bg-green-50 p-3 rounded-xl">10. Duduk di antara dua sujud</div>
+        <div class="bg-green-50 p-3 rounded-xl">11. Sujud kedua</div>
+        <div class="bg-green-50 p-3 rounded-xl">12. Tasyahud</div>
+        <div class="bg-green-50 p-3 rounded-xl">13. Salam</div>
+
+    </div>
+</div>
+        </section>
+
+      <section id="pilar" class="mb-24 relative">
+
+    <!-- Background Decoration -->
+    <div class="absolute inset-0 -z-10 opacity-20 blur-3xl">
+        <div class="w-96 h-96 bg-blue-300 rounded-full absolute top-0 left-10 animate-pulse"></div>
+        <div class="w-96 h-96 bg-purple-300 rounded-full absolute bottom-0 right-10 animate-pulse"></div>
+    </div>
+
+    <!-- Header -->
+    <div class="text-center mb-16">
+
+        <div class="inline-flex items-center gap-3 bg-blue-50 px-6 py-3 rounded-full mb-6 shadow-md">
+            <span class="text-2xl">🔍</span>
+            <span class="font-semibold text-blue-700">Berpikir Komputasional</span>
+        </div>
+
+        <h2 class="text-4xl md:text-5xl font-bold mb-5 text-slate-800">
+            Empat Pilar Berpikir Komputasional
+        </h2>
+
+        <p class="text-gray-500 max-w-2xl mx-auto leading-relaxed">
+            Empat pilar utama yang menjadi dasar dalam menyelesaikan masalah
+            secara logis, terstruktur, dan efisien dalam dunia informatika.
+        </p>
+
+    </div>
+
+    <!-- Cards -->
+    <div class="grid md:grid-cols-2 gap-8">
+
+        <!-- Decomposition -->
+        <div class="group bg-white p-8 rounded-[2rem] shadow-lg border border-gray-100 hover:shadow-2xl hover:-translate-y-2 transition duration-500">
+
+            <div class="flex items-center gap-4 mb-6">
+                <div class="w-16 h-16 rounded-2xl bg-blue-100 flex items-center justify-center text-3xl group-hover:scale-110 transition duration-300">
+                    🧩
+                </div>
+                <div>
+                    <h3 class="font-bold text-2xl text-blue-600">
+                        1. Decomposition
+                    </h3>
+                    <p class="text-sm text-gray-500">
+                        Dekomposisi Masalah
+                    </p>
+                </div>
+            </div>
+
+            <p class="text-gray-700 leading-relaxed mb-5 text-justify">
+                Decomposition adalah proses memecah sebuah masalah besar 
+                menjadi bagian-bagian kecil agar lebih mudah dipahami dan 
+                diselesaikan. Dengan cara ini, kita tidak merasa kewalahan 
+                karena fokus pada satu bagian terlebih dahulu.
+            </p>
+
+            <div class="bg-blue-50 p-5 rounded-2xl border border-blue-100">
+                <p class="font-bold mb-2 text-blue-700">📌 Contoh:</p>
+
+                <p class="text-gray-700 text-justify leading-relaxed">
+                    Saat belajar untuk ujian semester, kita tidak langsung 
+                    mempelajari semua materi sekaligus. Kita membaginya 
+                    menjadi beberapa bab seperti Bab 1, Bab 2, dan Bab 3 
+                    agar lebih mudah dipahami.
+                </p>
+            </div>
+
+        </div>
+
+        <!-- Pattern Recognition -->
+        <div class="group bg-white p-8 rounded-[2rem] shadow-lg border border-gray-100 hover:shadow-2xl hover:-translate-y-2 transition duration-500">
+
+            <div class="flex items-center gap-4 mb-6">
+                <div class="w-16 h-16 rounded-2xl bg-purple-100 flex items-center justify-center text-3xl group-hover:scale-110 transition duration-300">
+                    🔄
+                </div>
+                <div>
+                    <h3 class="font-bold text-2xl text-purple-600">
+                        2. Pattern Recognition
+                    </h3>
+                    <p class="text-sm text-gray-500">
+                        Pengenalan Pola
+                    </p>
+                </div>
+            </div>
+
+            <p class="text-gray-700 leading-relaxed mb-5 text-justify">
+                Pattern Recognition adalah kemampuan untuk melihat pola 
+                atau kesamaan dari kejadian yang pernah terjadi sebelumnya. 
+                Dengan mengenali pola, kita dapat menemukan solusi lebih cepat.
+            </p>
+
+            <div class="bg-purple-50 p-5 rounded-2xl border border-purple-100">
+                <p class="font-bold mb-2 text-purple-700">📌 Contoh:</p>
+
+                <p class="text-gray-700 text-justify leading-relaxed">
+                    Jika setiap pagi kita sering terlambat ke sekolah, 
+                    lalu setelah diamati ternyata selalu tidur terlalu malam, 
+                    maka kita menemukan pola penyebab keterlambatan.
+                </p>
+            </div>
+
+        </div>
+
+        <!-- Abstraction -->
+        <div class="group bg-white p-8 rounded-[2rem] shadow-lg border border-gray-100 hover:shadow-2xl hover:-translate-y-2 transition duration-500">
+
+            <div class="flex items-center gap-4 mb-6">
+                <div class="w-16 h-16 rounded-2xl bg-indigo-100 flex items-center justify-center text-3xl group-hover:scale-110 transition duration-300">
+                    🎯
+                </div>
+                <div>
+                    <h3 class="font-bold text-2xl text-indigo-600">
+                        3. Abstraction
+                    </h3>
+                    <p class="text-sm text-gray-500">
+                        Abstraksi
+                    </p>
+                </div>
+            </div>
+
+            <p class="text-gray-700 leading-relaxed mb-5 text-justify">
+                Abstraction adalah proses memilih informasi yang penting 
+                dan mengabaikan informasi yang tidak diperlukan agar fokus 
+                pada inti masalah dan solusi.
+            </p>
+
+            <div class="bg-indigo-50 p-5 rounded-2xl border border-indigo-100">
+                <p class="font-bold mb-2 text-indigo-700">📌 Contoh:</p>
+
+                <p class="text-gray-700 text-justify leading-relaxed">
+                    Saat bersiap ke sekolah, yang penting adalah seragam, 
+                    buku pelajaran, dan alat tulis. Hal seperti warna tas 
+                    atau warna sepatu tidak menjadi fokus utama.
+                </p>
+            </div>
+
+        </div>
+
+        <!-- Algorithm -->
+        <div class="group bg-white p-8 rounded-[2rem] shadow-lg border border-gray-100 hover:shadow-2xl hover:-translate-y-2 transition duration-500">
+
+            <div class="flex items-center gap-4 mb-6">
+                <div class="w-16 h-16 rounded-2xl bg-green-100 flex items-center justify-center text-3xl group-hover:scale-110 transition duration-300">
+                    📋
+                </div>
+                <div>
+                    <h3 class="font-bold text-2xl text-green-600">
+                        4. Algorithm
+                    </h3>
+                    <p class="text-sm text-gray-500">
+                        Algoritma
+                    </p>
+                </div>
+            </div>
+
+            <p class="text-gray-700 leading-relaxed mb-5 text-justify">
+                Algorithm adalah langkah-langkah yang tersusun secara urut 
+                dan logis untuk menyelesaikan suatu masalah agar hasilnya 
+                sesuai dengan tujuan yang diinginkan.
+            </p>
+
+            <div class="bg-green-50 p-5 rounded-2xl border border-green-100">
+                <p class="font-bold mb-2 text-green-700">📌 Contoh:</p>
+
+                <p class="text-gray-700 text-justify leading-relaxed">
+                    Langkah membuat mie instan:
+                    mulai dari merebus air, memasukkan mie, menunggu matang, 
+                    meniriskan, lalu mencampurkan bumbu hingga siap dimakan.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+        <section id="flowchart" class="mb-24 glass p-10 rounded-[3rem] shadow-2xl overflow-hidden relative">
+            <div class="absolute top-0 right-0 p-10 opacity-5">
+                <i class="fas fa-project-diagram text-[150px] text-blue-900"></i>
+            </div>
+            <h2 class="text-3xl font-bold mb-6 flex items-center gap-3 text-blue-800">🔄 Simbol-Simbol Flowchart</h2>
+            <p class="text-gray-600 mb-10 text-lg">Flowchart menggunakan simbol tertentu untuk menggambarkan alur logika secara sistematis.</p>
+            
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-8">
+                <div class="flex flex-col items-center text-center p-4">
+                    <div class="h-14 w-28 bg-green-100 border-4 border-green-500 rounded-full mb-3 flex items-center justify-center font-bold text-xs">MULAI</div>
+                    <h4 class="font-bold">Terminator</h4>
+                    <p class="text-xs text-gray-500 mt-1">Awal & akhir proses</p>
+                </div>
+                <div class="flex flex-col items-center text-center p-4">
+                    <div class="h-14 w-28 bg-purple-100 border-4 border-purple-500 -skew-x-12 mb-3 flex items-center justify-center font-bold text-xs">INPUT</div>
+                    <h4 class="font-bold">Input / Output</h4>
+                    <p class="text-xs text-gray-500 mt-1">Memasukkan/tampil data</p>
+                </div>
+                <div class="flex flex-col items-center text-center p-4">
+                    <div class="h-14 w-28 bg-blue-100 border-4 border-blue-500 mb-3 flex items-center justify-center font-bold text-xs">PROSES</div>
+                    <h4 class="font-bold">Process</h4>
+                    <p class="text-xs text-gray-500 mt-1">Langkah kerja utama</p>
+                </div>
+                <div class="flex flex-col items-center text-center p-4">
+                    <div class="h-16 w-16 bg-yellow-100 border-4 border-yellow-500 rotate-45 mb-3 flex items-center justify-center">
+                        <span class="-rotate-45 font-bold text-[8px]">YA/TIDAK</span>
+                    </div>
+                    <h4 class="font-bold">Decision</h4>
+                    <p class="text-xs text-gray-500 mt-1">Percabangan kondisi</p>
+                </div>
+                <div class="flex flex-col items-center text-center p-4">
+                    <div class="h-14 w-28 flex items-center justify-center mb-3">
+                        <div class="h-1 bg-red-500 w-16 relative">
+                            <div class="absolute right-0 top-1/2 -translate-y-1/2 translate-x-full border-8 border-transparent border-l-red-500"></div>
+                        </div>
+                    </div>
+                    <h4 class="font-bold">Flowline</h4>
+                    <p class="text-xs text-gray-500 mt-1">Arah aliran proses</p>
+                </div>
+                <div class="flex flex-col items-center text-center p-4">
+                    <div class="h-14 w-14 bg-pink-100 border-4 border-pink-500 rounded-full mb-3 flex items-center justify-center font-bold text-lg">A</div>
+                    <h4 class="font-bold">Connector</h4>
+                    <p class="text-xs text-gray-500 mt-1">Penghubung diagram</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTOH FLOWCHART -->
+<!-- CONTOH FLOWCHART -->
+<section id="contoh-flowchart" class="mb-24">
+
+    <div class="glass p-10 rounded-[3rem] shadow-2xl">
+
+        <h2 class="text-3xl font-bold mb-6 flex items-center gap-3 text-blue-800">
+            📝 Contoh Flowchart dalam Studi Kasus
+        </h2>
+
+        <p class="text-gray-600 text-lg mb-10 leading-relaxed text-justify">
+            Setelah memahami simbol flowchart, berikut contoh penggunaannya
+            dalam menyelesaikan sebuah masalah. Perhatikan simbol yang digunakan
+            pada setiap langkah.
+        </p>
+
+        <div class="grid md:grid-cols-2 gap-8">
+
+            <!-- STUDI KASUS 1 -->
+            <div class="bg-white p-8 rounded-3xl shadow-lg border border-gray-100">
+
+                <h3 class="text-2xl font-bold mb-4 text-blue-700">
+                    📊 Studi Kasus 1: Menentukan Kelulusan
+                </h3>
+
+                <p class="text-gray-600 mb-6 text-justify">
+                    Seorang siswa memasukkan nilai. Jika nilai lebih dari atau
+                    sama dengan 75 maka dinyatakan lulus, jika tidak remedial.
+                </p>
+
+                <div class="space-y-4">
+
+                    <!-- Terminator -->
+                    <div class="flex items-center gap-4">
+                        <div class="h-12 w-24 bg-green-100 border-4 border-green-500 rounded-full flex items-center justify-center text-xs font-bold">
+                            MULAI
+                        </div>
+                        <p class="text-sm text-gray-600">Program dimulai</p>
+                    </div>
+
+                    <!-- Input -->
+                    <div class="flex items-center gap-4">
+                        <div class="h-12 w-24 bg-purple-100 border-4 border-purple-500 -skew-x-12 flex items-center justify-center text-xs font-bold">
+                            INPUT
+                        </div>
+                        <p class="text-sm text-gray-600">Masukkan nilai siswa</p>
+                    </div>
+
+                    <!-- Decision -->
+                    <div class="flex items-center gap-4">
+                        <div class="h-16 w-16 bg-yellow-100 border-4 border-yellow-500 rotate-45 flex items-center justify-center">
+                            <span class="-rotate-45 text-[8px] font-bold">≥ 75 ?</span>
+                        </div>
+                        <p class="text-sm text-gray-600">Cek nilai siswa</p>
+                    </div>
+
+                    <!-- Output -->
+                    <div class="bg-blue-50 p-4 rounded-2xl text-sm">
+                        YA → Tampilkan "LULUS"<br>
+                        TIDAK → Tampilkan "REMEDIAL"
+                    </div>
+
+                    <!-- End -->
+                    <div class="flex items-center gap-4">
+                        <div class="h-12 w-24 bg-red-100 border-4 border-red-500 rounded-full flex items-center justify-center text-xs font-bold">
+                            SELESAI
+                        </div>
+                        <p class="text-sm text-gray-600">Program selesai</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- STUDI KASUS 2 -->
+            <div class="bg-white p-8 rounded-3xl shadow-lg border border-gray-100">
+
+                <h3 class="text-2xl font-bold mb-4 text-green-700">
+                    🔢 Studi Kasus 2: Menentukan Genap / Ganjil
+                </h3>
+
+                <p class="text-gray-600 mb-6 text-justify">
+                    Program menerima angka dari pengguna lalu menentukan apakah
+                    angka tersebut termasuk bilangan genap atau ganjil.
+                </p>
+
+                <div class="space-y-4">
+
+                    <!-- Terminator -->
+                    <div class="flex items-center gap-4">
+                        <div class="h-12 w-24 bg-green-100 border-4 border-green-500 rounded-full flex items-center justify-center text-xs font-bold">
+                            MULAI
+                        </div>
+                        <p class="text-sm text-gray-600">Program dimulai</p>
+                    </div>
+
+                    <!-- Input -->
+                    <div class="flex items-center gap-4">
+                        <div class="h-12 w-24 bg-purple-100 border-4 border-purple-500 -skew-x-12 flex items-center justify-center text-xs font-bold">
+                            INPUT
+                        </div>
+                        <p class="text-sm text-gray-600">Masukkan angka</p>
+                    </div>
+
+                    <!-- Process -->
+                    <div class="flex items-center gap-4">
+                        <div class="h-12 w-24 bg-blue-100 border-4 border-blue-500 flex items-center justify-center text-xs font-bold">
+                            PROSES
+                        </div>
+                        <p class="text-sm text-gray-600">Hitung angka % 2</p>
+                    </div>
+
+                    <!-- Decision -->
+                    <div class="flex items-center gap-4">
+                        <div class="h-16 w-16 bg-yellow-100 border-4 border-yellow-500 rotate-45 flex items-center justify-center">
+                            <span class="-rotate-45 text-[8px] font-bold">= 0 ?</span>
+                        </div>
+                        <p class="text-sm text-gray-600">Cek hasil modulo</p>
+                    </div>
+
+                    <!-- Output -->
+                    <div class="bg-green-50 p-4 rounded-2xl text-sm">
+                        YA → Tampilkan "GENAP"<br>
+                        TIDAK → Tampilkan "GANJIL"
+                    </div>
+
+                    <!-- End -->
+                    <div class="flex items-center gap-4">
+                        <div class="h-12 w-24 bg-red-100 border-4 border-red-500 rounded-full flex items-center justify-center text-xs font-bold">
+                            SELESAI
+                        </div>
+                        <p class="text-sm text-gray-600">Program selesai</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- LATIHAN -->
+        <div class="mt-10 bg-gradient-to-r from-blue-50 to-purple-50 border border-blue-100 p-8 rounded-3xl">
+
+            <h3 class="text-2xl font-bold mb-4 text-blue-700">
+                🎯 Latihan Sebelum Simulator
+            </h3>
+
+            <p class="text-gray-700 mb-4">
+                Coba susun flowchart dari studi kasus berikut:
+            </p>
+
+            <ul class="space-y-3 text-gray-700">
+                <li>✔ Menentukan diskon belanja</li>
+                <li>✔ Menentukan bilangan positif/negatif</li>
+            </ul>
+
+        </div>
+
+    </div>
+
+</section>
+
+<div class="grid lg:grid-cols-2 gap-12 mb-24">
+
+    <!-- PSEUDOCODE -->
+    <section id="pseudocode" class="group">
+
+        <!-- Header -->
+        <div class="mb-8">
+            <div class="inline-flex items-center gap-3 bg-blue-50 px-4 py-2 rounded-full mb-4">
+                <div class="w-10 h-10 rounded-full bg-blue-500 text-white flex items-center justify-center text-lg shadow-lg">
+                    🧾
+                </div>
+                <span class="font-semibold text-blue-700">Pseudocode</span>
+            </div>
+
+            <h2 class="text-3xl font-bold mb-4 text-slate-800">
+                Apa itu Pseudocode?
+            </h2>
+
+            <p class="text-gray-600 leading-relaxed text-justify">
+                Pseudocode adalah cara menuliskan langkah-langkah penyelesaian masalah 
+                menggunakan bahasa sederhana yang mudah dipahami manusia sebelum dibuat 
+                menjadi kode program. Pseudocode membantu programmer merancang alur logika 
+                terlebih dahulu agar proses pembuatan program menjadi lebih terstruktur, 
+                lebih jelas, dan mengurangi kesalahan saat coding.
+            </p>
+        </div>
+
+        <!-- Info Box -->
+        <div class="bg-gradient-to-r from-blue-50 to-cyan-50 border border-blue-100 p-5 rounded-2xl mb-6 hover:scale-[1.02] transition duration-300">
+            <h3 class="font-bold text-blue-700 mb-2 flex items-center gap-2">
+                💡 Fungsi Pseudocode
+            </h3>
+            <ul class="space-y-2 text-gray-700 text-sm">
+                <li>✔ Mempermudah memahami alur program</li>
+                <li>✔ Membantu menyusun logika sebelum coding</li>
+                <li>✔ Mengurangi error saat membuat program</li>
+                <li>✔ Menjadi jembatan menuju bahasa pemrograman</li>
+            </ul>
+        </div>
+
+        <!-- Code Box -->
+        <div class="bg-slate-900 rounded-3xl overflow-hidden shadow-2xl border border-slate-800 hover:shadow-blue-500/20 transition duration-500">
+
+            <!-- Fake Window -->
+            <div class="bg-slate-800 px-6 py-4 flex justify-between items-center">
+                <div class="flex gap-2">
+                    <div class="w-3 h-3 bg-red-400 rounded-full"></div>
+                    <div class="w-3 h-3 bg-yellow-400 rounded-full"></div>
+                    <div class="w-3 h-3 bg-green-400 rounded-full"></div>
+                </div>
+                <span class="text-slate-400 text-xs">Contoh Pseudocode</span>
+            </div>
+
+            <!-- Content -->
+            <div class="p-8 font-mono text-sm leading-loose">
+                <p class="text-blue-400">MULAI</p>
+                <p class="text-white ml-4">INPUT nilai</p>
+
+                <p class="text-yellow-400 mt-4 ml-4">
+                    IF nilai >= 75
+                </p>
+
+                <p class="text-green-400 ml-8">
+                    TAMPILKAN "LULUS"
+                </p>
+
+                <p class="text-yellow-400 ml-4">
+                    ELSE
+                </p>
+
+                <p class="text-red-400 ml-8">
+                    TAMPILKAN "REMEDIAL"
+                </p>
+
+                <p class="text-blue-400 mt-4">SELESAI</p>
+            </div>
+        </div>
+
+        <!-- Penjelasan -->
+        <div class="mt-6 bg-white p-6 rounded-2xl border border-gray-100 shadow-md">
+            <h3 class="font-bold text-slate-800 mb-3">
+                📌 Penjelasan Alur
+            </h3>
+
+            <p class="text-gray-600 text-sm leading-relaxed text-justify">
+                Pada pseudocode di atas, program dimulai dengan menerima input berupa nilai. 
+                Setelah itu sistem memeriksa apakah nilai tersebut lebih besar atau sama dengan 75. 
+                Jika benar, maka hasil yang ditampilkan adalah "LULUS". Jika salah, maka sistem 
+                menampilkan "REMEDIAL". Setelah proses selesai, program berakhir.
+            </p>
+        </div>
+
+    </section>
+
+
+    <!-- PYTHON -->
+    <section id="python" class="group">
+
+        <!-- Header -->
+        <div class="mb-8">
+            <div class="inline-flex items-center gap-3 bg-yellow-50 px-4 py-2 rounded-full mb-4">
+                <div class="w-10 h-10 rounded-full bg-yellow-500 text-white flex items-center justify-center text-lg shadow-lg">
+                    🐍
+                </div>
+                <span class="font-semibold text-yellow-700">Python Dasar</span>
+            </div>
+
+            <h2 class="text-3xl font-bold mb-4 text-slate-800">
+                Mengenal Dasar Python
+            </h2>
+
+            <p class="text-gray-600 leading-relaxed text-justify">
+                Python adalah bahasa pemrograman yang sederhana, mudah dipelajari, 
+                dan sering digunakan oleh pemula. Setelah membuat pseudocode, langkah 
+                berikutnya adalah menerjemahkan logika tersebut ke dalam kode Python 
+                agar komputer dapat menjalankannya.
+            </p>
+        </div>
+
+        <!-- Materi -->
+        <div class="bg-white p-6 rounded-3xl border border-gray-100 mb-6 shadow-md hover:shadow-xl transition duration-300">
+
+            <h3 class="font-bold text-slate-800 mb-4 flex items-center gap-2">
+                📚 Dasar-Dasar Python
+            </h3>
+
+            <ul class="space-y-3 text-sm">
+
+                <li class="flex justify-between border-b pb-3 hover:translate-x-2 transition">
+                    <b>print()</b>
+                    <span class="text-gray-500">Menampilkan output</span>
+                </li>
+
+                <li class="flex justify-between border-b pb-3 hover:translate-x-2 transition">
+                    <b>input()</b>
+                    <span class="text-gray-500">Menerima input</span>
+                </li>
+
+                <li class="flex justify-between border-b pb-3 hover:translate-x-2 transition">
+                    <b>if else</b>
+                    <span class="text-gray-500">Percabangan kondisi</span>
+                </li>
+
+                <li class="flex justify-between border-b pb-3 hover:translate-x-2 transition">
+                    <b>for</b>
+                    <span class="text-gray-500">Perulangan</span>
+                </li>
+
+                <li class="flex justify-between hover:translate-x-2 transition">
+                    <b>variable</b>
+                    <span class="text-gray-500">Menyimpan data</span>
+                </li>
+
+            </ul>
+        </div>
+
+        <!-- Python Code -->
+        <div class="bg-slate-900 rounded-3xl overflow-hidden shadow-2xl border border-slate-800 hover:shadow-yellow-500/20 transition duration-500">
+
+            <div class="bg-slate-800 px-6 py-4 text-slate-400 text-xs flex justify-between items-center">
+                <span>Contoh Implementasi Python</span>
+                <i class="fab fa-python text-yellow-400 text-lg"></i>
+            </div>
+
+            <div class="p-8 font-mono text-sm leading-loose">
+
+                <p>
+                    <span class="text-blue-400">nilai</span> =
+                    <span class="text-purple-400">int</span>(
+                    <span class="text-purple-400">input</span>(
+                    <span class="text-green-400">"Masukkan nilai: "</span>))
+                </p>
+
+                <p class="text-yellow-400 mt-4">
+                    if <span class="text-blue-400">nilai</span> >=
+                    <span class="text-orange-400">75</span>:
+                </p>
+
+                <p class="text-purple-400 ml-4">
+                    print(<span class="text-green-400">"LULUS"</span>)
+                </p>
+
+                <p class="text-yellow-400 mt-2">
+                    else:
+                </p>
+
+                <p class="text-purple-400 ml-4">
+                    print(<span class="text-red-400">"REMEDIAL"</span>)
+                </p>
+
+            </div>
+        </div>
+
+        <!-- Penjelasan -->
+        <div class="mt-6 bg-white p-6 rounded-2xl border border-gray-100 shadow-md">
+            <h3 class="font-bold text-slate-800 mb-3">
+                📌 Hubungan Pseudocode dan Python
+            </h3>
+
+            <p class="text-gray-600 text-sm leading-relaxed text-justify">
+                Kode Python di atas adalah bentuk nyata dari pseudocode sebelumnya. 
+                Logika yang sudah dibuat dalam pseudocode diterjemahkan ke dalam 
+                bahasa Python menggunakan sintaks yang dapat dipahami komputer. 
+                Dengan cara ini, programmer lebih mudah membuat program karena 
+                alurnya sudah dirancang sebelumnya.
+            </p>
+        </div>
+
+    </section>
+
+</div>
+
+      <div class="text-center py-20 bg-blue-600 rounded-[3rem] text-white shadow-2xl shadow-blue-200">
+    <h2 class="text-3xl font-bold mb-6">
+        Sudah Paham Materinya?
+    </h2>
+
+    <p class="mb-10 text-blue-100 max-w-md mx-auto">
+        Mari uji kemampuanmu dengan mencoba simulator interaktif sekarang!
+    </p>
+    
+<a href="#"
+   onclick="event.preventDefault(); loadPage('simulatorberpikir.html','simulator');"
+   class="inline-block bg-white text-blue-600 px-12 py-5 rounded-2xl text-xl font-extrabold hover:scale-105 transition-transform shadow-xl">
+    🎮 Mulai Simulator
+</a>
+</div>
+
+    </main>
+
+</body>
+</html>

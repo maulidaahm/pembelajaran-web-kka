@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flowchart KKA Pro Final</title>
+
+<style>
+*{box-sizing:border-box;}
+body{
+margin:0;
+font-family:Segoe UI;
+background:#f8fafc;
+color:#111827;
+}
+
+.topbar{
+background:white;
+padding:16px 24px;
+border-bottom:1px solid #e5e7eb;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.container{
+display:flex;
+max-width:1400px;
+margin:auto;
+padding:20px;
+gap:20px;
+}
+
+#toolbar{
+width:250px;
+background:white;
+border-radius:18px;
+padding:20px;
+box-shadow:0 10px 30px rgba(0,0,0,.05);
+height:fit-content;
+}
+
+#workspace{
+flex:1;
+display:flex;
+flex-direction:column;
+gap:20px;
+}
+
+#modeTabs{
+display:flex;
+gap:10px;
+}
+
+.tab-btn{
+padding:12px 18px;
+border:none;
+border-radius:12px;
+cursor:pointer;
+font-weight:600;
+background:#e5e7eb;
+}
+
+.tab-btn.active{
+background:#3b82f6;
+color:white;
+}
+
+#canvas-wrapper{
+background:white;
+border-radius:18px;
+padding:20px;
+box-shadow:0 10px 30px rgba(0,0,0,.05);
+}
+
+#canvas{
+height:650px;
+background:#f9fafb;
+border:2px dashed #d1d5db;
+border-radius:16px;
+position:relative;
+overflow:hidden;
+}
+
+#panel{
+width:330px;
+background:white;
+border-radius:18px;
+padding:20px;
+box-shadow:0 10px 30px rgba(0,0,0,.05);
+height:fit-content;
+}
+
+.tool{
+padding:12px;
+border-radius:12px;
+background:#f3f4f6;
+margin-bottom:10px;
+cursor:grab;
+font-weight:600;
+}
+
+.node{
+position:absolute;
+padding:12px;
+min-width:130px;
+text-align:center;
+border:2px solid #111827;
+background:white;
+cursor:move;
+border-radius:14px;
+z-index:2;
+}
+
+.start{
+border-radius:40px;
+background:#bbf7d0;
+}
+
+.process{
+background:#bfdbfe;
+}
+
+.decision{
+width:130px;
+height:130px;
+transform:rotate(45deg);
+display:flex;
+align-items:center;
+justify-content:center;
+background:#fde68a;
+}
+
+.decision span{
+transform:rotate(-45deg);
+}
+
+.io{
+transform:skewX(-20deg);
+background:#ddd6fe;
+}
+
+.io span{
+transform:skewX(20deg);
+display:block;
+}
+
+button{
+width:100%;
+padding:12px;
+margin-top:10px;
+border:none;
+border-radius:12px;
+cursor:pointer;
+font-weight:600;
+}
+
+.green{background:#22c55e;color:white;}
+.blue{background:#3b82f6;color:white;}
+.red{background:#ef4444;color:white;}
+.orange{background:#f97316;color:white;}
+
+#caseSelect{
+width:100%;
+padding:12px;
+border:1px solid #d1d5db;
+border-radius:12px;
+margin-bottom:10px;
+}
+
+.task-box{
+margin-top:20px;
+padding:18px;
+background:#f9fafb;
+border-radius:16px;
+border:1px solid #e5e7eb;
+}
+
+.task-title{
+font-size:20px;
+font-weight:700;
+margin-bottom:14px;
+}
+
+.guide-step{
+display:flex;
+gap:10px;
+margin:12px 0;
+}
+
+.step-number{
+width:28px;
+height:28px;
+background:#3b82f6;
+color:white;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:13px;
+font-weight:bold;
+flex-shrink:0;
+}
+
+.line{
+position:absolute;
+height:3px;
+background:#111827;
+transform-origin:left center;
+z-index:1;
+}
+
+.line-label{
+position:absolute;
+background:white;
+padding:4px 8px;
+border-radius:8px;
+font-size:12px;
+font-weight:600;
+border:1px solid #d1d5db;
+z-index:3;
+}
+
+.badge{
+display:inline-block;
+padding:6px 10px;
+background:#dbeafe;
+border-radius:20px;
+font-size:12px;
+font-weight:600;
+margin-bottom:12px;
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+
+      <!-- Tombol Kembali -->
+      <a href="#"
+      onclick="event.preventDefault(); loadPage('berpikir.html','kelas');"
+      class="group relative inline-flex items-center gap-3 px-6 py-3 rounded-2xl
+      bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600
+      text-white font-semibold shadow-lg shadow-blue-200
+      hover:shadow-2xl hover:scale-105 active:scale-95
+      transition duration-300 overflow-hidden">
+
+        <!-- Glow -->
+        <div class="absolute inset-0 bg-white/20 translate-x-[-100%] group-hover:translate-x-[100%] transition duration-700"></div>
+
+        <!-- Icon -->
+        <div class="relative z-10 w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center backdrop-blur-md">
+          ⬅
+        </div>
+
+        <!-- Text -->
+        <div class="relative z-10 flex flex-col leading-tight">
+          <span class="text-sm text-blue-100">Kembali ke</span>
+          <span class="font-bold">Materi Berpikir Komputasional</span>
+        </div>
+      </a>
+
+</div>
+
+<div class="container">
+
+<div id="toolbar">
+<h3>Simbol Flowchart</h3>
+<div id="tools"></div>
+</div>
+
+<div id="workspace">
+
+<div id="modeTabs">
+<button class="tab-btn active" onclick="setMode('simulator',this)">Mode Simulator</button>
+<button class="tab-btn" onclick="setMode('tugas',this)">Mode Tugas</button>
+</div>
+
+<div id="canvas-wrapper">
+<div id="canvas"></div>
+</div>
+
+</div>
+
+<div id="panel">
+
+<div id="simulatorPanel">
+<div class="badge">Mode Belajar</div>
+
+<h3>Latihan Simulator</h3>
+
+<select id="caseSelect"></select>
+
+<p id="soal"></p>
+
+<button class="blue" onclick="undo()">Undo</button>
+<button class="blue" onclick="redo()">Redo</button>
+<button class="red" onclick="resetCanvas()">Reset</button>
+<button class="orange" onclick="aktifkanLineMode()">Hubungkan Simbol</button>
+
+<p id="hasil"></p>
+</div>
+
+<div id="taskPanel" style="display:none;">
+<div class="badge">Mode Tugas</div>
+
+<div class="task-box">
+<div class="task-title">📝 Tugas Mandiri</div>
+
+<p>
+Buat flowchart untuk menentukan apakah siswa <b>LULUS</b> atau <b>TIDAK LULUS</b>.
+</p>
+
+<p>
+Jika nilai ≥ 75 → Lulus  
+<br>
+Jika nilai < 75 → Tidak Lulus
+</p>
+
+<div class="guide-step"><div class="step-number">1</div><div>Pilih simbol dari toolbar</div></div>
+<div class="guide-step"><div class="step-number">2</div><div>Susun flowchart sesuai logika</div></div>
+<div class="guide-step"><div class="step-number">3</div><div>Gunakan Yes/No hanya pada decision</div></div>
+<div class="guide-step"><div class="step-number">4</div><div>Isi teks dengan double click</div></div>
+<div class="guide-step"><div class="step-number">5</div><div>Screenshot hasil dan upload</div></div>
+
+<button class="blue" onclick="undo()">Undo</button>
+<button class="blue" onclick="redo()">Redo</button>
+<button class="red" onclick="resetCanvas()">Reset</button>
+<button class="orange" onclick="aktifkanLineMode()">Hubungkan Simbol</button>
+</div>
+</div>
+
+</div>
+
+</div>
+
+<script>
+let canvas=document.getElementById("canvas");
+let toolsDiv=document.getElementById("tools");
+
+let dragged=null;
+let history=[];
+let redoStack=[];
+let mode="simulator";
+let lineMode=false;
+let firstNode=null;
+let connections=[];
+
+const cases={
+login:{
+soal:'Login jika username & password benar',
+steps:[
+{type:'start',label:'Start'},
+{type:'io',label:'Input Username & Password'},
+{type:'decision',label:'Data Valid?'},
+{type:'process',label:'Masuk Sistem'},
+{type:'process',label:'Tolak Login'}
+]
+},
+
+belanja:{
+soal:'Proses belanja di kasir',
+steps:[
+{type:'start',label:'Start'},
+{type:'io',label:'Pilih Barang'},
+{type:'process',label:'Hitung Total'},
+{type:'decision',label:'Bayar?'},
+{type:'process',label:'Cetak Struk'}
+]
+},
+
+atm:{
+soal:'Tarik tunai di ATM',
+steps:[
+{type:'start',label:'Start'},
+{type:'io',label:'Masukkan Kartu'},
+{type:'decision',label:'PIN Benar?'},
+{type:'process',label:'Ambil Uang'},
+{type:'process',label:'Selesai'}
+]
+},
+
+lampu:{
+soal:'Menyalakan lampu',
+steps:[
+{type:'start',label:'Start'},
+{type:'decision',label:'Saklar ON?'},
+{type:'process',label:'Lampu Menyala'},
+{type:'process',label:'Lampu Mati'}
+]
+},
+
+absen:{
+soal:'Sistem absensi siswa',
+steps:[
+{type:'start',label:'Start'},
+{type:'io',label:'Input Nama'},
+{type:'decision',label:'Hadir?'},
+{type:'process',label:'Catat Hadir'},
+{type:'process',label:'Catat Alfa'}
+]
+}
+};
+
+function saveState(){
+history.push(canvas.innerHTML);
+redoStack=[];
+}
+
+function undo(){
+if(history.length){
+redoStack.push(canvas.innerHTML);
+canvas.innerHTML=history.pop();
+restoreNodes();
+}
+}
+
+function redo(){
+if(redoStack.length){
+history.push(canvas.innerHTML);
+canvas.innerHTML=redoStack.pop();
+restoreNodes();
+}
+}
+
+function resetCanvas(){
+saveState();
+canvas.innerHTML='';
+connections=[];
+}
+
+function setMode(newMode,btn){
+mode=newMode;
+
+document.querySelectorAll(".tab-btn").forEach(b=>{
+b.classList.remove("active");
+});
+
+btn.classList.add("active");
+
+if(mode==="simulator"){
+document.getElementById("simulatorPanel").style.display="block";
+document.getElementById("taskPanel").style.display="none";
+}else{
+document.getElementById("simulatorPanel").style.display="none";
+document.getElementById("taskPanel").style.display="block";
+loadTaskTools();
+}
+
+resetCanvas();
+}
+
+function loadTaskTools(){
+toolsDiv.innerHTML='';
+
+const simbol=[
+{type:'start',label:'Start/End'},
+{type:'process',label:'Process'},
+{type:'decision',label:'Decision'},
+{type:'io',label:'Input/Output'}
+];
+
+simbol.forEach(s=>buatTool(s.type,s.label));
+}
+
+let select=document.getElementById("caseSelect");
+
+select.innerHTML="<option value=''>-- Pilih Kasus --</option>";
+
+Object.keys(cases).forEach(k=>{
+select.innerHTML+=`<option value="${k}">${k}</option>`;
+});
+
+select.onchange=function(){
+let c=cases[this.value];
+if(!c)return;
+
+soal.innerText=c.soal;
+canvas.innerHTML='';
+toolsDiv.innerHTML='';
+hasil.innerText='';
+
+let shuffled=[...c.steps].sort(()=>Math.random()-0.5);
+shuffled.forEach(s=>buatTool(s.type,s.label));
+};
+
+function buatTool(type,label){
+let d=document.createElement("div");
+d.className="tool";
+d.innerText=label;
+d.draggable=true;
+d.dataset.type=type;
+d.dataset.label=label;
+
+d.ondragstart=()=>{
+dragged={type,label};
+};
+
+toolsDiv.appendChild(d);
+}
+
+canvas.ondragover=e=>e.preventDefault();
+
+canvas.ondrop=e=>{
+saveState();
+let el=createNode(dragged,e.offsetX,e.offsetY);
+canvas.appendChild(el);
+};
+
+function createNode(data,x,y){
+let el=document.createElement("div");
+
+el.className="node "+data.type;
+el.style.left=x+"px";
+el.style.top=y+"px";
+el.dataset.label=data.label;
+el.dataset.type=data.type;
+
+el.innerHTML=
+data.type==="decision"
+? "<span>"+data.label+"</span>"
+: data.label;
+
+el.ondblclick=function(){
+let isi=prompt("Isi teks simbol:",el.innerText);
+
+if(isi){
+el.dataset.label=isi;
+
+if(data.type==="decision"){
+el.innerHTML="<span>"+isi+"</span>";
+}else{
+el.innerHTML=isi;
+}
+}
+};
+
+el.onclick=function(){
+if(!lineMode)return;
+
+if(!firstNode){
+firstNode=el;
+}else{
+buatGaris(firstNode,el);
+firstNode=null;
+lineMode=false;
+}
+};
+
+drag(el);
+
+return el;
+}
+
+function aktifkanLineMode(){
+lineMode=true;
+firstNode=null;
+alert("Klik simbol pertama lalu simbol kedua");
+}
+
+function buatGaris(node1,node2){
+const line=document.createElement("div");
+line.className="line";
+
+let label=null;
+
+canvas.appendChild(line);
+
+if(node1.dataset.type==="decision"){
+label=document.createElement("div");
+label.className="line-label";
+
+let text=prompt("Isi Yes / No:","Yes");
+label.innerText=text || "";
+canvas.appendChild(label);
+}
+
+connections.push({
+line,
+label,
+node1,
+node2
+});
+
+updateLine(line,label,node1,node2);
+}
+
+function updateLine(line,label,node1,node2){
+const x1=node1.offsetLeft+(node1.offsetWidth/2);
+const y1=node1.offsetTop+(node1.offsetHeight/2);
+
+const x2=node2.offsetLeft+(node2.offsetWidth/2);
+const y2=node2.offsetTop+(node2.offsetHeight/2);
+
+const length=Math.sqrt((x2-x1)**2+(y2-y1)**2);
+const angle=Math.atan2(y2-y1,x2-x1)*(180/Math.PI);
+
+line.style.width=length+"px";
+line.style.left=x1+"px";
+line.style.top=y1+"px";
+line.style.transform=`rotate(${angle}deg)`;
+
+if(label){
+label.style.left=((x1+x2)/2)+"px";
+label.style.top=((y1+y2)/2)+"px";
+}
+}
+
+function updateAllLines(){
+connections.forEach(c=>{
+updateLine(c.line,c.label,c.node1,c.node2);
+});
+}
+
+function drag(el){
+let ox,oy;
+
+el.onmousedown=e=>{
+saveState();
+
+ox=e.offsetX;
+oy=e.offsetY;
+
+document.onmousemove=e=>{
+el.style.left=(e.pageX-canvas.offsetLeft-ox)+"px";
+el.style.top=(e.pageY-canvas.offsetTop-oy)+"px";
+
+updateAllLines();
+};
+
+document.onmouseup=()=>{
+document.onmousemove=null;
+};
+};
+}
+
+function restoreNodes(){
+document.querySelectorAll(".node").forEach(el=>{
+drag(el);
+});
+}
+
+function cek(){
+let key=select.value;
+
+if(!key){
+alert("Pilih kasus dulu!");
+return;
+}
+
+let expected=cases[key].steps;
+let nodes=[...document.querySelectorAll(".node")];
+
+nodes.sort((a,b)=>a.offsetTop-b.offsetTop);
+
+let benar=true;
+let pesan='';
+
+if(nodes.length!==expected.length){
+benar=false;
+pesan+='Jumlah langkah tidak sesuai<br>';
+}
+
+nodes.forEach((n,i)=>{
+if(!expected[i]) return;
+
+if(n.dataset.label!==expected[i].label){
+benar=false;
+pesan+=`Langkah ${i+1} salah<br>`;
+}
+});
+
+hasil.innerHTML=
+benar
+? "✅ BENAR!"
+: "❌ SALAH:<br>"+pesan;
+}
+</script>
+
+</body>
+</html>

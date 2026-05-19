@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulator JavaScript Dasar</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+body{
+  background: linear-gradient(135deg,#eff6ff,#eef2ff,#faf5ff);
+}
+.glass{
+  background: rgba(255,255,255,.65);
+  backdrop-filter: blur(18px);
+  border:1px solid rgba(255,255,255,.25);
+}
+textarea{
+  tab-size:2;
+}
+.mode-active{
+  background: linear-gradient(to right,#2563eb,#7c3aed);
+  color:white;
+}
+</style>
+</head>
+
+<body class="min-h-screen text-slate-800">
+
+<div class="max-w-7xl mx-auto px-6 py-10">
+
+  <!-- tombol kembali -->
+  <a href="#"
+    onclick="event.preventDefault(); loadPage('javascript.html','kelas');"
+    class="group relative inline-flex items-center gap-3 px-6 py-3 rounded-2xl
+    bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600
+    text-white font-semibold shadow-lg shadow-blue-200
+    hover:shadow-2xl hover:scale-105 active:scale-95
+    transition duration-300 overflow-hidden mb-10">
+
+      <div class="absolute inset-0 bg-white/20 translate-x-[-100%] group-hover:translate-x-[100%] transition duration-700"></div>
+
+      <div class="relative z-10 w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center backdrop-blur-md">
+        ⬅
+      </div>
+
+      <div class="relative z-10 flex flex-col leading-tight">
+        <span class="text-sm text-blue-100">Kembali ke</span>
+        <span class="font-bold">Materi Javascript Dasar</span>
+      </div>
+  </a>
+
+  <!-- hero -->
+  <section class="glass rounded-[35px] p-10 mb-10 shadow-2xl">
+    <h1 class="text-5xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent mb-4">
+      💻 Simulator JavaScript Dasar
+    </h1>
+
+    <p class="text-gray-600 text-lg leading-8">
+      Tulis kode JavaScript, jalankan program, dan lihat outputnya secara langsung.
+    </p>
+
+    <!-- MODE -->
+    <div class="flex gap-4 mt-8">
+      <button id="btnSimulator"
+        onclick="setMode('simulator')"
+        class="px-6 py-3 rounded-2xl bg-white shadow font-semibold transition hover:scale-105 mode-active">
+        💻 Mode Simulator
+      </button>
+
+      <button id="btnTugas"
+        onclick="setMode('tugas')"
+        class="px-6 py-3 rounded-2xl bg-white shadow font-semibold transition hover:scale-105">
+        📝 Mode Tugas
+      </button>
+    </div>
+  </section>
+
+  <div class="grid lg:grid-cols-[280px_1fr] gap-8">
+
+    <!-- sidebar -->
+    <aside class="glass rounded-[30px] p-6 h-fit sticky top-8 shadow-xl">
+
+      <!-- simulator -->
+      <div id="simulatorMenu">
+        <h3 class="text-xl font-bold mb-6 text-indigo-700">📚 Contoh Cepat</h3>
+
+        <div class="space-y-4">
+          <button onclick="loadExample('variabel')" class="w-full text-left p-4 rounded-2xl bg-white hover:scale-105 transition shadow">📦 Variabel</button>
+
+          <button onclick="loadExample('input')" class="w-full text-left p-4 rounded-2xl bg-white hover:scale-105 transition shadow">⌨️ Input Output</button>
+
+          <button onclick="loadExample('ifelse')" class="w-full text-left p-4 rounded-2xl bg-white hover:scale-105 transition shadow">🔀 If Else</button>
+
+          <button onclick="loadExample('loop')" class="w-full text-left p-4 rounded-2xl bg-white hover:scale-105 transition shadow">🔁 Looping</button>
+
+          <button onclick="loadExample('dom')" class="w-full text-left p-4 rounded-2xl bg-white hover:scale-105 transition shadow">🧪 DOM</button>
+
+          <button onclick="loadExample('event')" class="w-full text-left p-4 rounded-2xl bg-white hover:scale-105 transition shadow">🖱 Event</button>
+        </div>
+      </div>
+
+      <!-- tugas -->
+      <div id="tugasMenu" class="hidden">
+        <h3 class="text-xl font-bold mb-6 text-purple-700">📝 Daftar Tugas</h3>
+
+        <div class="space-y-4">
+          <button onclick="loadTask('tugas1')" class="w-full text-left p-4 rounded-2xl bg-white hover:scale-105 transition shadow">
+            1️⃣ Variabel
+          </button>
+
+          <button onclick="loadTask('tugas2')" class="w-full text-left p-4 rounded-2xl bg-white hover:scale-105 transition shadow">
+            2️⃣ Input Nama
+          </button>
+
+          <button onclick="loadTask('tugas3')" class="w-full text-left p-4 rounded-2xl bg-white hover:scale-105 transition shadow">
+            3️⃣ If Else
+          </button>
+
+          <button onclick="loadTask('tugas4')" class="w-full text-left p-4 rounded-2xl bg-white hover:scale-105 transition shadow">
+            4️⃣ Looping
+          </button>
+        </div>
+      </div>
+
+    </aside>
+
+    <!-- main -->
+    <main class="space-y-8">
+
+      <!-- kartu soal -->
+      <section id="taskBox" class="glass rounded-[35px] p-8 shadow-2xl hidden">
+        <h2 class="text-3xl font-bold text-purple-700 mb-4">
+          📖 Soal Tugas
+        </h2>
+
+        <div id="taskContent" class="text-lg leading-8 text-gray-700">
+          Pilih tugas dari sidebar.
+        </div>
+      </section>
+
+      <!-- editor -->
+      <section class="glass rounded-[35px] overflow-hidden shadow-2xl">
+
+        <div class="bg-slate-800 px-6 py-4 flex justify-between items-center">
+
+          <div class="flex items-center gap-3">
+            <div class="w-4 h-4 rounded-full bg-red-500"></div>
+            <div class="w-4 h-4 rounded-full bg-yellow-400"></div>
+            <div class="w-4 h-4 rounded-full bg-green-500"></div>
+
+            <span class="text-gray-300 font-mono ml-4">
+              simulator.js
+            </span>
+          </div>
+
+          <div class="flex gap-3">
+            <button onclick="resetCode()" class="px-4 py-2 rounded-xl bg-slate-600 text-white hover:bg-slate-700 transition">
+              Reset
+            </button>
+
+            <button onclick="clearOutput()" class="px-4 py-2 rounded-xl bg-red-500 text-white hover:bg-red-600 transition">
+              Clear
+            </button>
+
+            <button onclick="runCode()" class="px-5 py-2 rounded-xl bg-green-500 text-white hover:bg-green-600 transition font-semibold">
+              ▶ Run
+            </button>
+          </div>
+        </div>
+
+<textarea id="editor"
+class="w-full h-[380px] bg-slate-950 text-white p-8 font-mono text-lg outline-none resize-none">console.log("Halo JavaScript!");</textarea>
+
+      </section>
+
+      <!-- output -->
+      <section class="glass rounded-[35px] overflow-hidden shadow-2xl">
+
+        <div class="bg-black px-6 py-4 flex items-center gap-3">
+          <div class="w-4 h-4 rounded-full bg-red-500"></div>
+          <div class="w-4 h-4 rounded-full bg-yellow-400"></div>
+          <div class="w-4 h-4 rounded-full bg-green-500"></div>
+
+          <span class="text-gray-300 font-mono ml-4">
+            console-output
+          </span>
+        </div>
+
+        <div id="output"
+          class="bg-slate-900 text-green-400 p-8 min-h-[220px] font-mono whitespace-pre-wrap leading-8">
+>> Output akan muncul di sini...
+        </div>
+      </section>
+
+      <!-- preview -->
+      <section class="glass rounded-[35px] p-8 shadow-2xl">
+
+        <h3 class="text-2xl font-bold text-purple-700 mb-4">
+          🌐 Live Preview (DOM/Event)
+        </h3>
+
+        <div id="preview"
+          class="bg-white rounded-3xl border p-8 min-h-[200px]">
+          Preview hasil DOM/Event akan muncul di sini...
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<script>
+
+const defaultCode = 'console.log("Halo JavaScript!");';
+
+let currentMode = "simulator";
+
+const examples = {
+
+variabel:
+`let nama = "Andi";
+let umur = 16;
+
+console.log(nama);
+console.log(umur);`,
+
+input:
+`let nama = prompt("Masukkan nama:");
+console.log("Halo " + nama);`,
+
+ifelse:
+`let nilai = 80;
+
+if(nilai >= 75){
+ console.log("LULUS");
+}else{
+ console.log("REMEDIAL");
+}`,
+
+loop:
+`for(let i=1; i<=5; i++){
+ console.log("Perulangan ke-" + i);
+}`,
+
+dom:
+`document.getElementById("preview").innerHTML =
+"<h1>Hello JavaScript!</h1>";`,
+
+event:
+`function halo(){
+ console.log("Tombol diklik!");
+}
+
+halo();`
+};
+
+const tasks = {
+
+tugas1:{
+soal:
+`<b>Tugas Variabel</b><br><br>
+Buatlah variabel:
+<ul class="list-disc ml-6 mt-2">
+<li>nama = nama kalian</li>
+<li>kelas = kelas kalian</li>
+</ul>
+
+Lalu tampilkan menggunakan console.log().`,
+kode:
+`// Tulis kode di bawah ini
+
+`
+},
+
+tugas2:{
+soal:
+`<b>Tugas Input Nama</b><br><br>
+Buat program yang meminta input nama siswa menggunakan prompt(),
+kemudian tampilkan tulisan:
+<br><br>
+<b>Halo .... selamat belajar JavaScript!</b>`,
+kode:
+`// Tulis kode di bawah ini
+
+`
+},
+
+tugas3:{
+soal:
+`<b>Tugas If Else</b><br><br>
+Buat program:
+<ul class="list-disc ml-6 mt-2">
+<li>Jika nilai >= 75 tampilkan "LULUS"</li>
+<li>Jika nilai < 75 tampilkan "REMEDIAL"</li>
+</ul>`,
+kode:
+`// Tulis kode di bawah ini
+
+`
+},
+
+tugas4:{
+soal:
+`<b>Tugas Looping</b><br><br>
+Buat perulangan dari 1 sampai 10 menggunakan for.`,
+kode:
+`// Tulis kode di bawah ini
+
+`
+}
+
+};
+
+function setMode(mode){
+
+  currentMode = mode;
+
+  const btnSimulator = document.getElementById("btnSimulator");
+  const btnTugas = document.getElementById("btnTugas");
+
+  if(mode === "simulator"){
+
+    document.getElementById("simulatorMenu").classList.remove("hidden");
+    document.getElementById("tugasMenu").classList.add("hidden");
+    document.getElementById("taskBox").classList.add("hidden");
+
+    btnSimulator.classList.add("mode-active");
+    btnTugas.classList.remove("mode-active");
+
+    document.getElementById("editor").value = defaultCode;
+
+  }else{
+
+    document.getElementById("simulatorMenu").classList.add("hidden");
+    document.getElementById("tugasMenu").classList.remove("hidden");
+    document.getElementById("taskBox").classList.remove("hidden");
+
+    btnTugas.classList.add("mode-active");
+    btnSimulator.classList.remove("mode-active");
+
+  }
+
+  clearOutput();
+}
+
+function loadTask(task){
+
+  document.getElementById("taskContent").innerHTML =
+    tasks[task].soal;
+
+  document.getElementById("editor").value =
+    tasks[task].kode;
+
+  clearOutput();
+}
+
+function loadExample(type){
+  document.getElementById('editor').value = examples[type];
+}
+
+function resetCode(){
+
+  if(currentMode === "simulator"){
+    document.getElementById('editor').value = defaultCode;
+  }else{
+    document.getElementById('editor').value =
+      '// Tulis kode di bawah ini\n\n';
+  }
+
+  clearOutput();
+}
+
+function clearOutput(){
+
+  document.getElementById('output').innerText =
+  '>> Output akan muncul di sini...';
+
+  document.getElementById('preview').innerHTML =
+  'Preview hasil DOM/Event akan muncul di sini...';
+}
+
+function runCode(){
+
+  const code = document.getElementById('editor').value;
+  const output = document.getElementById('output');
+
+  let logs = [];
+
+  const console = {
+    log:(msg)=>logs.push('>> ' + msg)
+  };
+
+  function prompt(text){
+    return window.prompt(text);
+  }
+
+  function alert(text){
+    logs.push('>> ' + text);
+  }
+
+  try{
+
+    eval(code);
+
+    output.innerText =
+      logs.length
+      ? logs.join('\n')
+      : '>> Program berhasil dijalankan';
+
+  }catch(error){
+
+    output.innerText =
+      '>> Error: ' + error.message;
+
+  }
+}
+
+</script>
+
+</body>
+</html>

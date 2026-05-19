@@ -1,0 +1,2089 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Materi JavaScript Dasar</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap');
+
+body{
+font-family:'Plus Jakarta Sans',sans-serif;
+background:#f8fafc;
+background-image:
+radial-gradient(at 0% 0%, rgba(59,130,246,.15) 0px, transparent 50%),
+radial-gradient(at 100% 0%, rgba(168,85,247,.15) 0px, transparent 50%);
+}
+
+.glass{
+background:rgba(255,255,255,.7);
+backdrop-filter:blur(12px);
+border:1px solid rgba(255,255,255,.5);
+}
+
+.hero-gradient{
+background:linear-gradient(135deg,#f59e0b 0%,#ef4444 100%);
+}
+
+pre{
+overflow-x:auto;
+}
+</style>
+</head>
+<body class="leading-relaxed text-slate-800">
+
+<!-- SIDEBAR -->
+<nav class="fixed left-6 top-1/2 -translate-y-1/2 z-40 hidden lg:flex flex-col gap-4">
+
+<a href="#"
+onclick="event.preventDefault(); loadPage('kelas_xi.html','kelas');"
+class="group relative inline-flex items-center gap-3 px-6 py-3 rounded-2xl
+bg-gradient-to-r from-orange-500 via-red-500 to-pink-500
+text-white font-semibold shadow-lg hover:scale-105 transition duration-300 overflow-hidden mb-2">
+
+<div class="absolute inset-0 bg-white/20 translate-x-[-100%] group-hover:translate-x-[100%] transition duration-700"></div>
+
+<div class="relative z-10 w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center">
+⬅
+</div>
+
+<div class="relative z-10 flex flex-col leading-tight">
+<span class="text-sm text-orange-100">Kembali ke</span>
+<span class="font-bold">Kelas XI</span>
+</div>
+
+</a>
+
+<a href="#javascript" class="glass px-5 py-3 rounded-2xl font-semibold">⚡ JavaScript</a>
+<a href="#variabel" class="glass px-5 py-3 rounded-2xl font-semibold">📦 Variabel</a>
+<a href="#input" class="glass px-5 py-3 rounded-2xl font-semibold">⌨️ Input Output</a>
+<a href="#if" class="glass px-5 py-3 rounded-2xl font-semibold">🔀 Percabangan</a>
+<a href="#loop" class="glass px-5 py-3 rounded-2xl font-semibold">🔁 Loop</a>
+<a href="#event" class="glass px-5 py-3 rounded-2xl font-semibold">🖱 Event</a>
+<a href="#dom" class="glass px-5 py-3 rounded-2xl font-semibold">🧪 DOM</a>
+
+<a href="#simulator"
+class="bg-orange-500 text-white px-5 py-3 rounded-2xl font-bold shadow-lg">
+🎮 Simulator
+</a>
+
+</nav>
+
+<!-- HERO -->
+<header class="hero-gradient text-white py-24 px-6 text-center relative overflow-hidden">
+<div class="relative z-10">
+<h1 class="text-5xl md:text-7xl font-extrabold mb-4">
+⚡ JavaScript Dasar
+</h1>
+<p class="text-xl md:text-2xl text-orange-100 font-medium">
+Materi Informatika Kelas XI
+</p>
+</div>
+</header>
+
+<main class="max-w-6xl mx-auto px-6 py-12">
+
+<!-- TUJUAN -->
+<section class="mb-16">
+<div class="glass p-10 rounded-[2.5rem] border-l-[12px] border-orange-500">
+
+<h2 class="text-3xl font-bold mb-6 text-orange-600">
+🎯 Tujuan Pembelajaran
+</h2>
+
+<ul class="space-y-3 text-lg text-gray-700">
+<li>✅ Memahami JavaScript</li>
+<li>✅ Membuat interaksi website</li>
+<li>✅ Menggunakan variabel</li>
+<li>✅ Menggunakan input dan output</li>
+<li>✅ Membuat logika program</li>
+<li>✅ Memahami DOM</li>
+</ul>
+
+</div>
+</section>
+
+<!-- APA ITU JAVASCRIPT -->
+<section id="javascript" class="mb-24">
+<div class="grid md:grid-cols-2 gap-12 items-center">
+
+<div>
+<h2 class="text-4xl font-bold mb-6">
+🧠 Apa itu JavaScript?
+</h2>
+
+<p class="text-gray-700 text-lg leading-8 text-justify mb-8">
+JavaScript adalah bahasa pemrograman yang digunakan untuk membuat website menjadi interaktif.
+Dengan JavaScript, website dapat merespon tindakan pengguna seperti klik tombol, input data, animasi, dan lainnya.
+</p>
+
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-orange-100 p-4 rounded-2xl font-bold text-center">🖱 Interaktif</div>
+<div class="bg-red-100 p-4 rounded-2xl font-bold text-center">📝 Form</div>
+<div class="bg-yellow-100 p-4 rounded-2xl font-bold text-center">🎮 Game</div>
+<div class="bg-pink-100 p-4 rounded-2xl font-bold text-center">✨ Animasi</div>
+</div>
+
+</div>
+
+<div class="bg-white p-5 rounded-[2rem] shadow-xl rotate-3">
+<img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c"
+class="rounded-[1.5rem]">
+</div>
+
+</div>
+</section>
+
+
+
+<!-- VARIABEL -->
+<section id="variabel" class="mb-24 scroll-mt-24">
+<div class="glass p-10 rounded-[35px] shadow-2xl border border-white/30">
+
+    <!-- Title -->
+    <div class="flex items-center gap-4 mb-8">
+        <div class="w-16 h-16 rounded-2xl bg-gradient-to-r from-purple-500 to-pink-500 flex items-center justify-center text-white text-3xl shadow-lg">
+            📦
+        </div>
+        <div>
+            <h2 class="text-4xl font-bold text-purple-700">
+                Variabel JavaScript
+            </h2>
+            <p class="text-gray-500 mt-1">
+                Menyimpan data untuk digunakan kembali dalam program
+            </p>
+        </div>
+    </div>
+
+    <!-- Pengertian -->
+    <div class="space-y-6 text-gray-700 leading-8">
+
+        <p>
+            Variabel adalah tempat untuk menyimpan data di dalam program. 
+            Data tersebut bisa berupa teks, angka, atau nilai lainnya.
+        </p>
+
+        <p>
+            Dalam JavaScript, variabel sangat penting karena hampir semua program 
+            membutuhkan penyimpanan data agar bisa diproses.
+        </p>
+
+    </div>
+
+    <!-- Jenis Variabel -->
+    <div class="mt-10 grid md:grid-cols-3 gap-6">
+
+        <div class="bg-white/70 p-6 rounded-2xl border hover:scale-105 transition">
+            <h3 class="font-bold text-green-600 text-xl mb-3">
+                let
+            </h3>
+            <p class="text-gray-600">
+                Bisa diubah nilainya.
+            </p>
+        </div>
+
+        <div class="bg-white/70 p-6 rounded-2xl border hover:scale-105 transition">
+            <h3 class="font-bold text-blue-600 text-xl mb-3">
+                const
+            </h3>
+            <p class="text-gray-600">
+                Nilainya tetap dan tidak bisa diubah.
+            </p>
+        </div>
+
+        <div class="bg-white/70 p-6 rounded-2xl border hover:scale-105 transition">
+            <h3 class="font-bold text-red-600 text-xl mb-3">
+                var
+            </h3>
+            <p class="text-gray-600">
+                Cara lama membuat variabel.
+            </p>
+        </div>
+
+    </div>
+
+    <!-- Contoh dasar -->
+    <div class="mt-12">
+
+        <h3 class="text-2xl font-bold text-purple-600 mb-5">
+            Contoh Variabel
+        </h3>
+
+        <!-- Code Box Style seperti gambar -->
+        <div class="rounded-[30px] overflow-hidden shadow-2xl">
+
+            <!-- Header editor -->
+            <div class="bg-slate-800 px-6 py-4 flex items-center gap-3">
+                <div class="w-4 h-4 rounded-full bg-red-500"></div>
+                <div class="w-4 h-4 rounded-full bg-yellow-400"></div>
+                <div class="w-4 h-4 rounded-full bg-green-500"></div>
+
+                <span class="text-gray-300 ml-6 font-mono text-sm">
+                    program.js
+                </span>
+            </div>
+
+            <!-- Body editor -->
+            <pre class="bg-slate-950 text-white p-8 text-lg overflow-x-auto"><code>
+let nama = "Andi";
+let umur = 16;
+
+console.log(nama);
+console.log(umur);
+            </code></pre>
+
+        </div>
+
+    </div>
+
+    <!-- Penjelasan kode -->
+    <div class="mt-8 bg-purple-50 border-l-4 border-purple-500 p-6 rounded-2xl">
+
+        <h4 class="font-bold text-purple-700 mb-3">
+            Penjelasan Kode:
+        </h4>
+
+        <ul class="space-y-3 text-gray-700">
+            <li>
+                <strong>let nama = "Andi";</strong> → menyimpan teks "Andi"
+            </li>
+            <li>
+                <strong>let umur = 16;</strong> → menyimpan angka 16
+            </li>
+            <li>
+                <strong>console.log()</strong> → menampilkan data ke console/browser
+            </li>
+        </ul>
+
+    </div>
+
+    <!-- Contoh Perubahan -->
+    <div class="mt-12">
+
+        <h3 class="text-2xl font-bold text-blue-600 mb-5">
+            Contoh Mengubah Variabel
+        </h3>
+
+        <div class="rounded-[30px] overflow-hidden shadow-2xl">
+
+            <div class="bg-slate-800 px-6 py-4 flex items-center gap-3">
+                <div class="w-4 h-4 rounded-full bg-red-500"></div>
+                <div class="w-4 h-4 rounded-full bg-yellow-400"></div>
+                <div class="w-4 h-4 rounded-full bg-green-500"></div>
+
+                <span class="text-gray-300 ml-6 font-mono text-sm">
+                    update.js
+                </span>
+            </div>
+
+            <pre class="bg-slate-950 text-white p-8 text-lg overflow-x-auto"><code>
+let nilai = 80;
+
+nilai = 95;
+
+console.log(nilai);
+            </code></pre>
+
+        </div>
+
+    </div>
+
+    <!-- Hasil -->
+    <div class="mt-8 bg-green-50 border border-green-200 p-6 rounded-2xl">
+
+        <h4 class="font-bold text-green-700 mb-3">
+            Output:
+        </h4>
+
+        <div class="bg-white p-4 rounded-xl font-mono text-lg shadow-inner">
+            95
+        </div>
+
+    </div>
+
+    <!-- Kesimpulan -->
+    <div class="mt-12 bg-gradient-to-r from-purple-500 to-pink-500 text-white p-8 rounded-3xl shadow-xl">
+
+        <h3 class="text-2xl font-bold mb-4">
+            Kesimpulan
+        </h3>
+
+        <p class="leading-8">
+            Variabel digunakan untuk menyimpan data agar bisa dipakai kembali 
+            dalam program. Gunakan <strong>let</strong> jika nilainya bisa berubah, 
+            gunakan <strong>const</strong> jika nilainya tetap.
+        </p>
+
+    </div>
+
+</div>
+</section>
+
+
+<!-- INPUT OUTPUT -->
+<section id="input" class="mb-24 scroll-mt-24">
+<div class="glass p-10 rounded-[35px] shadow-2xl border border-white/30">
+
+    <!-- Header -->
+    <div class="flex items-center gap-4 mb-8">
+
+        <div class="w-16 h-16 rounded-2xl bg-gradient-to-r from-blue-500 to-cyan-500 flex items-center justify-center text-white text-3xl shadow-lg">
+            ⌨️
+        </div>
+
+        <div>
+            <h2 class="text-4xl font-bold text-blue-700">
+                Input dan Output
+            </h2>
+
+            <p class="text-gray-500 mt-1">
+                Cara program menerima data dan menampilkan hasil
+            </p>
+        </div>
+
+    </div>
+
+    <!-- Penjelasan -->
+    <div class="space-y-6 text-gray-700 leading-8">
+
+        <p>
+            Dalam JavaScript, program dapat berinteraksi dengan pengguna melalui
+            <strong>input</strong> dan <strong>output</strong>.
+        </p>
+
+        <p>
+            Input digunakan untuk menerima data dari pengguna, sedangkan output
+            digunakan untuk menampilkan hasil proses.
+        </p>
+
+        <p>
+            Dengan input dan output, program menjadi interaktif dan dapat
+            berkomunikasi dengan pengguna.
+        </p>
+
+    </div>
+
+    <!-- Card Input Output -->
+    <div class="grid md:grid-cols-2 gap-8 mt-12">
+
+        <!-- INPUT -->
+        <div class="bg-white/80 backdrop-blur-xl p-6 rounded-3xl shadow-xl border hover:scale-105 transition">
+
+            <div class="flex items-center gap-3 mb-5">
+                <div class="w-12 h-12 rounded-xl bg-gradient-to-r from-green-500 to-emerald-500 flex items-center justify-center text-white text-xl">
+                    ⌨️
+                </div>
+
+                <h3 class="font-bold text-2xl text-green-700">
+                    Input
+                </h3>
+            </div>
+
+            <p class="text-gray-600 leading-7 mb-5">
+                Input digunakan untuk mengambil data dari pengguna.
+                Biasanya memakai <strong>prompt()</strong>.
+            </p>
+
+            <!-- Code Editor -->
+            <div class="rounded-[25px] overflow-hidden shadow-xl">
+
+                <div class="bg-slate-800 px-6 py-4 flex items-center gap-3">
+                    <div class="w-4 h-4 rounded-full bg-red-500"></div>
+                    <div class="w-4 h-4 rounded-full bg-yellow-400"></div>
+                    <div class="w-4 h-4 rounded-full bg-green-500"></div>
+
+                    <span class="text-gray-300 ml-6 font-mono text-sm">
+                        input.js
+                    </span>
+                </div>
+
+                <pre class="bg-slate-950 text-white p-8 text-lg overflow-x-auto"><code>
+let nama = prompt("Masukkan nama:");
+                </code></pre>
+
+            </div>
+
+        </div>
+
+        <!-- OUTPUT -->
+        <div class="bg-white/80 backdrop-blur-xl p-6 rounded-3xl shadow-xl border hover:scale-105 transition">
+
+            <div class="flex items-center gap-3 mb-5">
+                <div class="w-12 h-12 rounded-xl bg-gradient-to-r from-blue-500 to-cyan-500 flex items-center justify-center text-white text-xl">
+                    📢
+                </div>
+
+                <h3 class="font-bold text-2xl text-blue-700">
+                    Output
+                </h3>
+            </div>
+
+            <p class="text-gray-600 leading-7 mb-5">
+                Output digunakan untuk menampilkan hasil.
+                Bisa memakai <strong>alert()</strong> atau <strong>console.log()</strong>.
+            </p>
+
+            <!-- Code Editor -->
+            <div class="rounded-[25px] overflow-hidden shadow-xl">
+
+                <div class="bg-slate-800 px-6 py-4 flex items-center gap-3">
+                    <div class="w-4 h-4 rounded-full bg-red-500"></div>
+                    <div class="w-4 h-4 rounded-full bg-yellow-400"></div>
+                    <div class="w-4 h-4 rounded-full bg-green-500"></div>
+
+                    <span class="text-gray-300 ml-6 font-mono text-sm">
+                        output.js
+                    </span>
+                </div>
+
+                <pre class="bg-slate-950 text-white p-8 text-lg overflow-x-auto"><code>
+alert("Halo " + nama);
+console.log("Data berhasil diproses");
+                </code></pre>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Contoh Program -->
+    <div class="mt-14">
+
+        <h3 class="text-2xl font-bold text-blue-600 mb-5">
+            Contoh Program Lengkap
+        </h3>
+
+        <div class="rounded-[30px] overflow-hidden shadow-2xl">
+
+            <div class="bg-slate-800 px-6 py-4 flex items-center gap-3">
+                <div class="w-4 h-4 rounded-full bg-red-500"></div>
+                <div class="w-4 h-4 rounded-full bg-yellow-400"></div>
+                <div class="w-4 h-4 rounded-full bg-green-500"></div>
+
+                <span class="text-gray-300 ml-6 font-mono text-sm">
+                    program.js
+                </span>
+            </div>
+
+            <pre class="bg-slate-950 text-white p-8 text-lg overflow-x-auto"><code>
+let nama = prompt("Masukkan nama:");
+let umur = prompt("Masukkan umur:");
+
+console.log("Halo " + nama);
+console.log("Umur kamu " + umur + " tahun");
+            </code></pre>
+
+        </div>
+
+    </div>
+
+    <!-- Penjelasan kode -->
+    <div class="mt-10 bg-blue-50 border-l-4 border-blue-500 p-6 rounded-2xl">
+
+        <h4 class="font-bold text-blue-700 mb-4">
+            Penjelasan Kode:
+        </h4>
+
+        <ul class="space-y-3 text-gray-700">
+            <li><strong>prompt()</strong> → meminta input dari pengguna</li>
+            <li><strong>console.log()</strong> → menampilkan output ke console</li>
+            <li><strong>alert()</strong> → menampilkan popup output</li>
+        </ul>
+
+    </div>
+
+    <!-- Simulator Coding -->
+    <div class="mt-16">
+
+        <div class="mb-8">
+            <h3 class="text-3xl font-bold text-blue-700 mb-3">
+                💻 Simulator Coding Input & Output
+            </h3>
+
+            <p class="text-gray-600 leading-7">
+                Tulis atau ubah kode JavaScript di bawah, lalu klik 
+                <strong>Run</strong> untuk menjalankannya.
+            </p>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-8">
+
+            <!-- Code Editor -->
+            <div class="rounded-[30px] overflow-hidden shadow-2xl border border-white/20">
+
+                <div class="bg-slate-800 px-6 py-4 flex items-center justify-between">
+
+                    <div class="flex items-center gap-3">
+
+                        <div class="w-4 h-4 rounded-full bg-red-500"></div>
+                        <div class="w-4 h-4 rounded-full bg-yellow-400"></div>
+                        <div class="w-4 h-4 rounded-full bg-green-500"></div>
+
+                        <span class="text-gray-300 ml-4 font-mono text-sm">
+                            input-output.js
+                        </span>
+
+                    </div>
+
+                    <!-- Button -->
+                    <div class="flex gap-3">
+
+                        <button
+                            onclick="resetKode()"
+                            class="bg-slate-600 hover:bg-slate-700 text-white px-4 py-2 rounded-xl text-sm transition"
+                        >
+                            Reset
+                        </button>
+
+                        <button
+                            onclick="jalankanInputOutput()"
+                            class="bg-green-500 hover:bg-green-600 text-white px-5 py-2 rounded-xl font-semibold transition"
+                        >
+                            ▶ Run
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- Textarea -->
+                <textarea
+                    id="editorInputOutput"
+                    spellcheck="false"
+                    class="w-full h-[350px] bg-slate-950 text-white p-8 font-mono text-lg outline-none resize-none leading-8"
+>
+let nama = prompt("Masukkan nama:");
+let umur = prompt("Masukkan umur:");
+
+console.log("Halo " + nama);
+console.log("Umur kamu " + umur + " tahun");
+                </textarea>
+
+            </div>
+
+            <!-- Output -->
+            <div class="rounded-[30px] overflow-hidden shadow-2xl border border-white/20">
+
+                <div class="bg-black px-6 py-4 flex items-center gap-3">
+
+                    <div class="w-4 h-4 rounded-full bg-red-500"></div>
+                    <div class="w-4 h-4 rounded-full bg-yellow-400"></div>
+                    <div class="w-4 h-4 rounded-full bg-green-500"></div>
+
+                    <span class="text-gray-300 ml-4 font-mono text-sm">
+                        console-output
+                    </span>
+
+                </div>
+
+                <div
+                    id="outputInputOutput"
+                    class="bg-slate-900 text-green-400 p-8 font-mono min-h-[350px] whitespace-pre-wrap leading-8 overflow-auto"
+                >
+>> Output akan muncul di sini...
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Tips -->
+        <div class="mt-8 bg-blue-50 border-l-4 border-blue-500 p-6 rounded-2xl">
+
+            <h4 class="font-bold text-blue-700 mb-3">
+                Tips Mencoba:
+            </h4>
+
+            <ul class="space-y-2 text-gray-700">
+                <li>• Ubah pertanyaan pada prompt()</li>
+                <li>• Tambahkan console.log() baru</li>
+                <li>• Coba gunakan alert()</li>
+            </ul>
+
+        </div>
+
+    </div>
+
+    <!-- Kesimpulan -->
+    <div class="mt-12 bg-gradient-to-r from-blue-500 to-cyan-500 text-white p-8 rounded-3xl shadow-xl">
+
+        <h3 class="text-2xl font-bold mb-4">
+            Kesimpulan
+        </h3>
+
+        <p class="leading-8">
+            Input dan output adalah dasar komunikasi antara program dan pengguna.
+            Dengan memahami ini, siswa dapat membuat program interaktif.
+        </p>
+
+    </div>
+
+</div>
+</section>
+
+<script>
+const kodeDefault = `let nama = prompt("Masukkan nama:");
+let umur = prompt("Masukkan umur:");
+
+console.log("Halo " + nama);
+console.log("Umur kamu " + umur + " tahun");`;
+
+function resetKode() {
+    document.getElementById("editorInputOutput").value = kodeDefault;
+    document.getElementById("outputInputOutput").innerText =
+        ">> Output akan muncul di sini...";
+}
+
+function jalankanInputOutput() {
+    const kode = document.getElementById("editorInputOutput").value;
+    const output = document.getElementById("outputInputOutput");
+
+    let hasilConsole = [];
+
+    const console = {
+        log: function(pesan) {
+            hasilConsole.push(">> " + pesan);
+        }
+    };
+
+    function prompt(teks) {
+        return window.prompt(teks);
+    }
+
+    function alert(teks) {
+        hasilConsole.push(">> " + teks);
+    }
+
+    try {
+        eval(kode);
+
+        if (hasilConsole.length === 0) {
+            output.innerText = ">> Program berhasil dijalankan (tidak ada output)";
+        } else {
+            output.innerText = hasilConsole.join("\n");
+        }
+
+    } catch (error) {
+        output.innerText = ">> Error: " + error.message;
+    }
+}
+</script>
+<!-- IF -->
+<!-- PERCABANGAN IF ELSE -->
+<!-- PERCABANGAN IF ELSE -->
+<section id="if" class="mb-24 scroll-mt-24">
+<div class="glass p-10 rounded-[35px] shadow-2xl border border-white/30">
+
+    <!-- Header -->
+    <div class="flex items-center gap-4 mb-8">
+
+        <div class="w-16 h-16 rounded-2xl bg-gradient-to-r from-orange-500 to-red-500 flex items-center justify-center text-white text-3xl shadow-lg">
+            🔀
+        </div>
+
+        <div>
+            <h2 class="text-4xl font-bold text-orange-700">
+                Percabangan If Else
+            </h2>
+            <p class="text-gray-500 mt-1">
+                Program memilih keputusan berdasarkan kondisi
+            </p>
+        </div>
+
+    </div>
+
+    <!-- Penjelasan -->
+    <div class="space-y-6 text-gray-700 leading-8">
+
+        <p>
+            Percabangan <strong>if else</strong> digunakan ketika program harus 
+            menentukan pilihan berdasarkan kondisi tertentu.
+        </p>
+
+        <p>
+            Jika kondisi benar (<strong>true</strong>), maka program menjalankan 
+            blok <strong>if</strong>. Jika salah (<strong>false</strong>), program 
+            menjalankan blok <strong>else</strong>.
+        </p>
+
+        <p>
+            Contohnya: menentukan lulus atau remedial berdasarkan nilai siswa.
+        </p>
+
+    </div>
+
+    <!-- Struktur -->
+    <div class="mt-12">
+
+        <h3 class="text-2xl font-bold text-orange-600 mb-5">
+            Struktur Dasar If Else
+        </h3>
+
+        <div class="rounded-[30px] overflow-hidden shadow-2xl">
+
+            <div class="bg-slate-800 px-6 py-4 flex items-center gap-3">
+                <div class="w-4 h-4 rounded-full bg-red-500"></div>
+                <div class="w-4 h-4 rounded-full bg-yellow-400"></div>
+                <div class="w-4 h-4 rounded-full bg-green-500"></div>
+
+                <span class="text-gray-300 ml-6 font-mono text-sm">
+                    struktur.js
+                </span>
+            </div>
+
+            <pre class="bg-slate-950 text-white p-8 text-lg overflow-x-auto"><code>
+if(kondisi){
+   // dijalankan jika benar
+}else{
+   // dijalankan jika salah
+}
+            </code></pre>
+
+        </div>
+
+    </div>
+
+    <!-- Contoh -->
+    <div class="mt-14">
+
+        <h3 class="text-2xl font-bold text-orange-600 mb-5">
+            Contoh Program
+        </h3>
+
+        <div class="rounded-[30px] overflow-hidden shadow-2xl">
+
+            <div class="bg-slate-800 px-6 py-4 flex items-center gap-3">
+                <div class="w-4 h-4 rounded-full bg-red-500"></div>
+                <div class="w-4 h-4 rounded-full bg-yellow-400"></div>
+                <div class="w-4 h-4 rounded-full bg-green-500"></div>
+
+                <span class="text-gray-300 ml-6 font-mono text-sm">
+                    nilai.js
+                </span>
+            </div>
+
+            <pre class="bg-slate-950 text-white p-8 text-lg overflow-x-auto"><code>
+let nilai = prompt("Masukkan nilai:");
+
+if(nilai >= 75){
+   alert("LULUS");
+}else{
+   alert("REMEDIAL");
+}
+            </code></pre>
+
+        </div>
+
+    </div>
+
+    <!-- Penjelasan kode -->
+    <div class="mt-10 bg-orange-50 border-l-4 border-orange-500 p-6 rounded-2xl">
+
+        <h4 class="font-bold text-orange-700 mb-4">
+            Penjelasan Kode
+        </h4>
+
+        <ul class="space-y-3 text-gray-700">
+            <li><strong>prompt()</strong> → meminta nilai dari pengguna</li>
+            <li><strong>if(nilai >= 75)</strong> → mengecek nilai lulus</li>
+            <li>Jika benar → tampil LULUS</li>
+            <li>Jika salah → tampil REMEDIAL</li>
+        </ul>
+
+    </div>
+
+    <!-- Simulasi Interaktif -->
+    <div class="mt-14">
+
+        <h3 class="text-2xl font-bold text-red-600 mb-6">
+            🎮 Coba Sendiri (Simulator Nilai)
+        </h3>
+
+        <p class="text-gray-600 mb-6">
+            Masukkan nilai siswa, lalu lihat hasil keputusan program.
+        </p>
+
+        <div class="bg-white/80 backdrop-blur-xl p-8 rounded-[30px] shadow-2xl border">
+
+            <!-- Input -->
+            <label class="block font-semibold text-gray-700 mb-3">
+                Masukkan Nilai
+            </label>
+
+            <input
+                type="number"
+                id="nilaiSiswa"
+                placeholder="Contoh: 80"
+                class="w-full p-4 rounded-2xl border focus:outline-none focus:ring-2 focus:ring-orange-500"
+            >
+
+            <!-- Button -->
+            <button
+                onclick="cekNilaiSiswa()"
+                class="mt-6 bg-gradient-to-r from-orange-500 to-red-500 text-white px-8 py-4 rounded-2xl shadow-lg hover:scale-105 transition"
+            >
+                Jalankan Program
+            </button>
+
+            <!-- Output -->
+            <div class="mt-8 rounded-[25px] overflow-hidden shadow-xl">
+
+                <!-- Header -->
+                <div class="bg-slate-800 px-6 py-4 flex items-center gap-3">
+
+                    <div class="w-4 h-4 rounded-full bg-red-500"></div>
+                    <div class="w-4 h-4 rounded-full bg-yellow-400"></div>
+                    <div class="w-4 h-4 rounded-full bg-green-500"></div>
+
+                    <span class="text-gray-300 ml-6 font-mono text-sm">
+                        output-console
+                    </span>
+
+                </div>
+
+                <!-- Body -->
+                <div
+                    id="hasilIfElse"
+                    class="bg-black text-green-400 p-8 font-mono min-h-[150px] space-y-3"
+                >
+                    Output akan muncul di sini...
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Contoh Simulasi -->
+    <div class="mt-12 grid md:grid-cols-2 gap-6">
+
+        <div class="bg-green-50 border border-green-200 p-6 rounded-3xl hover:scale-105 transition">
+
+            <h4 class="font-bold text-green-700 mb-3">
+                Contoh Input 80
+            </h4>
+
+            <p class="text-gray-700 mb-2">
+                Karena 80 ≥ 75
+            </p>
+
+            <p class="font-bold text-green-700">
+                Output: LULUS ✅
+            </p>
+
+        </div>
+
+        <div class="bg-red-50 border border-red-200 p-6 rounded-3xl hover:scale-105 transition">
+
+            <h4 class="font-bold text-red-700 mb-3">
+                Contoh Input 60
+            </h4>
+
+            <p class="text-gray-700 mb-2">
+                Karena 60 < 75
+            </p>
+
+            <p class="font-bold text-red-700">
+                Output: REMEDIAL ❌
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- Kesimpulan -->
+    <div class="mt-12 bg-gradient-to-r from-red-500 to-orange-500 text-white p-8 rounded-3xl shadow-xl">
+
+        <h3 class="text-2xl font-bold mb-4">
+            Kesimpulan
+        </h3>
+
+        <p class="leading-8">
+            Percabangan if else membantu program mengambil keputusan secara otomatis 
+            berdasarkan kondisi yang diberikan.
+        </p>
+
+    </div>
+
+</div>
+</section>
+
+<script>
+function cekNilaiSiswa() {
+    let nilai = parseInt(document.getElementById("nilaiSiswa").value);
+    let hasil = "";
+
+    if (nilai >= 75) {
+        hasil = `
+            <div>> Nilai: ${nilai}</div>
+            <div>> Status: LULUS ✅</div>
+            <div>> Selamat, kamu berhasil!</div>
+        `;
+    } else {
+        hasil = `
+            <div class="text-red-400">> Nilai: ${nilai}</div>
+            <div class="text-red-400">> Status: REMEDIAL ❌</div>
+            <div class="text-red-400">> Belajar lagi ya!</div>
+        `;
+    }
+
+    document.getElementById("hasilIfElse").innerHTML = hasil;
+}
+</script>
+
+
+<!-- PERULANGAN -->
+<!-- PERULANGAN -->
+<section id="loop" class="mb-24 scroll-mt-24">
+<div class="glass p-10 rounded-[35px] shadow-2xl border border-white/30">
+
+    <!-- Header -->
+    <div class="flex items-center gap-4 mb-8">
+
+        <div class="w-16 h-16 rounded-2xl bg-gradient-to-r from-pink-500 to-rose-500 flex items-center justify-center text-white text-3xl shadow-lg">
+            🔁
+        </div>
+
+        <div>
+            <h2 class="text-4xl font-bold text-pink-700">
+                Perulangan (Looping)
+            </h2>
+
+            <p class="text-gray-500 mt-1">
+                Menjalankan perintah berulang kali secara otomatis
+            </p>
+        </div>
+
+    </div>
+
+    <!-- Penjelasan -->
+    <div class="space-y-6 text-gray-700 leading-8">
+
+        <p>
+            Perulangan adalah proses menjalankan kode yang sama berulang kali.
+        </p>
+
+        <p>
+            Dengan loop, program menjadi lebih singkat karena kita tidak perlu
+            menulis kode yang sama berkali-kali.
+        </p>
+
+        <p>
+            JavaScript memiliki beberapa jenis perulangan, seperti 
+            <strong>for</strong> dan <strong>while</strong>.
+        </p>
+
+    </div>
+
+    <!-- FOR & WHILE -->
+    <div class="grid md:grid-cols-2 gap-8 mt-12">
+
+        <!-- FOR -->
+        <div class="bg-white/80 backdrop-blur-xl p-6 rounded-3xl shadow-xl border hover:scale-105 transition">
+
+            <h3 class="font-bold text-2xl text-pink-700 mb-4">
+                FOR
+            </h3>
+
+            <div class="rounded-[25px] overflow-hidden shadow-xl">
+
+                <div class="bg-slate-800 px-6 py-4 flex items-center gap-3">
+                    <div class="w-4 h-4 rounded-full bg-red-500"></div>
+                    <div class="w-4 h-4 rounded-full bg-yellow-400"></div>
+                    <div class="w-4 h-4 rounded-full bg-green-500"></div>
+
+                    <span class="text-gray-300 ml-6 font-mono text-sm">
+                        for.js
+                    </span>
+                </div>
+
+                <pre class="bg-slate-950 text-white p-8 text-lg overflow-x-auto"><code>
+for(let i=1; i<=5; i++){
+   console.log(i);
+}
+                </code></pre>
+
+            </div>
+
+        </div>
+
+        <!-- WHILE -->
+        <div class="bg-white/80 backdrop-blur-xl p-6 rounded-3xl shadow-xl border hover:scale-105 transition">
+
+            <h3 class="font-bold text-2xl text-blue-700 mb-4">
+                WHILE
+            </h3>
+
+            <div class="rounded-[25px] overflow-hidden shadow-xl">
+
+                <div class="bg-slate-800 px-6 py-4 flex items-center gap-3">
+                    <div class="w-4 h-4 rounded-full bg-red-500"></div>
+                    <div class="w-4 h-4 rounded-full bg-yellow-400"></div>
+                    <div class="w-4 h-4 rounded-full bg-green-500"></div>
+
+                    <span class="text-gray-300 ml-6 font-mono text-sm">
+                        while.js
+                    </span>
+                </div>
+
+                <pre class="bg-slate-950 text-white p-8 text-lg overflow-x-auto"><code>
+let i = 1;
+
+while(i <= 5){
+   console.log(i);
+   i++;
+}
+                </code></pre>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Penjelasan -->
+    <div class="mt-10 bg-pink-50 border-l-4 border-pink-500 p-6 rounded-2xl">
+
+        <h4 class="font-bold text-pink-700 mb-4">
+            Penjelasan FOR
+        </h4>
+
+        <ul class="space-y-3 text-gray-700">
+            <li><strong>let i = 1</strong> → nilai awal</li>
+            <li><strong>i <= 5</strong> → kondisi perulangan</li>
+            <li><strong>i++</strong> → menambah nilai setiap loop</li>
+        </ul>
+
+    </div>
+
+    <!-- SIMULATOR CODING -->
+    <div class="mt-16">
+
+        <div class="mb-8">
+            <h3 class="text-3xl font-bold text-pink-700 mb-3">
+                💻 Simulator Coding Looping
+            </h3>
+
+            <p class="text-gray-600 leading-7">
+                Ubah kode di bawah lalu klik <strong>Run</strong> untuk melihat hasil loop.
+            </p>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-8">
+
+            <!-- Code Editor -->
+            <div class="rounded-[30px] overflow-hidden shadow-2xl border">
+
+                <div class="bg-slate-800 px-6 py-4 flex items-center justify-between">
+
+                    <div class="flex items-center gap-3">
+
+                        <div class="w-4 h-4 rounded-full bg-red-500"></div>
+                        <div class="w-4 h-4 rounded-full bg-yellow-400"></div>
+                        <div class="w-4 h-4 rounded-full bg-green-500"></div>
+
+                        <span class="text-gray-300 ml-4 font-mono text-sm">
+                            simulator-loop.js
+                        </span>
+
+                    </div>
+
+                    <div class="flex gap-3">
+
+                        <button
+                            onclick="resetLoopCode()"
+                            class="bg-slate-600 hover:bg-slate-700 text-white px-4 py-2 rounded-xl text-sm transition"
+                        >
+                            Reset
+                        </button>
+
+                        <button
+                            onclick="jalankanLoopCode()"
+                            class="bg-green-500 hover:bg-green-600 text-white px-5 py-2 rounded-xl font-semibold transition"
+                        >
+                            ▶ Run
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <textarea
+                    id="editorLoop"
+                    spellcheck="false"
+                    class="w-full h-[350px] bg-slate-950 text-white p-8 font-mono text-lg outline-none resize-none leading-8"
+>
+for(let i=1; i<=5; i++){
+   console.log("Perulangan ke-" + i);
+}
+                </textarea>
+
+            </div>
+
+            <!-- Output -->
+            <div class="rounded-[30px] overflow-hidden shadow-2xl border">
+
+                <div class="bg-black px-6 py-4 flex items-center gap-3">
+
+                    <div class="w-4 h-4 rounded-full bg-red-500"></div>
+                    <div class="w-4 h-4 rounded-full bg-yellow-400"></div>
+                    <div class="w-4 h-4 rounded-full bg-green-500"></div>
+
+                    <span class="text-gray-300 ml-4 font-mono text-sm">
+                        console-output
+                    </span>
+
+                </div>
+
+                <div
+                    id="outputLoop"
+                    class="bg-slate-900 text-green-400 p-8 font-mono min-h-[350px] whitespace-pre-wrap leading-8 overflow-auto"
+                >
+>> Output loop akan muncul di sini...
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Tips -->
+        <div class="mt-8 bg-pink-50 border-l-4 border-pink-500 p-6 rounded-2xl">
+
+            <h4 class="font-bold text-pink-700 mb-3">
+                Tips Mencoba:
+            </h4>
+
+            <ul class="space-y-2 text-gray-700">
+                <li>• Ubah jumlah perulangan</li>
+                <li>• Ubah isi console.log()</li>
+                <li>• Coba ganti FOR menjadi WHILE</li>
+            </ul>
+
+        </div>
+
+    </div>
+
+    <!-- Kesimpulan -->
+    <div class="mt-12 bg-gradient-to-r from-pink-500 to-rose-500 text-white p-8 rounded-3xl shadow-xl">
+
+        <h3 class="text-2xl font-bold mb-4">
+            Kesimpulan
+        </h3>
+
+        <p class="leading-8">
+            Perulangan membantu menjalankan perintah berulang dengan cepat dan efisien.
+        </p>
+
+    </div>
+
+</div>
+</section>
+
+<script>
+const loopDefaultCode = `for(let i=1; i<=5; i++){
+   console.log("Perulangan ke-" + i);
+}`;
+
+function resetLoopCode() {
+    document.getElementById("editorLoop").value = loopDefaultCode;
+    document.getElementById("outputLoop").innerText =
+        ">> Output loop akan muncul di sini...";
+}
+
+function jalankanLoopCode() {
+    const kode = document.getElementById("editorLoop").value;
+    const output = document.getElementById("outputLoop");
+
+    let hasilConsole = [];
+
+    const console = {
+        log: function(pesan) {
+            hasilConsole.push(">> " + pesan);
+        }
+    };
+
+    try {
+        eval(kode);
+
+        if (hasilConsole.length === 0) {
+            output.innerText = ">> Program berhasil dijalankan (tidak ada output)";
+        } else {
+            output.innerText = hasilConsole.join("\n");
+        }
+
+    } catch (error) {
+        output.innerText = ">> Error: " + error.message;
+    }
+}
+</script>
+
+<!-- EVENT JAVASCRIPT -->
+<section id="event" class="mb-24 scroll-mt-24">
+<div class="glass p-10 rounded-[35px] shadow-2xl border border-white/30">
+
+    <!-- Header -->
+    <div class="flex items-center gap-4 mb-8">
+
+        <div class="w-16 h-16 rounded-2xl bg-gradient-to-r from-red-500 to-pink-500 flex items-center justify-center text-white text-3xl shadow-lg">
+            🖱
+        </div>
+
+        <div>
+            <h2 class="text-4xl font-bold text-red-700">
+                Event JavaScript
+            </h2>
+
+            <p class="text-gray-500 mt-1">
+                Menjalankan aksi saat pengguna berinteraksi
+            </p>
+        </div>
+
+    </div>
+
+    <!-- Penjelasan -->
+    <div class="space-y-6 text-gray-700 leading-8">
+
+        <p>
+            Event adalah kejadian yang terjadi pada halaman web, misalnya saat tombol diklik,
+            mouse diarahkan, atau keyboard ditekan.
+        </p>
+
+        <p>
+            Dengan event, JavaScript dapat merespon tindakan pengguna sehingga website menjadi interaktif.
+        </p>
+
+        <p>
+            Event sangat penting dalam pembuatan website modern karena hampir semua interaksi pengguna
+            menggunakan event.
+        </p>
+
+    </div>
+
+    <!-- Jenis Event -->
+    <div class="mt-10 grid md:grid-cols-3 gap-6">
+
+        <div class="bg-white/80 p-6 rounded-2xl shadow hover:scale-105 transition">
+            <h3 class="font-bold text-xl text-red-600 mb-3">
+                onclick
+            </h3>
+            <p class="text-gray-600">
+                Event ketika tombol diklik
+            </p>
+        </div>
+
+        <div class="bg-white/80 p-6 rounded-2xl shadow hover:scale-105 transition">
+            <h3 class="font-bold text-xl text-blue-600 mb-3">
+                onmouseover
+            </h3>
+            <p class="text-gray-600">
+                Event ketika mouse diarahkan
+            </p>
+        </div>
+
+        <div class="bg-white/80 p-6 rounded-2xl shadow hover:scale-105 transition">
+            <h3 class="font-bold text-xl text-green-600 mb-3">
+                onkeyup
+            </h3>
+            <p class="text-gray-600">
+                Event ketika keyboard ditekan
+            </p>
+        </div>
+
+    </div>
+
+    <!-- Contoh Dasar -->
+    <div class="mt-14">
+
+        <h3 class="text-2xl font-bold text-red-600 mb-5">
+            Contoh Event Klik
+        </h3>
+
+        <div class="rounded-[30px] overflow-hidden shadow-2xl">
+
+            <!-- Header editor -->
+            <div class="bg-slate-800 px-6 py-4 flex items-center gap-3">
+
+                <div class="w-4 h-4 rounded-full bg-red-500"></div>
+                <div class="w-4 h-4 rounded-full bg-yellow-400"></div>
+                <div class="w-4 h-4 rounded-full bg-green-500"></div>
+
+                <span class="text-gray-300 ml-6 font-mono text-sm">
+                    event.js
+                </span>
+
+            </div>
+
+            <!-- Body -->
+            <pre class="bg-slate-950 text-white p-8 text-lg overflow-x-auto"><code>
+<button onclick="halo()">Klik</button>
+
+<script>
+function halo(){
+   alert("Halo siswa!");
+}
+</script>
+            </code></pre>
+
+        </div>
+
+    </div>
+
+    <!-- Penjelasan kode -->
+    <div class="mt-10 bg-red-50 border-l-4 border-red-500 p-6 rounded-2xl">
+
+        <h4 class="font-bold text-red-700 mb-4">
+            Penjelasan Kode:
+        </h4>
+
+        <ul class="space-y-3 text-gray-700">
+            <li><strong>onclick</strong> → menjalankan fungsi saat tombol diklik</li>
+            <li><strong>function halo()</strong> → fungsi yang dipanggil</li>
+            <li><strong>alert()</strong> → menampilkan pesan</li>
+        </ul>
+
+    </div>
+
+    <!-- Simulator Coding -->
+    <div class="mt-16">
+
+        <div class="mb-8">
+            <h3 class="text-3xl font-bold text-red-700 mb-3">
+                💻 Simulator Coding Event
+            </h3>
+
+            <p class="text-gray-600 leading-7">
+                Ubah kode di bawah lalu klik <strong>Run</strong> untuk melihat hasil event.
+            </p>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-8">
+
+            <!-- Code Editor -->
+            <div class="rounded-[30px] overflow-hidden shadow-2xl border border-white/20">
+
+                <!-- Header -->
+                <div class="bg-slate-800 px-6 py-4 flex items-center justify-between">
+
+                    <div class="flex items-center gap-3">
+
+                        <div class="w-4 h-4 rounded-full bg-red-500"></div>
+                        <div class="w-4 h-4 rounded-full bg-yellow-400"></div>
+                        <div class="w-4 h-4 rounded-full bg-green-500"></div>
+
+                        <span class="text-gray-300 ml-4 font-mono text-sm">
+                            event.js
+                        </span>
+
+                    </div>
+
+                    <!-- Buttons -->
+                    <div class="flex gap-3">
+
+                        <button
+                            onclick="resetEventCode()"
+                            class="bg-slate-600 hover:bg-slate-700 text-white px-4 py-2 rounded-xl text-sm transition"
+                        >
+                            Reset
+                        </button>
+
+                        <button
+                            onclick="jalankanEventCode()"
+                            class="bg-green-500 hover:bg-green-600 text-white px-5 py-2 rounded-xl font-semibold transition"
+                        >
+                            ▶ Run
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- Editor -->
+                <textarea
+                    id="editorEvent"
+                    spellcheck="false"
+                    class="w-full h-[350px] bg-slate-950 text-white p-8 font-mono text-lg outline-none resize-none leading-8"
+>
+function halo(){
+   console.log("Halo siswa!");
+}
+
+halo();
+                </textarea>
+
+            </div>
+
+            <!-- Output Console -->
+            <div class="rounded-[30px] overflow-hidden shadow-2xl border border-white/20">
+
+                <!-- Header -->
+                <div class="bg-black px-6 py-4 flex items-center gap-3">
+
+                    <div class="w-4 h-4 rounded-full bg-red-500"></div>
+                    <div class="w-4 h-4 rounded-full bg-yellow-400"></div>
+                    <div class="w-4 h-4 rounded-full bg-green-500"></div>
+
+                    <span class="text-gray-300 ml-4 font-mono text-sm">
+                        console-output
+                    </span>
+
+                </div>
+
+                <!-- Body -->
+                <div
+                    id="outputEvent"
+                    class="bg-slate-900 text-green-400 p-8 font-mono min-h-[350px] whitespace-pre-wrap leading-8 overflow-auto"
+                >
+>> Output event akan muncul di sini...
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Preview -->
+        <div class="mt-8 bg-white/80 backdrop-blur-xl p-8 rounded-[30px] shadow-2xl border">
+
+            <h4 class="text-xl font-bold text-red-700 mb-4">
+                Hasil Program
+            </h4>
+
+            <div
+                id="previewEvent"
+                class="bg-red-50 border border-red-200 p-6 rounded-2xl text-gray-700 min-h-[100px]"
+            >
+                Hasil visual akan muncul di sini...
+            </div>
+
+        </div>
+
+        <!-- Tips -->
+        <div class="mt-8 bg-red-50 border-l-4 border-red-500 p-6 rounded-2xl">
+
+            <h4 class="font-bold text-red-700 mb-3">
+                Tips Mencoba:
+            </h4>
+
+            <ul class="space-y-2 text-gray-700">
+                <li>• Ubah teks di console.log()</li>
+                <li>• Tambah function baru</li>
+                <li>• Coba panggil function lain</li>
+            </ul>
+
+        </div>
+
+    </div>
+
+    <!-- Kesimpulan -->
+    <div class="mt-12 bg-gradient-to-r from-red-500 to-pink-500 text-white p-8 rounded-3xl shadow-xl">
+
+        <h3 class="text-2xl font-bold mb-4">
+            Kesimpulan
+        </h3>
+
+        <p class="leading-8">
+            Event memungkinkan program merespon tindakan pengguna seperti klik,
+            hover, dan mengetik. Ini membuat website menjadi interaktif.
+        </p>
+
+    </div>
+
+</div>
+</section>
+
+<script>
+const eventDefaultCode = `function halo(){
+   console.log("Halo siswa!");
+}
+
+halo();`;
+
+function resetEventCode() {
+    document.getElementById("editorEvent").value = eventDefaultCode;
+    document.getElementById("outputEvent").innerText =
+        ">> Output event akan muncul di sini...";
+    document.getElementById("previewEvent").innerHTML =
+        "Hasil visual akan muncul di sini...";
+}
+
+function jalankanEventCode() {
+    const kode = document.getElementById("editorEvent").value;
+    const output = document.getElementById("outputEvent");
+
+    let hasilConsole = [];
+
+    const console = {
+        log: function(pesan) {
+            hasilConsole.push(">> " + pesan);
+
+            document.getElementById("previewEvent").innerHTML = `
+                <div class="font-semibold text-red-700">
+                    ${pesan}
+                </div>
+            `;
+        }
+    };
+
+    try {
+        eval(kode);
+
+        if (hasilConsole.length === 0) {
+            output.innerText =
+                ">> Program berhasil dijalankan (tidak ada output)";
+        } else {
+            output.innerText = hasilConsole.join("\n");
+        }
+
+    } catch (error) {
+        output.innerText = ">> Error: " + error.message;
+    }
+}
+</script>
+
+<script>
+function eventKlik() {
+    document.getElementById("hasilEvent").innerHTML =
+        "<div>> Tombol diklik! Halo siswa 👋</div>";
+}
+
+function eventHover() {
+    document.getElementById("hasilEvent").innerHTML =
+        "<div>> Mouse diarahkan ke kotak 🖱</div>";
+}
+
+function eventKetik() {
+    let teks = document.getElementById("inputEvent").value;
+
+    document.getElementById("hasilEvent").innerHTML =
+        "<div>> Kamu mengetik: " + teks + "</div>";
+}
+</script>
+<!-- DOM -->
+
+<!-- MANIPULASI DOM -->
+<!-- MANIPULASI DOM -->
+<section id="dom" class="mb-24 scroll-mt-24">
+<div class="glass p-10 rounded-[35px] shadow-2xl border border-white/30">
+
+    <!-- Header -->
+    <div class="flex items-center gap-4 mb-8">
+
+        <div class="w-16 h-16 rounded-2xl bg-gradient-to-r from-green-500 to-emerald-500 flex items-center justify-center text-white text-3xl shadow-lg">
+            🧪
+        </div>
+
+        <div>
+            <h2 class="text-4xl font-bold text-green-700">
+                Manipulasi DOM
+            </h2>
+
+            <p class="text-gray-500 mt-1">
+                Mengubah isi halaman web menggunakan JavaScript
+            </p>
+        </div>
+
+    </div>
+
+    <!-- Penjelasan -->
+    <div class="space-y-6 text-gray-700 leading-8">
+
+        <p>
+            DOM (Document Object Model) adalah struktur halaman HTML
+            yang bisa diakses dan diubah oleh JavaScript.
+        </p>
+
+        <p>
+            Dengan DOM, kita bisa mengubah teks, warna, ukuran,
+            gambar, dan elemen lainnya secara dinamis.
+        </p>
+
+        <p>
+            Manipulasi DOM membuat website menjadi lebih hidup dan interaktif.
+        </p>
+
+    </div>
+
+    <!-- Coding -->
+    <div class="mt-14">
+
+        <h3 class="text-2xl font-bold text-green-600 mb-5">
+            💻 Coding Program
+        </h3>
+
+        <div class="rounded-[30px] overflow-hidden shadow-2xl">
+
+            <!-- Header -->
+            <div class="bg-slate-800 px-6 py-4 flex items-center gap-3">
+
+                <div class="w-4 h-4 rounded-full bg-red-500"></div>
+                <div class="w-4 h-4 rounded-full bg-yellow-400"></div>
+                <div class="w-4 h-4 rounded-full bg-green-500"></div>
+
+                <span class="text-gray-300 ml-6 font-mono text-sm">
+                    dom.js
+                </span>
+
+            </div>
+
+            <!-- Code -->
+            <pre class="bg-slate-950 text-white p-8 text-lg overflow-x-auto"><code>
+<p id="teks">Halo</p>
+
+<script>
+document.getElementById("teks").innerHTML =
+"Hello JavaScript!";
+</script>
+            </code></pre>
+
+        </div>
+
+    </div>
+
+    <!-- Proses -->
+    <div class="mt-12">
+
+        <h3 class="text-2xl font-bold text-blue-600 mb-5">
+            ⚙️ Proses Program
+        </h3>
+
+        <div class="space-y-4">
+
+            <div class="bg-blue-50 border border-blue-200 p-5 rounded-2xl">
+                1. HTML membuat teks awal: <strong>Halo</strong>
+            </div>
+
+            <div class="bg-blue-50 border border-blue-200 p-5 rounded-2xl">
+                2. JavaScript mencari elemen dengan id <strong>teks</strong>
+            </div>
+
+            <div class="bg-blue-50 border border-blue-200 p-5 rounded-2xl">
+                3. JavaScript mengganti isi teks menggunakan <strong>innerHTML</strong>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Hasil -->
+    <div class="mt-12">
+
+        <h3 class="text-2xl font-bold text-emerald-600 mb-5">
+            📢 Hasil Output
+        </h3>
+
+        <div class="rounded-[25px] overflow-hidden shadow-2xl">
+
+            <!-- Header -->
+            <div class="bg-black px-6 py-4 flex items-center gap-3">
+
+                <div class="w-4 h-4 rounded-full bg-red-500"></div>
+                <div class="w-4 h-4 rounded-full bg-yellow-400"></div>
+                <div class="w-4 h-4 rounded-full bg-green-500"></div>
+
+                <span class="text-gray-300 ml-6 font-mono text-sm">
+                    browser-output
+                </span>
+
+            </div>
+
+            <!-- Output -->
+            <div class="bg-white p-8">
+
+                <div class="text-3xl font-bold text-emerald-600">
+                    Hello JavaScript!
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Contoh lain -->
+    <div class="mt-14">
+
+        <h3 class="text-2xl font-bold text-purple-600 mb-5">
+            Contoh Mengubah Warna
+        </h3>
+
+        <div class="rounded-[30px] overflow-hidden shadow-2xl">
+
+            <div class="bg-slate-800 px-6 py-4 flex items-center gap-3">
+
+                <div class="w-4 h-4 rounded-full bg-red-500"></div>
+                <div class="w-4 h-4 rounded-full bg-yellow-400"></div>
+                <div class="w-4 h-4 rounded-full bg-green-500"></div>
+
+                <span class="text-gray-300 ml-6 font-mono text-sm">
+                    style.js
+                </span>
+
+            </div>
+
+            <pre class="bg-slate-950 text-white p-8 text-lg overflow-x-auto"><code>
+document.getElementById("teks").style.color =
+"red";
+            </code></pre>
+
+        </div>
+
+    </div>
+
+    <!-- Hasil warna -->
+    <div class="mt-8">
+
+        <h3 class="text-2xl font-bold text-red-600 mb-5">
+            🎨 Hasil Perubahan Warna
+        </h3>
+
+        <div class="bg-red-50 border border-red-200 p-8 rounded-3xl">
+
+            <p class="text-3xl font-bold text-red-600">
+                Hello JavaScript!
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- Kesimpulan -->
+    <div class="mt-12 bg-gradient-to-r from-green-500 to-emerald-500 text-white p-8 rounded-3xl shadow-xl">
+
+        <h3 class="text-2xl font-bold mb-4">
+            Kesimpulan
+        </h3>
+
+        <p class="leading-8">
+            DOM memungkinkan JavaScript mengubah isi dan tampilan halaman
+            tanpa harus me-refresh halaman.
+        </p>
+
+    </div>
+
+</div>
+</section>
+
+<!-- CONTOH PROGRAM -->
+<!-- CONTOH PROGRAM -->
+<section class="mb-24 scroll-mt-24">
+<div class="glass p-10 rounded-[35px] shadow-2xl border border-white/30">
+
+    <!-- Header -->
+    <div class="flex items-center gap-4 mb-8">
+
+        <div class="w-16 h-16 rounded-2xl bg-gradient-to-r from-indigo-500 to-purple-500 flex items-center justify-center text-white text-3xl shadow-lg">
+            🧪
+        </div>
+
+        <div>
+            <h2 class="text-4xl font-bold text-indigo-700">
+                Contoh Program JavaScript
+            </h2>
+
+            <p class="text-gray-500 mt-1">
+                Menggabungkan input, proses, dan output dalam satu program
+            </p>
+        </div>
+
+    </div>
+
+    <!-- Penjelasan -->
+    <div class="space-y-6 text-gray-700 leading-8">
+
+        <p>
+            Program JavaScript biasanya terdiri dari tiga bagian utama:
+            <strong>input</strong>, <strong>proses</strong>, dan <strong>output</strong>.
+        </p>
+
+        <p>
+            Input digunakan untuk mengambil data dari pengguna,
+            proses digunakan untuk mengolah data,
+            dan output digunakan untuk menampilkan hasil.
+        </p>
+
+        <p>
+            Contoh berikut adalah program sederhana untuk menjumlahkan dua angka.
+        </p>
+
+    </div>
+
+    <!-- Alur Program -->
+    <div class="mt-10 grid md:grid-cols-3 gap-6">
+
+        <div class="bg-white/80 p-6 rounded-2xl shadow hover:scale-105 transition">
+            <h3 class="font-bold text-xl text-blue-600 mb-3">
+                Input
+            </h3>
+            <p class="text-gray-600">
+                Memasukkan angka
+            </p>
+        </div>
+
+        <div class="bg-white/80 p-6 rounded-2xl shadow hover:scale-105 transition">
+            <h3 class="font-bold text-xl text-green-600 mb-3">
+                Proses
+            </h3>
+            <p class="text-gray-600">
+                Menjumlahkan angka
+            </p>
+        </div>
+
+        <div class="bg-white/80 p-6 rounded-2xl shadow hover:scale-105 transition">
+            <h3 class="font-bold text-xl text-purple-600 mb-3">
+                Output
+            </h3>
+            <p class="text-gray-600">
+                Menampilkan hasil
+            </p>
+        </div>
+
+    </div>
+
+    <!-- Code Example -->
+    <div class="mt-14">
+
+        <h3 class="text-2xl font-bold text-indigo-600 mb-5">
+            Contoh Program Penjumlahan
+        </h3>
+
+        <div class="rounded-[30px] overflow-hidden shadow-2xl">
+
+            <!-- Header editor -->
+            <div class="bg-slate-800 px-6 py-4 flex items-center gap-3">
+
+                <div class="w-4 h-4 rounded-full bg-red-500"></div>
+                <div class="w-4 h-4 rounded-full bg-yellow-400"></div>
+                <div class="w-4 h-4 rounded-full bg-green-500"></div>
+
+                <span class="text-gray-300 ml-6 font-mono text-sm">
+                    program.js
+                </span>
+
+            </div>
+
+            <!-- Body -->
+            <pre class="bg-slate-950 text-white p-8 text-lg overflow-x-auto"><code>
+let a = parseInt(prompt("Angka 1"));
+let b = parseInt(prompt("Angka 2"));
+
+alert("Hasil: " + (a+b));
+            </code></pre>
+
+        </div>
+
+    </div>
+
+    <!-- Penjelasan kode -->
+    <div class="mt-10 bg-indigo-50 border-l-4 border-indigo-500 p-6 rounded-2xl">
+
+        <h4 class="font-bold text-indigo-700 mb-4">
+            Penjelasan Kode:
+        </h4>
+
+        <ul class="space-y-3 text-gray-700">
+            <li><strong>prompt()</strong> → mengambil input dari pengguna</li>
+            <li><strong>parseInt()</strong> → mengubah input menjadi angka</li>
+            <li><strong>(a+b)</strong> → menjumlahkan angka</li>
+            <li><strong>alert()</strong> → menampilkan hasil</li>
+        </ul>
+
+    </div>
+
+    <!-- Contoh lain -->
+    <div class="mt-14">
+
+        <h3 class="text-2xl font-bold text-purple-600 mb-5">
+            Contoh Program Pengurangan
+        </h3>
+
+        <div class="rounded-[30px] overflow-hidden shadow-2xl">
+
+            <div class="bg-slate-800 px-6 py-4 flex items-center gap-3">
+
+                <div class="w-4 h-4 rounded-full bg-red-500"></div>
+                <div class="w-4 h-4 rounded-full bg-yellow-400"></div>
+                <div class="w-4 h-4 rounded-full bg-green-500"></div>
+
+                <span class="text-gray-300 ml-6 font-mono text-sm">
+                    kurang.js
+                </span>
+
+            </div>
+
+            <pre class="bg-slate-950 text-white p-8 text-lg overflow-x-auto"><code>
+let a = 10;
+let b = 5;
+
+alert("Hasil: " + (a-b));
+            </code></pre>
+
+        </div>
+
+    </div>
+
+   
+
+    <!-- Simulator Coding -->
+<div class="mt-16">
+
+    <h3 class="text-2xl font-bold text-indigo-700 mb-6">
+        💻 Coba Coding Sendiri
+    </h3>
+
+    <p class="text-gray-600 mb-6">
+        Ubah kode di bawah, lalu klik Run untuk melihat hasilnya.
+    </p>
+
+    <div class="rounded-[30px] overflow-hidden shadow-2xl border">
+
+        <!-- Header editor -->
+        <div class="bg-slate-800 px-6 py-4 flex items-center justify-between">
+
+            <div class="flex items-center gap-3">
+                <div class="w-4 h-4 rounded-full bg-red-500"></div>
+                <div class="w-4 h-4 rounded-full bg-yellow-400"></div>
+                <div class="w-4 h-4 rounded-full bg-green-500"></div>
+
+                <span class="text-gray-300 ml-6 font-mono text-sm">
+                    simulator.js
+                </span>
+            </div>
+
+            <!-- Button Run -->
+            <button
+                onclick="jalankanKode()"
+                class="bg-green-500 hover:bg-green-600 text-white px-5 py-2 rounded-xl font-semibold transition"
+            >
+                ▶ Run
+            </button>
+
+        </div>
+
+        <!-- Editor -->
+        <textarea
+            id="editorKode"
+            class="w-full h-[250px] bg-slate-950 text-white p-8 font-mono text-lg outline-none resize-none"
+>
+let a = 10;
+let b = 20;
+
+let hasil = a + b;
+
+console.log("Hasil: " + hasil);
+        </textarea>
+
+    </div>
+
+    <!-- Output Console -->
+    <div class="mt-8 rounded-[30px] overflow-hidden shadow-2xl border">
+
+        <!-- Header -->
+        <div class="bg-black px-6 py-4 flex items-center gap-3">
+
+            <div class="w-4 h-4 rounded-full bg-red-500"></div>
+            <div class="w-4 h-4 rounded-full bg-yellow-400"></div>
+            <div class="w-4 h-4 rounded-full bg-green-500"></div>
+
+            <span class="text-gray-300 ml-6 font-mono text-sm">
+                console-output
+            </span>
+
+        </div>
+
+        <!-- Body -->
+        <div
+            id="outputConsole"
+            class="bg-slate-900 text-green-400 p-8 font-mono min-h-[150px] whitespace-pre-wrap"
+        >
+>> Output akan muncul di sini...
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+function jalankanKode() {
+    const kode = document.getElementById("editorKode").value;
+    const output = document.getElementById("outputConsole");
+
+    let hasilConsole = [];
+
+    const console = {
+        log: function(pesan) {
+            hasilConsole.push(pesan);
+        }
+    };
+
+    try {
+        eval(kode);
+        output.innerText = hasilConsole.join("\n");
+    } catch (error) {
+        output.innerText = "Error: " + error.message;
+    }
+}
+</script>
+
+    <!-- Kesimpulan -->
+    <div class="mt-12 bg-gradient-to-r from-indigo-500 to-purple-500 text-white p-8 rounded-3xl shadow-xl">
+
+        <h3 class="text-2xl font-bold mb-4">
+            Kesimpulan
+        </h3>
+
+        <p class="leading-8">
+            Program JavaScript bekerja dengan alur input → proses → output.
+            Dengan memahami alur ini, siswa dapat membuat program sederhana sendiri.
+        </p>
+
+    </div>
+
+</div>
+</section>
+
+<script>
+function jalankanProgram() {
+    let a = parseInt(document.getElementById("angkaA").value);
+    let b = parseInt(document.getElementById("angkaB").value);
+
+    let hasil = a + b;
+
+    document.getElementById("hasilProgram").innerHTML = `
+        <div>> Angka 1: ${a}</div>
+        <div>> Angka 2: ${b}</div>
+        <div>> Hasil Penjumlahan: ${hasil}</div>
+    `;
+}
+</script>
+
+<!-- SIMULATOR -->
+<section id="simulator" class="mb-24">
+<div class="text-center py-20 bg-orange-500 rounded-[3rem] text-white shadow-2xl">
+
+<h2 class="text-3xl font-bold mb-6">
+Sudah Paham JavaScript?
+</h2>
+
+<p class="mb-10 text-orange-100 max-w-md mx-auto">
+Sekarang waktunya mencoba simulator JavaScript interaktif.
+</p>
+
+<a href="#"
+onclick="event.preventDefault(); loadPage('simulatorjavascript.html','simulator');"
+class="inline-block bg-white text-orange-600 px-12 py-5 rounded-2xl text-xl font-extrabold hover:scale-105 transition">
+🎮 Mulai Simulator
+</a>
+
+</div>
+</section>
+
+</main>
+
+</body>
+</html>

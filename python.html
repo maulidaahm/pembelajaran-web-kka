@@ -1,0 +1,1918 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Materi Python Dasar</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap');
+
+body{
+font-family:'Plus Jakarta Sans',sans-serif;
+background:#f8fafc;
+background-image:
+radial-gradient(at 0% 0%, rgba(59,130,246,.15) 0px, transparent 50%),
+radial-gradient(at 100% 0%, rgba(168,85,247,.15) 0px, transparent 50%);
+}
+
+.glass{
+background:rgba(255,255,255,.7);
+backdrop-filter:blur(12px);
+border:1px solid rgba(255,255,255,.5);
+}
+
+.hero-gradient{
+background:linear-gradient(135deg,#2563eb 0%,#7c3aed 100%);
+}
+
+.section-card:hover{
+transform:translateY(-8px);
+transition:.3s;
+}
+
+pre{
+overflow-x:auto;
+}
+</style>
+</head>
+<body class="leading-relaxed text-slate-800">
+
+<!-- SIDEBAR NAVBAR KIRI -->
+
+<!-- SIDEBAR NAVBAR KIRI (VERSI BARU LEBIH RAPIH TANPA SCROLL) -->
+<nav class="fixed left-6 top-28 bottom-6 w-72 z-30 hidden lg:flex">
+
+<div class="w-full glass rounded-[2rem] p-5 shadow-2xl border border-white/40 overflow-y-auto">
+
+    <!-- BACK BUTTON -->
+    <a href="#"
+       onclick="event.preventDefault(); loadPage('kelas_xi.html','kelas');"
+       class="group flex items-center gap-3 px-5 py-4 rounded-2xl
+       bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600
+       text-white font-semibold shadow-lg hover:scale-[1.03]
+       transition duration-300 mb-5">
+
+      <div class="w-11 h-11 rounded-xl bg-white/20 flex items-center justify-center text-lg">
+        ⬅
+      </div>
+
+      <div class="leading-tight">
+        <span class="block text-xs text-blue-100">Kembali ke</span>
+        <span class="font-bold text-sm">Kelas XI</span>
+      </div>
+    </a>
+
+    <!-- MENU TITLE -->
+    <div class="mb-4 px-2">
+      <h3 class="font-bold text-slate-700 text-lg">
+        📚 Materi Python
+      </h3>
+      <p class="text-sm text-slate-500">
+        Navigasi cepat
+      </p>
+    </div>
+
+    <!-- MENU LIST -->
+    <div class="space-y-3">
+
+      <a href="#python"
+         class="flex items-center gap-3 px-4 py-4 rounded-2xl bg-white hover:bg-blue-50 hover:translate-x-2 transition shadow-sm font-medium">
+        🐍 Python
+      </a>
+
+      <a href="#variabel"
+         class="flex items-center gap-3 px-4 py-4 rounded-2xl bg-white hover:bg-purple-50 hover:translate-x-2 transition shadow-sm font-medium">
+        📦 Variabel
+      </a>
+
+      <a href="#tipe"
+         class="flex items-center gap-3 px-4 py-4 rounded-2xl bg-white hover:bg-cyan-50 hover:translate-x-2 transition shadow-sm font-medium">
+        🔢 Tipe Data
+      </a>
+
+      <a href="#input"
+         class="flex items-center gap-3 px-4 py-4 rounded-2xl bg-white hover:bg-green-50 hover:translate-x-2 transition shadow-sm font-medium">
+        ⌨️ Input Output
+      </a>
+
+      <a href="#percabangan"
+         class="flex items-center gap-3 px-4 py-4 rounded-2xl bg-white hover:bg-orange-50 hover:translate-x-2 transition shadow-sm font-medium">
+        🔀 Percabangan
+      </a>
+
+      <a href="#loop"
+         class="flex items-center gap-3 px-4 py-4 rounded-2xl bg-white hover:bg-pink-50 hover:translate-x-2 transition shadow-sm font-medium">
+        🔁 Loop
+      </a>
+
+      <a href="#contoh"
+         class="flex items-center gap-3 px-4 py-4 rounded-2xl bg-white hover:bg-red-50 hover:translate-x-2 transition shadow-sm font-medium">
+        🧪 Contoh Program
+      </a>
+
+      <a href="#simulator"
+         class="flex items-center gap-3 px-4 py-4 rounded-2xl
+         bg-gradient-to-r from-blue-600 to-indigo-600 text-white
+         font-bold shadow-lg hover:scale-[1.02] transition">
+        🎮 Simulator
+      </a>
+
+    </div>
+
+  </div>
+
+</nav>
+<!-- HERO -->
+<header class="hero-gradient text-white py-24 px-6 text-center relative overflow-hidden">
+<div class="relative z-10">
+<h1 class="text-5xl md:text-7xl font-extrabold mb-4">
+🐍 Python Dasar
+</h1>
+<p class="text-xl md:text-2xl text-blue-100 font-medium">
+Materi Informatika Kelas XI
+</p>
+</div>
+</header>
+
+<main class="max-w-7xl mx-auto px-8 py-12 lg:ml-[340px]">
+
+<!-- TUJUAN -->
+<section class="mb-16">
+<div class="glass p-10 rounded-[2.5rem] border-l-[12px] border-blue-600">
+<h2 class="text-3xl font-bold mb-6 text-blue-700">
+🎯 Tujuan Pembelajaran
+</h2>
+
+<ul class="space-y-3 text-lg text-gray-700">
+<li>✅ Memahami pengertian Python</li>
+<li>✅ Menjalankan program Python sederhana</li>
+<li>✅ Menggunakan input dan output</li>
+<li>✅ Memahami variabel dan tipe data</li>
+<li>✅ Membuat percabangan</li>
+<li>✅ Membuat perulangan</li>
+</ul>
+</div>
+</section>
+
+<!-- APA ITU PYTHON -->
+<section id="python" class="mb-24">
+<div class="grid md:grid-cols-2 gap-12 items-center">
+
+<div>
+<h2 class="text-4xl font-bold mb-6">
+🧠 Apa itu Python?
+</h2>
+
+<p class="text-gray-700 text-lg leading-8 text-justify mb-8">
+Python adalah bahasa pemrograman tingkat tinggi yang mudah dipelajari
+karena sintaksnya sederhana dan mudah dibaca. Python dibuat oleh Guido
+van Rossum tahun 1991 dan saat ini digunakan untuk website, AI,
+data science, aplikasi, game, dan cyber security.
+</p>
+
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-blue-100 p-4 rounded-2xl font-bold text-center">
+🌐 Website
+</div>
+<div class="bg-purple-100 p-4 rounded-2xl font-bold text-center">
+🤖 AI
+</div>
+<div class="bg-cyan-100 p-4 rounded-2xl font-bold text-center">
+📊 Data Science
+</div>
+<div class="bg-pink-100 p-4 rounded-2xl font-bold text-center">
+🎮 Game
+</div>
+</div>
+</div>
+
+<div class="bg-white p-5 rounded-[2rem] shadow-xl rotate-3">
+<img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4"
+class="rounded-[1.5rem]">
+</div>
+
+</div>
+</section>
+
+<!-- PROGRAM PERTAMA -->
+<section class="mb-24 relative overflow-hidden">
+
+  <!-- Background Blur -->
+  <div class="absolute top-0 left-0 w-72 h-72 bg-blue-400/20 rounded-full blur-3xl"></div>
+  <div class="absolute bottom-0 right-0 w-72 h-72 bg-cyan-400/20 rounded-full blur-3xl"></div>
+
+  <div class="glass p-10 rounded-[35px] shadow-2xl border border-white/30 backdrop-blur-xl relative z-10 hover:scale-[1.01] transition duration-500">
+
+    <!-- Title -->
+    <div class="flex items-center gap-4 mb-8">
+      <div class="w-16 h-16 rounded-2xl bg-gradient-to-r from-blue-500 to-cyan-500 flex items-center justify-center text-white text-2xl shadow-lg">
+        🚀
+      </div>
+      <div>
+        <h2 class="text-4xl font-bold text-blue-700">
+          Program Pertama Python
+        </h2>
+        <p class="text-gray-500 mt-1">
+          Mengenal cara kerja program Python pertama
+        </p>
+      </div>
+    </div>
+
+    <!-- Intro -->
+    <div class="bg-gradient-to-r from-blue-50 to-cyan-50 p-8 rounded-3xl mb-8 border border-blue-100">
+      <p class="text-gray-700 leading-8 text-justify">
+        Saat pertama kali belajar Python, program yang biasanya dibuat adalah 
+        <strong>Hello World</strong>. Program ini sangat sederhana, tetapi penting 
+        karena menjadi langkah awal untuk memahami bagaimana Python menampilkan 
+        output ke layar.
+      </p>
+
+      <p class="text-gray-700 leading-8 text-justify mt-4">
+        Dengan program ini, siswa belajar bahwa komputer akan menjalankan 
+        instruksi yang kita tulis secara berurutan. Jika kode benar, maka hasil 
+        akan langsung muncul di layar.
+      </p>
+    </div>
+
+    <!-- Code Section -->
+    <div class="grid md:grid-cols-2 gap-8">
+
+      <!-- Code -->
+      <div class="bg-slate-900 rounded-3xl overflow-hidden shadow-xl hover:shadow-2xl transition duration-300">
+
+        <!-- Fake Terminal Header -->
+        <div class="flex items-center gap-2 px-5 py-4 bg-slate-800 border-b border-slate-700">
+          <div class="w-3 h-3 rounded-full bg-red-500"></div>
+          <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+          <div class="w-3 h-3 rounded-full bg-green-500"></div>
+          <span class="ml-3 text-gray-400 text-sm">program.py</span>
+        </div>
+
+        <pre class="text-white p-6 text-lg overflow-x-auto">
+<code>
+print("Hello World")
+</code>
+        </pre>
+
+      </div>
+
+      <!-- Output -->
+      <div class="bg-white p-8 rounded-3xl shadow-lg border border-gray-100 hover:-translate-y-2 transition duration-300">
+
+        <h3 class="text-2xl font-bold text-green-600 mb-4">
+          Output Program
+        </h3>
+
+        <div class="bg-gray-900 text-green-400 p-6 rounded-2xl font-mono text-lg shadow-inner">
+          Hello World
+        </div>
+
+        <p class="text-gray-600 mt-4 leading-8 text-justify">
+          Saat program dijalankan, Python membaca perintah 
+          <strong>print()</strong> lalu menampilkan isi teks di dalam tanda petik.
+        </p>
+
+      </div>
+
+    </div>
+
+    <!-- Explanation -->
+    <div class="mt-10 grid md:grid-cols-3 gap-6">
+
+      <!-- print -->
+      <div class="bg-gradient-to-br from-blue-50 to-blue-100 p-6 rounded-3xl shadow hover:shadow-lg hover:-translate-y-2 transition duration-300">
+        <h4 class="text-xl font-bold text-blue-700 mb-3">
+          print()
+        </h4>
+        <p class="text-gray-700 leading-7 text-justify">
+          Fungsi <strong>print()</strong> digunakan untuk menampilkan data atau pesan ke layar.
+          Ini adalah fungsi output paling dasar dalam Python.
+        </p>
+      </div>
+
+      <!-- Text -->
+      <div class="bg-gradient-to-br from-purple-50 to-purple-100 p-6 rounded-3xl shadow hover:shadow-lg hover:-translate-y-2 transition duration-300">
+        <h4 class="text-xl font-bold text-purple-700 mb-3">
+          "Hello World"
+        </h4>
+        <p class="text-gray-700 leading-7 text-justify">
+          Teks yang ada di dalam tanda petik disebut <strong>string</strong>, 
+          yaitu tipe data untuk menyimpan teks.
+        </p>
+      </div>
+
+      <!-- Result -->
+      <div class="bg-gradient-to-br from-green-50 to-green-100 p-6 rounded-3xl shadow hover:shadow-lg hover:-translate-y-2 transition duration-300">
+        <h4 class="text-xl font-bold text-green-700 mb-3">
+          Hasil Eksekusi
+        </h4>
+        <p class="text-gray-700 leading-7 text-justify">
+          Python menjalankan instruksi dari atas ke bawah dan menghasilkan output sesuai perintah.
+        </p>
+      </div>
+
+    </div>
+
+    <!-- More Examples -->
+    <div class="mt-12">
+
+      <h3 class="text-2xl font-bold mb-6 text-purple-700">
+        📖 Contoh Lain Penggunaan print()
+      </h3>
+
+      <div class="grid md:grid-cols-2 gap-6">
+
+        <div class="bg-white p-6 rounded-3xl shadow border border-gray-100 hover:shadow-xl transition duration-300">
+<pre class="bg-slate-900 text-white p-5 rounded-2xl">
+<code>
+print("Nama saya Budi")
+</code>
+</pre>
+          <p class="mt-4 text-gray-700">
+            Output: Nama saya Budi
+          </p>
+        </div>
+
+        <div class="bg-white p-6 rounded-3xl shadow border border-gray-100 hover:shadow-xl transition duration-300">
+<pre class="bg-slate-900 text-white p-5 rounded-2xl">
+<code>
+print("Saya belajar Python")
+</code>
+</pre>
+          <p class="mt-4 text-gray-700">
+            Output: Saya belajar Python
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Important Note -->
+    <div class="mt-10 bg-yellow-50 border-l-4 border-yellow-400 p-6 rounded-2xl">
+      <h4 class="font-bold text-yellow-700 mb-2">
+        ⚠ Penting Diingat
+      </h4>
+      <p class="text-gray-700 leading-8 text-justify">
+        Teks harus ditulis di dalam tanda petik (" ") atau (' ') agar Python mengenalinya sebagai string.
+        Jika tidak, Python akan menganggapnya sebagai variabel dan bisa menghasilkan error.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- VARIABEL -->
+<section id="variabel" class="mb-24 relative overflow-hidden">
+
+  <!-- Background Decoration -->
+  <div class="absolute top-0 right-0 w-72 h-72 bg-purple-400/20 blur-3xl rounded-full"></div>
+  <div class="absolute bottom-0 left-0 w-72 h-72 bg-pink-400/20 blur-3xl rounded-full"></div>
+
+  <div class="glass p-10 rounded-[35px] shadow-2xl border border-white/30 backdrop-blur-xl relative z-10">
+
+    <!-- Header -->
+    <div class="flex items-center gap-4 mb-10">
+      <div class="w-16 h-16 bg-gradient-to-r from-purple-500 to-pink-500 rounded-2xl flex items-center justify-center text-white text-2xl shadow-lg">
+        📦
+      </div>
+      <div>
+        <h2 class="text-4xl font-bold text-purple-700">
+          Variabel dalam Python
+        </h2>
+        <p class="text-gray-500 mt-1">
+          Tempat menyimpan data untuk digunakan kembali
+        </p>
+      </div>
+    </div>
+
+    <!-- Intro -->
+    <div class="bg-gradient-to-r from-purple-50 to-pink-50 p-8 rounded-3xl mb-10 border border-purple-100">
+      <p class="text-gray-700 leading-8 text-justify">
+        Variabel adalah tempat untuk menyimpan data di dalam program. 
+        Data yang disimpan bisa berupa teks, angka, atau nilai lainnya.
+        Dengan variabel, kita bisa menggunakan data tersebut berulang kali 
+        tanpa perlu menulis ulang.
+      </p>
+
+      <p class="text-gray-700 leading-8 text-justify mt-4">
+        Bayangkan variabel seperti sebuah <strong>kotak penyimpanan</strong>. 
+        Kotak itu memiliki nama, dan di dalamnya kita bisa menyimpan sesuatu.
+      </p>
+    </div>
+
+    <!-- Analogy -->
+    <div class="bg-white p-8 rounded-3xl shadow-xl mb-10 border border-gray-100 hover:shadow-2xl transition duration-300">
+      <h3 class="text-2xl font-bold text-blue-700 mb-4">
+        🎒 Analogi Variabel
+      </h3>
+
+      <p class="text-gray-700 leading-8 text-justify">
+        Misalnya kamu punya tas sekolah:
+      </p>
+
+      <div class="mt-4 space-y-3">
+        <div class="bg-blue-50 p-4 rounded-2xl">
+          <strong>Tas = Variabel</strong>
+        </div>
+
+        <div class="bg-green-50 p-4 rounded-2xl">
+          <strong>Isi tas = Data</strong>
+        </div>
+
+        <div class="bg-yellow-50 p-4 rounded-2xl">
+          <strong>Nama tas = Nama Variabel</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- Code + Output -->
+    <div class="grid md:grid-cols-2 gap-8 mb-10">
+
+      <!-- Code -->
+      <div class="bg-slate-900 rounded-3xl overflow-hidden shadow-xl hover:shadow-2xl transition duration-300">
+
+        <!-- Terminal Header -->
+        <div class="flex items-center gap-2 px-5 py-4 bg-slate-800 border-b border-slate-700">
+          <div class="w-3 h-3 rounded-full bg-red-500"></div>
+          <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+          <div class="w-3 h-3 rounded-full bg-green-500"></div>
+          <span class="ml-3 text-gray-400 text-sm">variabel.py</span>
+        </div>
+
+<pre class="text-white p-6 text-lg overflow-x-auto">
+<code>
+nama = "Andi"
+umur = 16
+
+print(nama)
+print(umur)
+</code>
+</pre>
+
+      </div>
+
+      <!-- Output -->
+      <div class="bg-white p-8 rounded-3xl shadow-xl border border-gray-100 hover:-translate-y-2 transition duration-300">
+
+        <h3 class="text-2xl font-bold text-green-600 mb-4">
+          Output Program
+        </h3>
+
+        <div class="bg-gray-900 text-green-400 p-6 rounded-2xl font-mono text-lg">
+Andi
+16
+        </div>
+
+        <p class="text-gray-700 mt-4 leading-8 text-justify">
+          Python akan mengambil isi variabel <strong>nama</strong> dan 
+          <strong>umur</strong>, lalu menampilkannya ke layar.
+        </p>
+
+      </div>
+
+    </div>
+
+    <!-- Penjelasan Kode -->
+    <div class="grid md:grid-cols-2 gap-6 mb-10">
+
+      <div class="bg-blue-50 p-6 rounded-3xl shadow hover:shadow-lg transition duration-300">
+        <h4 class="font-bold text-xl text-blue-700 mb-3">
+          nama = "Andi"
+        </h4>
+        <p class="text-gray-700 leading-7">
+          Membuat variabel bernama <strong>nama</strong> dan menyimpan teks "Andi".
+        </p>
+      </div>
+
+      <div class="bg-green-50 p-6 rounded-3xl shadow hover:shadow-lg transition duration-300">
+        <h4 class="font-bold text-xl text-green-700 mb-3">
+          umur = 16
+        </h4>
+        <p class="text-gray-700 leading-7">
+          Membuat variabel bernama <strong>umur</strong> dan menyimpan angka 16.
+        </p>
+      </div>
+
+    </div>
+
+    <!-- Rules -->
+    <div class="bg-white p-8 rounded-3xl shadow-xl mb-10">
+      <h3 class="text-2xl font-bold text-red-600 mb-5">
+        📌 Aturan Penamaan Variabel
+      </h3>
+
+      <div class="space-y-4">
+
+        <div class="bg-green-50 p-4 rounded-2xl">
+          ✅ Boleh memakai huruf, angka, dan underscore (_)
+        </div>
+
+        <div class="bg-green-50 p-4 rounded-2xl">
+          ✅ Harus diawali huruf atau underscore
+        </div>
+
+        <div class="bg-red-50 p-4 rounded-2xl">
+          ❌ Tidak boleh diawali angka
+        </div>
+
+        <div class="bg-red-50 p-4 rounded-2xl">
+          ❌ Tidak boleh memakai spasi
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Example -->
+    <div class="mb-10">
+      <h3 class="text-2xl font-bold text-purple-700 mb-6">
+        📖 Contoh Variabel Lain
+      </h3>
+
+      <div class="grid md:grid-cols-2 gap-6">
+
+        <div class="bg-white p-6 rounded-3xl shadow border border-gray-100">
+<pre class="bg-slate-900 text-white p-5 rounded-2xl">
+<code>
+sekolah = "SMK"
+kelas = 11
+
+print(sekolah)
+print(kelas)
+</code>
+</pre>
+        </div>
+
+        <div class="bg-white p-6 rounded-3xl shadow border border-gray-100">
+<pre class="bg-slate-900 text-white p-5 rounded-2xl">
+<code>
+hobi = "Membaca"
+tinggi = 170
+
+print(hobi)
+print(tinggi)
+</code>
+</pre>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Note -->
+    <div class="bg-yellow-50 border-l-4 border-yellow-400 p-6 rounded-2xl">
+      <h4 class="font-bold text-yellow-700 mb-2">
+        ⚠ Catatan Penting
+      </h4>
+
+      <p class="text-gray-700 leading-8 text-justify">
+        Variabel bisa diubah nilainya kapan saja. 
+        Jika nilai diganti, maka nilai lama akan tertimpa oleh nilai baru.
+      </p>
+
+<pre class="bg-slate-900 text-white p-4 rounded-2xl mt-4">
+<code>
+nama = "Andi"
+nama = "Budi"
+
+print(nama)
+</code>
+</pre>
+
+      <p class="mt-4 text-gray-700">
+        Output: Budi
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- TIPE DATA -->
+<!-- TIPE DATA -->
+<section id="tipe" class="mb-24 relative overflow-hidden">
+
+  <!-- Background Decoration -->
+  <div class="absolute top-0 left-0 w-80 h-80 bg-cyan-400/20 rounded-full blur-3xl"></div>
+  <div class="absolute bottom-0 right-0 w-80 h-80 bg-blue-400/20 rounded-full blur-3xl"></div>
+
+  <div class="glass p-10 rounded-[35px] shadow-2xl border border-white/30 backdrop-blur-xl relative z-10">
+
+    <!-- Header -->
+    <div class="flex items-center gap-4 mb-10">
+      <div class="w-16 h-16 rounded-2xl bg-gradient-to-r from-cyan-500 to-blue-500 flex items-center justify-center text-white text-2xl shadow-lg">
+        🔢
+      </div>
+      <div>
+        <h2 class="text-4xl font-bold text-cyan-700">
+          Tipe Data Python
+        </h2>
+        <p class="text-gray-500 mt-1">
+          Mengenal jenis data yang digunakan dalam Python
+        </p>
+      </div>
+    </div>
+
+    <!-- Intro -->
+    <div class="bg-gradient-to-r from-cyan-50 to-blue-50 p-8 rounded-3xl mb-10 border border-cyan-100">
+      <p class="text-gray-700 leading-8 text-justify">
+        Dalam Python, setiap data memiliki jenis atau tipe data. 
+        Tipe data menentukan bagaimana data disimpan dan bagaimana data tersebut diproses.
+      </p>
+
+      <p class="text-gray-700 leading-8 text-justify mt-4">
+        Contohnya, nama seseorang berupa teks, umur berupa angka, 
+        nilai ujian bisa berupa desimal, dan status kelulusan bisa berupa benar atau salah.
+      </p>
+    </div>
+
+    <!-- Main Cards -->
+    <div class="grid md:grid-cols-2 xl:grid-cols-4 gap-6 mb-12">
+
+      <!-- String -->
+      <div class="bg-gradient-to-br from-blue-500 to-blue-600 text-white p-6 rounded-3xl shadow-xl hover:-translate-y-3 hover:shadow-2xl transition duration-300">
+        <div class="text-4xl mb-4">📝</div>
+        <h3 class="font-bold text-2xl mb-3">String</h3>
+        <p class="leading-7">
+          Digunakan untuk menyimpan teks atau kumpulan karakter.
+        </p>
+
+        <div class="mt-4 bg-white/20 p-3 rounded-2xl font-mono text-sm">
+          nama = "Andi"
+        </div>
+      </div>
+
+      <!-- Integer -->
+      <div class="bg-gradient-to-br from-green-500 to-green-600 text-white p-6 rounded-3xl shadow-xl hover:-translate-y-3 hover:shadow-2xl transition duration-300">
+        <div class="text-4xl mb-4">🔢</div>
+        <h3 class="font-bold text-2xl mb-3">Integer</h3>
+        <p class="leading-7">
+          Digunakan untuk menyimpan bilangan bulat.
+        </p>
+
+        <div class="mt-4 bg-white/20 p-3 rounded-2xl font-mono text-sm">
+          umur = 16
+        </div>
+      </div>
+
+      <!-- Float -->
+      <div class="bg-gradient-to-br from-purple-500 to-purple-600 text-white p-6 rounded-3xl shadow-xl hover:-translate-y-3 hover:shadow-2xl transition duration-300">
+        <div class="text-4xl mb-4">📊</div>
+        <h3 class="font-bold text-2xl mb-3">Float</h3>
+        <p class="leading-7">
+          Digunakan untuk menyimpan bilangan desimal.
+        </p>
+
+        <div class="mt-4 bg-white/20 p-3 rounded-2xl font-mono text-sm">
+          tinggi = 170.5
+        </div>
+      </div>
+
+      <!-- Boolean -->
+      <div class="bg-gradient-to-br from-pink-500 to-pink-600 text-white p-6 rounded-3xl shadow-xl hover:-translate-y-3 hover:shadow-2xl transition duration-300">
+        <div class="text-4xl mb-4">✅</div>
+        <h3 class="font-bold text-2xl mb-3">Boolean</h3>
+        <p class="leading-7">
+          Digunakan untuk menyimpan nilai logika.
+        </p>
+
+        <div class="mt-4 bg-white/20 p-3 rounded-2xl font-mono text-sm">
+          lulus = True
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Detailed Examples -->
+    <h3 class="text-3xl font-bold text-blue-700 mb-8">
+      📖 Contoh Penggunaan Tipe Data
+    </h3>
+
+    <div class="grid md:grid-cols-2 gap-8 mb-12">
+
+      <!-- Example Code -->
+      <div class="bg-slate-900 rounded-3xl overflow-hidden shadow-xl">
+
+        <div class="flex items-center gap-2 px-5 py-4 bg-slate-800 border-b border-slate-700">
+          <div class="w-3 h-3 rounded-full bg-red-500"></div>
+          <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+          <div class="w-3 h-3 rounded-full bg-green-500"></div>
+          <span class="ml-3 text-gray-400 text-sm">typedata.py</span>
+        </div>
+
+<pre class="text-white p-6 text-lg overflow-x-auto">
+<code>
+nama = "Andi"
+umur = 16
+tinggi = 170.5
+lulus = True
+
+print(nama)
+print(umur)
+print(tinggi)
+print(lulus)
+</code>
+</pre>
+
+      </div>
+
+      <!-- Output -->
+      <div class="bg-white p-8 rounded-3xl shadow-xl border border-gray-100">
+
+        <h3 class="text-2xl font-bold text-green-600 mb-4">
+          Output Program
+        </h3>
+
+        <div class="bg-gray-900 text-green-400 p-6 rounded-2xl font-mono text-lg">
+Andi
+16
+170.5
+True
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Real Life Usage -->
+    <div class="bg-white p-8 rounded-3xl shadow-xl mb-10 border border-gray-100">
+      <h3 class="text-2xl font-bold text-purple-700 mb-6">
+        🌍 Contoh dalam Kehidupan Nyata
+      </h3>
+
+      <div class="space-y-4">
+
+        <div class="bg-blue-50 p-4 rounded-2xl">
+          <strong>Nama:</strong> "Budi" → String
+        </div>
+
+        <div class="bg-green-50 p-4 rounded-2xl">
+          <strong>Usia:</strong> 17 → Integer
+        </div>
+
+        <div class="bg-purple-50 p-4 rounded-2xl">
+          <strong>Tinggi:</strong> 168.5 → Float
+        </div>
+
+        <div class="bg-pink-50 p-4 rounded-2xl">
+          <strong>Sudah Lulus:</strong> True → Boolean
+        </div>
+
+      </div>
+    </div>
+
+    <!-- type() -->
+    <div class="bg-gradient-to-r from-yellow-50 to-orange-50 p-8 rounded-3xl border border-yellow-200">
+      <h3 class="text-2xl font-bold text-orange-700 mb-5">
+        🔍 Mengecek Tipe Data
+      </h3>
+
+      <p class="text-gray-700 leading-8 mb-4">
+        Python menyediakan fungsi <strong>type()</strong> untuk mengetahui jenis data.
+      </p>
+
+<pre class="bg-slate-900 text-white p-5 rounded-2xl">
+<code>
+nama = "Andi"
+print(type(nama))
+</code>
+</pre>
+
+      <div class="mt-4 bg-gray-900 text-green-400 p-4 rounded-2xl font-mono">
+&lt;class 'str'&gt;
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- INPUT OUTPUT -->
+<!-- INPUT DAN OUTPUT -->
+<section class="mb-24 relative overflow-hidden">
+
+  <!-- Background Decoration -->
+  <div class="absolute top-0 left-0 w-80 h-80 bg-green-400/20 blur-3xl rounded-full"></div>
+  <div class="absolute bottom-0 right-0 w-80 h-80 bg-emerald-400/20 blur-3xl rounded-full"></div>
+<section id="input" class="mb-24 relative overflow-hidden"></section>
+  <div class="glass p-10 rounded-[35px] shadow-2xl border border-white/30 backdrop-blur-xl relative z-10">
+
+    <!-- Header -->
+    <div class="flex items-center gap-4 mb-10">
+      <div class="w-16 h-16 rounded-2xl bg-gradient-to-r from-green-500 to-emerald-500 flex items-center justify-center text-white text-2xl shadow-lg">
+        ⌨️
+      </div>
+      <div>
+        <h2 class="text-4xl font-bold text-green-700">
+          Input dan Output Python
+        </h2>
+        <p class="text-gray-500 mt-1">
+          Cara menerima data dari pengguna dan menampilkan hasil
+        </p>
+      </div>
+    </div>
+
+    <!-- Intro -->
+    <div class="bg-gradient-to-r from-green-50 to-emerald-50 p-8 rounded-3xl mb-10 border border-green-100">
+      <p class="text-gray-700 leading-8 text-justify">
+        Dalam pemrograman, program tidak selalu berjalan sendiri. 
+        Kadang program membutuhkan data dari pengguna, seperti nama, umur, atau nilai.
+      </p>
+
+      <p class="text-gray-700 leading-8 text-justify mt-4">
+        Untuk menerima data dari pengguna, Python menggunakan 
+        <strong>input()</strong>. Sedangkan untuk menampilkan hasil ke layar, 
+        Python menggunakan <strong>print()</strong>.
+      </p>
+    </div>
+
+    <!-- Concept Cards -->
+    <div class="grid md:grid-cols-2 gap-8 mb-10">
+
+      <!-- Input -->
+      <div class="bg-white p-8 rounded-3xl shadow-xl border border-gray-100 hover:-translate-y-2 transition duration-300">
+        <div class="text-4xl mb-4">⌨️</div>
+        <h3 class="text-2xl font-bold text-blue-700 mb-4">
+          Input
+        </h3>
+
+        <p class="text-gray-700 leading-8 text-justify">
+          Input adalah data yang dimasukkan oleh pengguna ke dalam program.
+          Python menggunakan fungsi <strong>input()</strong> untuk menerima data.
+        </p>
+      </div>
+
+      <!-- Output -->
+      <div class="bg-white p-8 rounded-3xl shadow-xl border border-gray-100 hover:-translate-y-2 transition duration-300">
+        <div class="text-4xl mb-4">🖥️</div>
+        <h3 class="text-2xl font-bold text-green-700 mb-4">
+          Output
+        </h3>
+
+        <p class="text-gray-700 leading-8 text-justify">
+          Output adalah hasil yang ditampilkan program ke layar.
+          Python menggunakan fungsi <strong>print()</strong>.
+        </p>
+      </div>
+
+    </div>
+
+    <!-- Code + Simulation -->
+    <div class="grid md:grid-cols-2 gap-8 mb-10">
+
+      <!-- Code -->
+      <div class="bg-slate-900 rounded-3xl overflow-hidden shadow-xl">
+
+        <!-- Terminal Header -->
+        <div class="flex items-center gap-2 px-5 py-4 bg-slate-800 border-b border-slate-700">
+          <div class="w-3 h-3 rounded-full bg-red-500"></div>
+          <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+          <div class="w-3 h-3 rounded-full bg-green-500"></div>
+          <span class="ml-3 text-gray-400 text-sm">input-output.py</span>
+        </div>
+
+<pre class="text-white p-6 text-lg overflow-x-auto">
+<code>
+nama = input("Masukkan nama: ")
+
+print("Halo", nama)
+</code>
+</pre>
+
+      </div>
+
+      <!-- Simulation -->
+      <div class="bg-white p-8 rounded-3xl shadow-xl border border-gray-100">
+
+        <h3 class="text-2xl font-bold text-purple-700 mb-4">
+          Simulasi Program
+        </h3>
+
+        <div class="bg-gray-900 text-green-400 p-6 rounded-2xl font-mono leading-8">
+Masukkan nama: Andi<br>
+Halo Andi
+        </div>
+
+        <p class="text-gray-700 mt-4 leading-8 text-justify">
+          Program meminta pengguna memasukkan nama, lalu menampilkan sapaan.
+        </p>
+
+      </div>
+
+    </div>
+
+    <!-- Step by Step -->
+    <div class="bg-white p-8 rounded-3xl shadow-xl mb-10">
+      <h3 class="text-2xl font-bold text-blue-700 mb-6">
+        🔍 Penjelasan Kode
+      </h3>
+
+      <div class="space-y-4">
+
+        <div class="bg-blue-50 p-4 rounded-2xl">
+          <strong>nama = input(...)</strong> → menyimpan input pengguna ke variabel nama.
+        </div>
+
+        <div class="bg-green-50 p-4 rounded-2xl">
+          <strong>print(...)</strong> → menampilkan hasil ke layar.
+        </div>
+
+      </div>
+    </div>
+
+    <!-- More Examples -->
+    <div class="mb-10">
+      <h3 class="text-2xl font-bold text-purple-700 mb-6">
+        📖 Contoh Lain
+      </h3>
+
+      <div class="grid md:grid-cols-2 gap-6">
+
+        <!-- Example 1 -->
+        <div class="bg-white p-6 rounded-3xl shadow border border-gray-100 hover:shadow-xl transition duration-300">
+<pre class="bg-slate-900 text-white p-5 rounded-2xl">
+<code>
+umur = input("Masukkan umur: ")
+
+print("Umur kamu", umur)
+</code>
+</pre>
+        </div>
+
+        <!-- Example 2 -->
+        <div class="bg-white p-6 rounded-3xl shadow border border-gray-100 hover:shadow-xl transition duration-300">
+<pre class="bg-slate-900 text-white p-5 rounded-2xl">
+<code>
+hobi = input("Apa hobimu? ")
+
+print("Hobimu adalah", hobi)
+</code>
+</pre>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Important Note -->
+    <div class="bg-yellow-50 border-l-4 border-yellow-400 p-6 rounded-2xl mb-10">
+      <h4 class="font-bold text-yellow-700 mb-2">
+        ⚠ Catatan Penting
+      </h4>
+
+      <p class="text-gray-700 leading-8 text-justify">
+        Semua data yang diterima dari <strong>input()</strong> akan dianggap 
+        sebagai <strong>string (teks)</strong>, walaupun yang dimasukkan adalah angka.
+      </p>
+
+<pre class="bg-slate-900 text-white p-4 rounded-2xl mt-4">
+<code>
+umur = input("Masukkan umur: ")
+
+print(type(umur))
+</code>
+</pre>
+
+      <div class="mt-4 bg-gray-900 text-green-400 p-4 rounded-2xl font-mono">
+&lt;class 'str'&gt;
+      </div>
+    </div>
+
+    <!-- Convert Input -->
+    <div class="bg-gradient-to-r from-blue-50 to-cyan-50 p-8 rounded-3xl border border-blue-100">
+      <h3 class="text-2xl font-bold text-cyan-700 mb-5">
+        🔄 Mengubah Input Menjadi Angka
+      </h3>
+
+      <p class="text-gray-700 leading-8 mb-4">
+        Jika input berupa angka dan ingin dihitung, gunakan <strong>int()</strong>.
+      </p>
+
+<pre class="bg-slate-900 text-white p-5 rounded-2xl">
+<code>
+umur = int(input("Masukkan umur: "))
+
+print(umur + 1)
+</code>
+</pre>
+
+      <div class="mt-4 bg-gray-900 text-green-400 p-4 rounded-2xl font-mono">
+Masukkan umur: 16<br>
+17
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PERCABANGAN -->
+<!-- PERCABANGAN IF ELSE -->
+<section id="percabangan" class="mb-24 relative overflow-hidden">
+
+  <!-- Background Decoration -->
+  <div class="absolute top-0 left-0 w-80 h-80 bg-orange-400/20 blur-3xl rounded-full"></div>
+  <div class="absolute bottom-0 right-0 w-80 h-80 bg-yellow-400/20 blur-3xl rounded-full"></div>
+
+  <div class="glass p-10 rounded-[35px] shadow-2xl border border-white/30 backdrop-blur-xl relative z-10">
+
+    <!-- Header -->
+    <div class="flex items-center gap-4 mb-10">
+      <div class="w-16 h-16 rounded-2xl bg-gradient-to-r from-orange-500 to-yellow-500 flex items-center justify-center text-white text-2xl shadow-lg">
+        🔀
+      </div>
+      <div>
+        <h2 class="text-4xl font-bold text-orange-700">
+          Percabangan If Else
+        </h2>
+        <p class="text-gray-500 mt-1">
+          Mengambil keputusan berdasarkan kondisi
+        </p>
+      </div>
+    </div>
+
+    <!-- Intro -->
+    <div class="bg-gradient-to-r from-orange-50 to-yellow-50 p-8 rounded-3xl mb-10 border border-orange-100">
+      <p class="text-gray-700 leading-8 text-justify">
+        Dalam pemrograman, terkadang program harus memilih tindakan berdasarkan kondisi tertentu.
+        Misalnya menentukan lulus atau tidak lulus, boleh masuk atau tidak, atau nilai baik atau buruk.
+      </p>
+
+      <p class="text-gray-700 leading-8 text-justify mt-4">
+        Untuk itu Python menggunakan <strong>if</strong> dan <strong>else</strong>.
+        If digunakan untuk memeriksa kondisi, sedangkan else dijalankan jika kondisi salah.
+      </p>
+    </div>
+
+    <!-- Concept Cards -->
+    <div class="grid md:grid-cols-2 gap-8 mb-10">
+
+      <!-- IF -->
+      <div class="bg-white p-8 rounded-3xl shadow-xl border border-gray-100 hover:-translate-y-2 transition duration-300">
+        <div class="text-4xl mb-4">✅</div>
+        <h3 class="text-2xl font-bold text-green-700 mb-4">
+          if
+        </h3>
+
+        <p class="text-gray-700 leading-8 text-justify">
+          Digunakan untuk memeriksa apakah suatu kondisi bernilai benar (True).
+          Jika benar, maka blok kode di dalam if akan dijalankan.
+        </p>
+      </div>
+
+      <!-- ELSE -->
+      <div class="bg-white p-8 rounded-3xl shadow-xl border border-gray-100 hover:-translate-y-2 transition duration-300">
+        <div class="text-4xl mb-4">❌</div>
+        <h3 class="text-2xl font-bold text-red-700 mb-4">
+          else
+        </h3>
+
+        <p class="text-gray-700 leading-8 text-justify">
+          Digunakan jika kondisi pada if bernilai salah (False).
+          Menjadi alternatif tindakan.
+        </p>
+      </div>
+
+    </div>
+
+    <!-- Code + Simulation -->
+    <div class="grid md:grid-cols-2 gap-8 mb-10">
+
+      <!-- Code -->
+      <div class="bg-slate-900 rounded-3xl overflow-hidden shadow-xl">
+
+        <div class="flex items-center gap-2 px-5 py-4 bg-slate-800 border-b border-slate-700">
+          <div class="w-3 h-3 rounded-full bg-red-500"></div>
+          <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+          <div class="w-3 h-3 rounded-full bg-green-500"></div>
+          <span class="ml-3 text-gray-400 text-sm">percabangan.py</span>
+        </div>
+
+<pre class="text-white p-6 text-lg overflow-x-auto">
+<code>
+nilai = int(input("Nilai: "))
+
+if nilai >= 75:
+    print("LULUS")
+else:
+    print("TIDAK LULUS")
+</code>
+</pre>
+
+      </div>
+
+      <!-- Simulation -->
+      <div class="bg-white p-8 rounded-3xl shadow-xl border border-gray-100">
+
+        <h3 class="text-2xl font-bold text-purple-700 mb-4">
+          Simulasi Program
+        </h3>
+
+        <div class="bg-gray-900 text-green-400 p-6 rounded-2xl font-mono leading-8">
+Nilai: 80<br>
+LULUS
+        </div>
+
+        <p class="text-gray-700 mt-4 leading-8 text-justify">
+          Karena nilai 80 lebih besar dari 75, maka program menampilkan LULUS.
+        </p>
+
+      </div>
+
+    </div>
+
+    <!-- Flow -->
+    <div class="bg-white p-8 rounded-3xl shadow-xl mb-10">
+      <h3 class="text-2xl font-bold text-blue-700 mb-6">
+        🔍 Cara Kerja Program
+      </h3>
+
+      <div class="space-y-4">
+
+        <div class="bg-blue-50 p-4 rounded-2xl">
+          1. Program meminta pengguna memasukkan nilai.
+        </div>
+
+        <div class="bg-green-50 p-4 rounded-2xl">
+          2. Nilai diubah menjadi angka menggunakan <strong>int()</strong>.
+        </div>
+
+        <div class="bg-orange-50 p-4 rounded-2xl">
+          3. Python memeriksa kondisi nilai >= 75.
+        </div>
+
+        <div class="bg-purple-50 p-4 rounded-2xl">
+          4. Jika benar → tampil "LULUS", jika salah → tampil "TIDAK LULUS".
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Comparison Operators -->
+    <div class="bg-gradient-to-r from-blue-50 to-cyan-50 p-8 rounded-3xl mb-10 border border-blue-100">
+      <h3 class="text-2xl font-bold text-cyan-700 mb-6">
+        ⚙ Operator Perbandingan
+      </h3>
+
+      <div class="grid md:grid-cols-2 gap-4">
+
+        <div class="bg-white p-4 rounded-2xl shadow">
+          > Lebih besar
+        </div>
+
+        <div class="bg-white p-4 rounded-2xl shadow">
+          < Lebih kecil
+        </div>
+
+        <div class="bg-white p-4 rounded-2xl shadow">
+          >= Lebih besar atau sama dengan
+        </div>
+
+        <div class="bg-white p-4 rounded-2xl shadow">
+          <= Lebih kecil atau sama dengan
+        </div>
+
+        <div class="bg-white p-4 rounded-2xl shadow">
+          == Sama dengan
+        </div>
+
+        <div class="bg-white p-4 rounded-2xl shadow">
+          != Tidak sama dengan
+        </div>
+
+      </div>
+    </div>
+
+    <!-- More Examples -->
+    <div class="mb-10">
+      <h3 class="text-2xl font-bold text-purple-700 mb-6">
+        📖 Contoh Lain
+      </h3>
+
+      <div class="grid md:grid-cols-2 gap-6">
+
+        <!-- Example 1 -->
+        <div class="bg-white p-6 rounded-3xl shadow border border-gray-100 hover:shadow-xl transition duration-300">
+<pre class="bg-slate-900 text-white p-5 rounded-2xl">
+<code>
+umur = int(input("Umur: "))
+
+if umur >= 17:
+    print("Boleh membuat SIM")
+else:
+    print("Belum cukup umur")
+</code>
+</pre>
+        </div>
+
+        <!-- Example 2 -->
+        <div class="bg-white p-6 rounded-3xl shadow border border-gray-100 hover:shadow-xl transition duration-300">
+<pre class="bg-slate-900 text-white p-5 rounded-2xl">
+<code>
+password = input("Password: ")
+
+if password == "admin":
+    print("Login berhasil")
+else:
+    print("Password salah")
+</code>
+</pre>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Important Note -->
+    <div class="bg-yellow-50 border-l-4 border-yellow-400 p-6 rounded-2xl">
+      <h4 class="font-bold text-yellow-700 mb-2">
+        ⚠ Catatan Penting
+      </h4>
+
+      <p class="text-gray-700 leading-8 text-justify">
+        Python sangat memperhatikan <strong>indentasi</strong> (jarak/tab di awal baris).
+        Kode di dalam if dan else harus masuk ke dalam blok (menjorok ke dalam).
+      </p>
+
+<pre class="bg-slate-900 text-white p-4 rounded-2xl mt-4">
+<code>
+if nilai >= 75:
+    print("LULUS")
+</code>
+</pre>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- LOOP -->
+<!-- PERULANGAN -->
+<section id="loop" class="mb-24 relative overflow-hidden">
+
+  <!-- Background Decoration -->
+  <div class="absolute top-0 left-0 w-80 h-80 bg-pink-400/20 blur-3xl rounded-full"></div>
+  <div class="absolute bottom-0 right-0 w-80 h-80 bg-purple-400/20 blur-3xl rounded-full"></div>
+
+  <div class="glass p-10 rounded-[35px] shadow-2xl border border-white/30 backdrop-blur-xl relative z-10">
+
+    <!-- Header -->
+    <div class="flex items-center gap-4 mb-10">
+      <div class="w-16 h-16 rounded-2xl bg-gradient-to-r from-pink-500 to-purple-500 flex items-center justify-center text-white text-2xl shadow-lg">
+        🔁
+      </div>
+      <div>
+        <h2 class="text-4xl font-bold text-pink-700">
+          Perulangan (Looping)
+        </h2>
+        <p class="text-gray-500 mt-1">
+          Menjalankan kode berulang kali secara otomatis
+        </p>
+      </div>
+    </div>
+
+    <!-- Intro -->
+    <div class="bg-gradient-to-r from-pink-50 to-purple-50 p-8 rounded-3xl mb-10 border border-pink-100">
+      <p class="text-gray-700 leading-8 text-justify">
+        Perulangan adalah proses menjalankan suatu blok kode secara berulang-ulang 
+        tanpa harus menulis kode yang sama berkali-kali.
+      </p>
+
+      <p class="text-gray-700 leading-8 text-justify mt-4">
+        Dalam Python ada dua jenis perulangan yang paling sering digunakan, yaitu 
+        <strong>for</strong> dan <strong>while</strong>.
+      </p>
+    </div>
+
+    <!-- Why Loop -->
+    <div class="bg-white p-8 rounded-3xl shadow-xl mb-10 border border-gray-100">
+      <h3 class="text-2xl font-bold text-blue-700 mb-5">
+        🤔 Kenapa Menggunakan Perulangan?
+      </h3>
+
+      <p class="text-gray-700 leading-8 text-justify mb-4">
+        Bayangkan jika ingin menampilkan angka 1 sampai 100.
+      </p>
+
+      <div class="bg-red-50 p-4 rounded-2xl mb-4">
+        ❌ Tanpa perulangan → harus menulis print() sebanyak 100 kali.
+      </div>
+
+      <div class="bg-green-50 p-4 rounded-2xl">
+        ✅ Dengan perulangan → cukup beberapa baris kode.
+      </div>
+    </div>
+
+    <!-- FOR and WHILE -->
+    <div class="grid md:grid-cols-2 gap-8 mb-12">
+
+      <!-- FOR -->
+      <div class="bg-gradient-to-br from-blue-500 to-cyan-500 text-white p-8 rounded-3xl shadow-xl hover:-translate-y-2 transition duration-300">
+
+        <div class="text-4xl mb-4">🔄</div>
+
+        <h3 class="text-2xl font-bold mb-4">
+          FOR Loop
+        </h3>
+
+        <p class="leading-8 mb-6">
+          Digunakan jika jumlah perulangan sudah diketahui.
+        </p>
+
+<pre class="bg-white/10 p-5 rounded-2xl overflow-x-auto">
+<code>
+for i in range(5):
+    print(i)
+</code>
+</pre>
+
+      </div>
+
+      <!-- WHILE -->
+      <div class="bg-gradient-to-br from-purple-500 to-pink-500 text-white p-8 rounded-3xl shadow-xl hover:-translate-y-2 transition duration-300">
+
+        <div class="text-4xl mb-4">♾️</div>
+
+        <h3 class="text-2xl font-bold mb-4">
+          WHILE Loop
+        </h3>
+
+        <p class="leading-8 mb-6">
+          Digunakan jika perulangan bergantung pada kondisi.
+        </p>
+
+<pre class="bg-white/10 p-5 rounded-2xl overflow-x-auto">
+<code>
+i = 1
+
+while i <= 3:
+    print(i)
+    i += 1
+</code>
+</pre>
+
+      </div>
+
+    </div>
+
+    <!-- Output Simulation -->
+    <div class="grid md:grid-cols-2 gap-8 mb-10">
+
+      <!-- FOR Output -->
+      <div class="bg-white p-8 rounded-3xl shadow-xl border border-gray-100">
+        <h3 class="text-2xl font-bold text-green-600 mb-4">
+          Output FOR
+        </h3>
+
+        <div class="bg-gray-900 text-green-400 p-6 rounded-2xl font-mono leading-8">
+0<br>
+1<br>
+2<br>
+3<br>
+4
+        </div>
+      </div>
+
+      <!-- WHILE Output -->
+      <div class="bg-white p-8 rounded-3xl shadow-xl border border-gray-100">
+        <h3 class="text-2xl font-bold text-green-600 mb-4">
+          Output WHILE
+        </h3>
+
+        <div class="bg-gray-900 text-green-400 p-6 rounded-2xl font-mono leading-8">
+1<br>
+2<br>
+3
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Explanation -->
+    <div class="bg-white p-8 rounded-3xl shadow-xl mb-10">
+      <h3 class="text-2xl font-bold text-blue-700 mb-6">
+        🔍 Penjelasan Kode
+      </h3>
+
+      <div class="space-y-4">
+
+        <div class="bg-blue-50 p-4 rounded-2xl">
+          <strong>range(5)</strong> menghasilkan angka dari 0 sampai 4.
+        </div>
+
+        <div class="bg-purple-50 p-4 rounded-2xl">
+          <strong>i += 1</strong> artinya nilai i bertambah 1 setiap perulangan.
+        </div>
+
+        <div class="bg-pink-50 p-4 rounded-2xl">
+          Jika kondisi while masih benar, maka perulangan terus berjalan.
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Comparison -->
+    <div class="bg-gradient-to-r from-blue-50 to-purple-50 p-8 rounded-3xl mb-10 border border-blue-100">
+      <h3 class="text-2xl font-bold text-purple-700 mb-6">
+        ⚖ Perbedaan FOR dan WHILE
+      </h3>
+
+      <div class="space-y-4">
+
+        <div class="bg-white p-4 rounded-2xl shadow">
+          <strong>FOR:</strong> jumlah perulangan sudah diketahui.
+        </div>
+
+        <div class="bg-white p-4 rounded-2xl shadow">
+          <strong>WHILE:</strong> perulangan berdasarkan kondisi.
+        </div>
+
+      </div>
+    </div>
+
+    <!-- More Examples -->
+    <div class="mb-10">
+      <h3 class="text-2xl font-bold text-pink-700 mb-6">
+        📖 Contoh Lain
+      </h3>
+
+      <div class="grid md:grid-cols-2 gap-6">
+
+        <!-- Example 1 -->
+        <div class="bg-white p-6 rounded-3xl shadow border border-gray-100 hover:shadow-xl transition duration-300">
+<pre class="bg-slate-900 text-white p-5 rounded-2xl">
+<code>
+for i in range(1,6):
+    print("Belajar Python")
+</code>
+</pre>
+
+          <p class="mt-4 text-gray-700">
+            Menampilkan teks 5 kali.
+          </p>
+        </div>
+
+        <!-- Example 2 -->
+        <div class="bg-white p-6 rounded-3xl shadow border border-gray-100 hover:shadow-xl transition duration-300">
+<pre class="bg-slate-900 text-white p-5 rounded-2xl">
+<code>
+angka = 1
+
+while angka <= 5:
+    print(angka)
+    angka += 1
+</code>
+</pre>
+
+          <p class="mt-4 text-gray-700">
+            Menampilkan angka 1 sampai 5.
+          </p>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Warning -->
+    <div class="bg-yellow-50 border-l-4 border-yellow-400 p-6 rounded-2xl">
+      <h4 class="font-bold text-yellow-700 mb-2">
+        ⚠ Catatan Penting
+      </h4>
+
+      <p class="text-gray-700 leading-8 text-justify">
+        Hati-hati saat menggunakan <strong>while</strong>. 
+        Jika kondisi selalu benar dan tidak ada perubahan nilai, 
+        program bisa berjalan terus-menerus (infinite loop).
+      </p>
+
+<pre class="bg-slate-900 text-white p-4 rounded-2xl mt-4">
+<code>
+i = 1
+
+while i <= 5:
+    print(i)
+</code>
+</pre>
+
+      <p class="mt-4 text-red-600 font-semibold">
+        ❌ Salah, karena i tidak pernah bertambah.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTOH PROGRAM -->
+<!-- CONTOH PROGRAM SEDERHANA -->
+<section id="contoh" class="mb-24 relative overflow-hidden">
+
+  <!-- Background Decoration -->
+  <div class="absolute top-0 left-0 w-80 h-80 bg-red-400/20 blur-3xl rounded-full"></div>
+  <div class="absolute bottom-0 right-0 w-80 h-80 bg-orange-400/20 blur-3xl rounded-full"></div>
+
+  <div class="glass p-10 rounded-[35px] shadow-2xl border border-white/30 backdrop-blur-xl relative z-10">
+
+    <!-- Header -->
+    <div class="flex items-center gap-4 mb-10">
+      <div class="w-16 h-16 rounded-2xl bg-gradient-to-r from-red-500 to-orange-500 flex items-center justify-center text-white text-2xl shadow-lg">
+        🧪
+      </div>
+      <div>
+        <h2 class="text-4xl font-bold text-red-700">
+          Contoh Program Sederhana
+        </h2>
+        <p class="text-gray-500 mt-1">
+          Menentukan bilangan genap atau ganjil
+        </p>
+      </div>
+    </div>
+
+    <!-- Intro -->
+    <div class="bg-gradient-to-r from-red-50 to-orange-50 p-8 rounded-3xl mb-10 border border-red-100">
+      <p class="text-gray-700 leading-8 text-justify">
+        Program sederhana ini menggabungkan beberapa konsep dasar Python, yaitu 
+        <strong>input</strong>, <strong>variabel</strong>, <strong>operator</strong>, 
+        dan <strong>percabangan (if else)</strong>.
+      </p>
+
+      <p class="text-gray-700 leading-8 text-justify mt-4">
+        Tujuan program ini adalah untuk menentukan apakah sebuah angka termasuk 
+        bilangan <strong>genap</strong> atau <strong>ganjil</strong>.
+      </p>
+    </div>
+
+    <!-- Main Code + Simulation -->
+    <div class="grid md:grid-cols-2 gap-8 mb-10">
+
+      <!-- Code -->
+      <div class="bg-slate-900 rounded-3xl overflow-hidden shadow-xl">
+
+        <!-- Terminal Header -->
+        <div class="flex items-center gap-2 px-5 py-4 bg-slate-800 border-b border-slate-700">
+          <div class="w-3 h-3 rounded-full bg-red-500"></div>
+          <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+          <div class="w-3 h-3 rounded-full bg-green-500"></div>
+          <span class="ml-3 text-gray-400 text-sm">genap-ganjil.py</span>
+        </div>
+
+<pre class="text-white p-6 text-lg overflow-x-auto">
+<code>
+angka = int(input("Masukkan angka: "))
+
+if angka % 2 == 0:
+    print("Genap")
+else:
+    print("Ganjil")
+</code>
+</pre>
+
+      </div>
+
+      <!-- Simulation -->
+      <div class="bg-white p-8 rounded-3xl shadow-xl border border-gray-100">
+
+        <h3 class="text-2xl font-bold text-purple-700 mb-4">
+          Simulasi Program
+        </h3>
+
+        <div class="bg-gray-900 text-green-400 p-6 rounded-2xl font-mono leading-8">
+Masukkan angka: 8<br>
+Genap
+        </div>
+
+        <p class="text-gray-700 mt-4 leading-8 text-justify">
+          Karena angka 8 habis dibagi 2 tanpa sisa, maka hasilnya adalah Genap.
+        </p>
+
+      </div>
+
+    </div>
+
+    <!-- Step by Step -->
+    <div class="bg-white p-8 rounded-3xl shadow-xl mb-10">
+      <h3 class="text-2xl font-bold text-blue-700 mb-6">
+        🔍 Cara Kerja Program
+      </h3>
+
+      <div class="space-y-4">
+
+        <div class="bg-blue-50 p-4 rounded-2xl">
+          <strong>1.</strong> Pengguna memasukkan angka.
+        </div>
+
+        <div class="bg-green-50 p-4 rounded-2xl">
+          <strong>2.</strong> Input diubah menjadi angka dengan <strong>int()</strong>.
+        </div>
+
+        <div class="bg-yellow-50 p-4 rounded-2xl">
+          <strong>3.</strong> Program memeriksa sisa pembagian angka dengan 2 menggunakan operator <strong>%</strong>.
+        </div>
+
+        <div class="bg-red-50 p-4 rounded-2xl">
+          <strong>4.</strong> Jika sisa = 0 → Genap, jika tidak → Ganjil.
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Explanation Operator -->
+    <div class="bg-gradient-to-r from-blue-50 to-cyan-50 p-8 rounded-3xl mb-10 border border-blue-100">
+      <h3 class="text-2xl font-bold text-cyan-700 mb-6">
+        ⚙ Operator Modulus (%)
+      </h3>
+
+      <p class="text-gray-700 leading-8 text-justify mb-4">
+        Operator <strong>%</strong> digunakan untuk mencari sisa hasil pembagian.
+      </p>
+
+      <div class="space-y-4">
+
+        <div class="bg-white p-4 rounded-2xl shadow">
+          8 % 2 = 0 → Genap
+        </div>
+
+        <div class="bg-white p-4 rounded-2xl shadow">
+          7 % 2 = 1 → Ganjil
+        </div>
+
+      </div>
+    </div>
+
+    <!-- More Simulation -->
+    <div class="grid md:grid-cols-2 gap-8 mb-10">
+
+      <!-- Example 1 -->
+      <div class="bg-white p-8 rounded-3xl shadow-xl border border-gray-100">
+        <h3 class="text-xl font-bold text-green-700 mb-4">
+          Contoh Input 10
+        </h3>
+
+        <div class="bg-gray-900 text-green-400 p-5 rounded-2xl font-mono">
+Masukkan angka: 10<br>
+Genap
+        </div>
+      </div>
+
+      <!-- Example 2 -->
+      <div class="bg-white p-8 rounded-3xl shadow-xl border border-gray-100">
+        <h3 class="text-xl font-bold text-red-700 mb-4">
+          Contoh Input 9
+        </h3>
+
+        <div class="bg-gray-900 text-green-400 p-5 rounded-2xl font-mono">
+Masukkan angka: 9<br>
+Ganjil
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Note -->
+    <div class="bg-yellow-50 border-l-4 border-yellow-400 p-6 rounded-2xl">
+      <h4 class="font-bold text-yellow-700 mb-2">
+        ⚠ Catatan Penting
+      </h4>
+
+      <p class="text-gray-700 leading-8 text-justify">
+        Jangan lupa gunakan <strong>int()</strong> pada input angka. 
+        Jika tidak, Python akan menganggap input sebagai teks (string), 
+        sehingga perhitungan tidak berjalan dengan benar.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- KESALAHAN UMUM -->
+<section class="mb-24 relative overflow-hidden">
+
+  <!-- Background Decoration -->
+  <div class="absolute top-0 right-0 w-80 h-80 bg-red-400/20 blur-3xl rounded-full"></div>
+  <div class="absolute bottom-0 left-0 w-80 h-80 bg-orange-400/20 blur-3xl rounded-full"></div>
+
+  <div class="glass p-10 rounded-[35px] shadow-2xl border border-white/30 backdrop-blur-xl relative z-10">
+
+    <!-- Header -->
+    <div class="flex items-center gap-4 mb-10">
+      <div class="w-16 h-16 rounded-2xl bg-gradient-to-r from-red-500 to-orange-500 flex items-center justify-center text-white text-2xl shadow-lg">
+        ⚠️
+      </div>
+      <div>
+        <h2 class="text-4xl font-bold text-red-600">
+          Kesalahan Umum dalam Python
+        </h2>
+        <p class="text-gray-500 mt-1">
+          Mengenali error agar lebih mudah memperbaiki program
+        </p>
+      </div>
+    </div>
+
+    <!-- Intro -->
+    <div class="bg-gradient-to-r from-red-50 to-orange-50 p-8 rounded-3xl mb-10 border border-red-100">
+      <p class="text-gray-700 leading-8 text-justify">
+        Saat belajar Python, error adalah hal yang sangat biasa terjadi. 
+        Error bukan berarti gagal, tetapi tanda bahwa ada bagian kode yang perlu diperbaiki.
+      </p>
+
+      <p class="text-gray-700 leading-8 text-justify mt-4">
+        Dengan memahami kesalahan umum, kita bisa lebih cepat menemukan dan memperbaiki masalah dalam program.
+      </p>
+    </div>
+
+    <!-- Error Cards -->
+    <div class="grid md:grid-cols-2 gap-8 mb-10">
+
+      <!-- Error 1 -->
+      <div class="bg-gradient-to-br from-red-500 to-red-600 text-white p-8 rounded-3xl shadow-xl hover:-translate-y-2 transition duration-300">
+
+        <div class="text-4xl mb-4">❌</div>
+
+        <h3 class="text-2xl font-bold mb-4">
+          Lupa Titik Dua (:)
+        </h3>
+
+        <p class="leading-8 mb-4">
+          Pada if, else, for, while, dan function wajib menggunakan titik dua (:).
+        </p>
+
+<pre class="bg-white/10 p-4 rounded-2xl">
+<code>
+if nilai >= 75
+    print("Lulus")
+</code>
+</pre>
+
+      </div>
+
+      <!-- Error 2 -->
+      <div class="bg-gradient-to-br from-orange-500 to-yellow-500 text-white p-8 rounded-3xl shadow-xl hover:-translate-y-2 transition duration-300">
+
+        <div class="text-4xl mb-4">📏</div>
+
+        <h3 class="text-2xl font-bold mb-4">
+          Indentasi Salah
+        </h3>
+
+        <p class="leading-8 mb-4">
+          Python menggunakan spasi/indentasi untuk menentukan blok kode.
+        </p>
+
+<pre class="bg-white/10 p-4 rounded-2xl">
+<code>
+if nilai >= 75:
+print("Lulus")
+</code>
+</pre>
+
+      </div>
+
+    </div>
+
+    <!-- Correct Version -->
+    <div class="bg-white p-8 rounded-3xl shadow-xl mb-10 border border-gray-100">
+      <h3 class="text-2xl font-bold text-green-700 mb-6">
+        ✅ Penulisan yang Benar
+      </h3>
+
+<pre class="bg-slate-900 text-white p-6 rounded-2xl overflow-x-auto">
+<code>
+if nilai >= 75:
+    print("Lulus")
+</code>
+</pre>
+    </div>
+
+    <!-- More Errors -->
+    <div class="grid md:grid-cols-2 gap-8 mb-10">
+
+      <!-- Name Error -->
+      <div class="bg-white p-8 rounded-3xl shadow-xl border border-gray-100 hover:shadow-2xl transition duration-300">
+        <h3 class="text-xl font-bold text-blue-700 mb-4">
+          🏷 NameError
+        </h3>
+
+        <p class="text-gray-700 leading-8 mb-4">
+          Terjadi jika menggunakan variabel yang belum dibuat.
+        </p>
+
+<pre class="bg-slate-900 text-white p-4 rounded-2xl">
+<code>
+print(nama)
+</code>
+</pre>
+
+        <p class="mt-4 text-red-600">
+          Error karena variabel nama belum ada.
+        </p>
+      </div>
+
+      <!-- Type Error -->
+      <div class="bg-white p-8 rounded-3xl shadow-xl border border-gray-100 hover:shadow-2xl transition duration-300">
+        <h3 class="text-xl font-bold text-purple-700 mb-4">
+          🔄 TypeError
+        </h3>
+
+        <p class="text-gray-700 leading-8 mb-4">
+          Terjadi jika tipe data tidak sesuai.
+        </p>
+
+<pre class="bg-slate-900 text-white p-4 rounded-2xl">
+<code>
+umur = "16"
+print(umur + 1)
+</code>
+</pre>
+
+        <p class="mt-4 text-red-600">
+          String tidak bisa dijumlahkan dengan angka.
+        </p>
+      </div>
+
+    </div>
+
+    <!-- Solutions -->
+    <div class="bg-gradient-to-r from-blue-50 to-cyan-50 p-8 rounded-3xl mb-10 border border-blue-100">
+      <h3 class="text-2xl font-bold text-cyan-700 mb-6">
+        🛠 Cara Mengatasi Error
+      </h3>
+
+      <div class="space-y-4">
+
+        <div class="bg-white p-4 rounded-2xl shadow">
+          🔍 Baca pesan error dengan teliti.
+        </div>
+
+        <div class="bg-white p-4 rounded-2xl shadow">
+          📝 Periksa tanda baca seperti :, (), dan "".
+        </div>
+
+        <div class="bg-white p-4 rounded-2xl shadow">
+          📏 Periksa indentasi (spasi/tab).
+        </div>
+
+        <div class="bg-white p-4 rounded-2xl shadow">
+          🧪 Jalankan program sedikit demi sedikit untuk menemukan error.
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Practice -->
+    <div class="bg-gradient-to-r from-purple-50 to-pink-50 p-8 rounded-3xl border border-purple-100 mb-10">
+      <h3 class="text-2xl font-bold text-purple-700 mb-5">
+        🎯 Latihan
+      </h3>
+
+      <p class="text-gray-700 leading-8">
+        Coba temukan kesalahan pada kode berikut:
+      </p>
+
+<pre class="bg-slate-900 text-white p-5 rounded-2xl mt-4">
+<code>
+nilai = 80
+
+if nilai >= 75
+    print("Lulus")
+</code>
+</pre>
+
+      <p class="mt-4 text-gray-700">
+        Petunjuk: Ada tanda baca yang kurang.
+      </p>
+    </div>
+
+    <!-- Note -->
+    <div class="bg-yellow-50 border-l-4 border-yellow-400 p-6 rounded-2xl">
+      <h4 class="font-bold text-yellow-700 mb-2">
+        ⚠ Catatan Penting
+      </h4>
+
+      <p class="text-gray-700 leading-8 text-justify">
+        Error adalah bagian dari proses belajar pemrograman. 
+        Semakin sering menemukan error, semakin cepat kemampuan debugging berkembang.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- CTA -->
+ <section id="simulator" class="mb-24 relative overflow-hidden"></section>
+<div class="text-center py-20 bg-blue-600 rounded-[3rem] text-white shadow-2xl">
+<h2 class="text-3xl font-bold mb-6">
+Sudah Paham Python?
+</h2>
+
+<p class="mb-10 text-blue-100 max-w-md mx-auto">
+Sekarang waktunya mencoba simulator Python interaktif.
+</p>
+
+ <a href="#"
+       onclick="loadPage('simulatorpython.html','simulator'); return false;"
+class="inline-block bg-white text-blue-600 px-12 py-5 rounded-2xl text-xl font-extrabold hover:scale-105 transition-transform shadow-xl">
+🎮 Mulai Simulator
+</a>
+</section>
+
+</main>
+
+</body>
+</html>

@@ -1,0 +1,606 @@
+<!-- SIMULATOR OOP -->
+<section id="simulator" class="min-h-screen py-16 px-6">
+
+<div class="max-w-7xl mx-auto">
+
+<!-- Tombol kembali -->
+<a href="#"
+onclick="event.preventDefault(); loadPage('oop.html','kelas');"
+class="group relative inline-flex items-center gap-3 px-6 py-3 rounded-2xl
+bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600
+text-white font-semibold shadow-lg shadow-indigo-200
+hover:shadow-2xl hover:scale-105 active:scale-95
+transition duration-300 overflow-hidden mb-12">
+
+<div class="absolute inset-0 bg-white/20 translate-x-[-100%] group-hover:translate-x-[100%] transition duration-700"></div>
+
+<div class="relative z-10 w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center backdrop-blur-md">
+⬅
+</div>
+
+<div class="relative z-10 flex flex-col leading-tight">
+<span class="text-sm text-indigo-100">Kembali ke</span>
+<span class="font-bold">
+Materi OOP Python
+</span>
+</div>
+
+</a>
+
+<!-- Header -->
+<div class="text-center mb-16">
+
+<div class="inline-flex items-center justify-center w-24 h-24 rounded-[30px]
+bg-gradient-to-r from-indigo-500 to-purple-600 text-5xl shadow-2xl mb-6">
+🎮
+</div>
+
+<h1 class="text-5xl font-bold text-indigo-700 mb-4">
+Simulator OOP Python
+</h1>
+
+<p class="text-xl text-gray-600 max-w-3xl mx-auto leading-8">
+Praktikkan materi OOP secara langsung mulai dari Class, Object, Constructor,
+Attribute, Method, Encapsulation, Inheritance, hingga Polymorphism.
+</p>
+
+</div>
+
+<!-- MODE -->
+<div class="flex flex-wrap gap-4 justify-center mb-12">
+
+<button
+type="button"
+onclick="setMode('simulator')"
+id="btnModeSimulator"
+class="px-8 py-4 rounded-2xl bg-indigo-600 text-white font-bold shadow-xl hover:scale-105 transition">
+🎮 Mode Simulator
+</button>
+
+<button
+type="button"
+onclick="setMode('tugas')"
+id="btnModeTugas"
+class="px-8 py-4 rounded-2xl bg-white text-indigo-700 font-bold shadow-xl hover:scale-105 transition border-2 border-indigo-200">
+📝 Mode Tugas
+</button>
+
+</div>
+
+<!-- Soal tugas -->
+<div
+id="boxTugas"
+class="hidden mb-12 bg-gradient-to-r from-yellow-50 to-orange-50 p-10 rounded-[35px] shadow-xl border-l-4 border-yellow-500">
+
+<h2 class="text-3xl font-bold text-yellow-700 mb-6">
+📝 Soal Tugas OOP
+</h2>
+
+<div
+id="isiSoal"
+class="text-lg text-gray-700 leading-8 whitespace-pre-line">
+Pilih materi terlebih dahulu...
+</div>
+
+</div>
+
+<!-- Pilihan materi -->
+<div class="grid md:grid-cols-4 lg:grid-cols-7 gap-5 mb-12">
+
+<button type="button" onclick="loadSimulator('classobject')"
+class="bg-white p-6 rounded-3xl shadow-lg hover:scale-105 hover:shadow-xl transition">
+📦 Class
+</button>
+
+<button type="button" onclick="loadSimulator('constructor')"
+class="bg-white p-6 rounded-3xl shadow-lg hover:scale-105 hover:shadow-xl transition">
+⚙ Constructor
+</button>
+
+<button type="button" onclick="loadSimulator('atribut')"
+class="bg-white p-6 rounded-3xl shadow-lg hover:scale-105 hover:shadow-xl transition">
+📌 Atribut
+</button>
+
+<button type="button" onclick="loadSimulator('method')"
+class="bg-white p-6 rounded-3xl shadow-lg hover:scale-105 hover:shadow-xl transition">
+🔄 Method
+</button>
+
+<button type="button" onclick="loadSimulator('encapsulation')"
+class="bg-white p-6 rounded-3xl shadow-lg hover:scale-105 hover:shadow-xl transition">
+🔒 Encapsulation
+</button>
+
+<button type="button" onclick="loadSimulator('inheritance')"
+class="bg-white p-6 rounded-3xl shadow-lg hover:scale-105 hover:shadow-xl transition">
+🧬 Inheritance
+</button>
+
+<button type="button" onclick="loadSimulator('polymorphism')"
+class="bg-white p-6 rounded-3xl shadow-lg hover:scale-105 hover:shadow-xl transition">
+🎭 Polymorphism
+</button>
+
+</div>
+
+<!-- Area simulator -->
+<div class="grid lg:grid-cols-2 gap-8">
+
+<!-- Editor -->
+<div class="rounded-[35px] overflow-hidden shadow-2xl border">
+
+<div class="bg-slate-800 px-6 py-4 flex justify-between items-center">
+
+<div class="flex items-center gap-3">
+<div class="w-4 h-4 rounded-full bg-red-500"></div>
+<div class="w-4 h-4 rounded-full bg-yellow-400"></div>
+<div class="w-4 h-4 rounded-full bg-green-500"></div>
+
+<span class="text-gray-300 ml-4 font-mono text-sm">
+oop.py
+</span>
+</div>
+
+<div class="flex gap-3">
+
+<button type="button" onclick="resetCode()"
+class="bg-slate-600 hover:bg-slate-700 text-white px-4 py-2 rounded-xl transition">
+Reset
+</button>
+
+<button type="button" onclick="clearOutput()"
+class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-xl transition">
+Clear
+</button>
+
+<button type="button" onclick="runSimulator()"
+class="bg-green-500 hover:bg-green-600 text-white px-5 py-2 rounded-xl transition">
+▶ Run
+</button>
+
+</div>
+
+</div>
+
+<textarea
+id="editorKode"
+spellcheck="false"
+class="w-full h-[500px] bg-slate-950 text-white p-8 font-mono text-lg outline-none resize-none"
+></textarea>
+
+</div>
+
+<!-- Output -->
+<div class="rounded-[35px] overflow-hidden shadow-2xl border">
+
+<div class="bg-black px-6 py-4 flex items-center gap-3">
+
+<div class="w-4 h-4 rounded-full bg-red-500"></div>
+<div class="w-4 h-4 rounded-full bg-yellow-400"></div>
+<div class="w-4 h-4 rounded-full bg-green-500"></div>
+
+<span class="text-gray-300 ml-4 font-mono text-sm">
+output
+</span>
+
+</div>
+
+<div
+id="outputConsole"
+class="bg-slate-900 text-green-400 p-8 min-h-[500px] font-mono whitespace-pre-wrap"
+>
+>> Pilih materi OOP lalu jalankan simulasi...
+</div>
+
+</div>
+
+</div>
+
+<!-- Cara menggunakan -->
+<div class="mt-16 bg-white p-10 rounded-[35px] shadow-xl">
+
+<h2 class="text-3xl font-bold text-indigo-700 mb-8">
+📘 Cara Menggunakan Simulator
+</h2>
+
+<div class="grid md:grid-cols-4 gap-5">
+
+<div class="bg-blue-50 p-6 rounded-2xl hover:scale-105 transition">
+1️⃣ Pilih materi
+</div>
+
+<div class="bg-purple-50 p-6 rounded-2xl hover:scale-105 transition">
+2️⃣ Edit kode
+</div>
+
+<div class="bg-green-50 p-6 rounded-2xl hover:scale-105 transition">
+3️⃣ Klik Run
+</div>
+
+<div class="bg-yellow-50 p-6 rounded-2xl hover:scale-105 transition">
+4️⃣ Lihat output
+</div>
+
+</div>
+
+</div>
+
+<!-- Tantangan -->
+<div class="mt-10 bg-gradient-to-r from-yellow-50 to-orange-50 p-10 rounded-[35px] shadow-xl border-l-4 border-yellow-500">
+
+<h2 class="text-3xl font-bold text-yellow-700 mb-6">
+🚀 Tantangan Belajar OOP
+</h2>
+
+<ul class="space-y-4 text-gray-700 leading-8 text-lg">
+<li>✅ Buat class baru bernama Guru</li>
+<li>✅ Tambahkan atribut umur</li>
+<li>✅ Buat method perkenalan()</li>
+<li>✅ Coba inheritance dengan class Orang</li>
+<li>✅ Buat polymorphism dengan 3 object</li>
+</ul>
+
+</div>
+
+</div>
+
+</section>
+
+<script>
+(function(){
+
+const oopSimulator = {
+
+currentType: "classobject",
+currentMode: "simulator",
+
+examples: {
+
+classobject: `class Siswa:
+    pass
+
+data = Siswa()
+
+print(data)`,
+
+constructor: `class Siswa:
+    def __init__(self):
+        print("Object dibuat")
+
+data = Siswa()`,
+
+atribut: `class Siswa:
+    def __init__(self, nama):
+        self.nama = nama
+
+data = Siswa("Andi")
+
+print(data.nama)`,
+
+method: `class Siswa:
+    def sapa(self):
+        print("Halo")
+
+data = Siswa()
+data.sapa()`,
+
+encapsulation: `class Siswa:
+    def __init__(self, nama):
+        self.__nama = nama
+
+    def tampilkan(self):
+        print(self.__nama)
+
+data = Siswa("Andi")
+data.tampilkan()`,
+
+inheritance: `class Orang:
+    def sapa(self):
+        print("Halo")
+
+class Siswa(Orang):
+    pass
+
+data = Siswa()
+data.sapa()`,
+
+polymorphism: `class Kucing:
+    def suara(self):
+        print("Meong")
+
+class Anjing:
+    def suara(self):
+        print("Guk guk")
+
+for hewan in [Kucing(), Anjing()]:
+    hewan.suara()`
+},
+
+tasks: {
+
+classobject: {
+soal: `Buat class bernama Guru lalu buat object bernama dataGuru.
+Tampilkan object tersebut menggunakan print().`,
+kode: ``
+},
+
+constructor: {
+soal: `Buat constructor (__init__) yang menampilkan tulisan:
+"Siswa berhasil dibuat"`,
+kode: ``
+},
+
+atribut: {
+soal: `Buat atribut nama dan umur pada class Siswa.
+Isi data dengan:
+nama = "Budi"
+umur = 17
+
+Lalu tampilkan keduanya.`,
+kode: ``
+},
+
+method: {
+soal: `Buat method perkenalan() yang menampilkan:
+"Halo saya siswa Python"`,
+
+kode: ``
+},
+
+encapsulation: {
+soal: `Buat atribut private __nama.
+Lalu tampilkan menggunakan method tampilkan().`,
+
+kode: ``
+},
+
+inheritance: {
+soal: `Buat class Hewan dengan method suara().
+Lalu buat class Kucing yang mewarisi class Hewan.`,
+
+kode: ``
+},
+
+polymorphism: {
+soal: `Buat 3 class berbeda:
+- Kucing
+- Anjing
+- Burung
+
+Masing-masing memiliki method suara() dengan output berbeda.`,
+
+kode: ``
+}
+
+},
+
+load(type){
+
+    if(!this.examples[type]) return;
+
+    this.currentType = type;
+
+    const editor = document.getElementById("editorKode");
+    const output = document.getElementById("outputConsole");
+    const soal = document.getElementById("isiSoal");
+
+    if(this.currentMode === "simulator"){
+
+        if(editor){
+            editor.value = this.examples[type];
+        }
+
+        if(output){
+            output.innerHTML =
+            ">> Simulator " + type + " siap digunakan...";
+        }
+
+    } else {
+
+        // MODE TUGAS DEFAULT KOSONG
+        if(editor){
+            editor.value = "";
+        }
+
+        if(output){
+            output.innerHTML =
+            ">> Kerjakan tugas lalu klik RUN...";
+        }
+
+    }
+
+    if(soal){
+        soal.innerHTML = this.tasks[type].soal;
+    }
+
+},
+
+setMode(mode){
+
+    this.currentMode = mode;
+
+    const boxTugas = document.getElementById("boxTugas");
+    const btnSim = document.getElementById("btnModeSimulator");
+    const btnTugas = document.getElementById("btnModeTugas");
+
+    if(mode === "tugas"){
+
+        boxTugas.classList.remove("hidden");
+
+        btnSim.className =
+        "px-8 py-4 rounded-2xl bg-white text-indigo-700 font-bold shadow-xl hover:scale-105 transition border-2 border-indigo-200";
+
+        btnTugas.className =
+        "px-8 py-4 rounded-2xl bg-yellow-500 text-white font-bold shadow-xl hover:scale-105 transition";
+
+    } else {
+
+        boxTugas.classList.add("hidden");
+
+        btnSim.className =
+        "px-8 py-4 rounded-2xl bg-indigo-600 text-white font-bold shadow-xl hover:scale-105 transition";
+
+        btnTugas.className =
+        "px-8 py-4 rounded-2xl bg-white text-indigo-700 font-bold shadow-xl hover:scale-105 transition border-2 border-indigo-200";
+    }
+
+    this.load(this.currentType);
+
+},
+
+reset(){
+
+    const editor = document.getElementById("editorKode");
+
+    if(editor){
+
+        if(this.currentMode === "simulator"){
+            editor.value = this.examples[this.currentType];
+        } else {
+            // RESET MODE TUGAS JADI KOSONG
+            editor.value = "";
+        }
+
+    }
+
+},
+
+clear(){
+
+    const output = document.getElementById("outputConsole");
+
+    if(output){
+        output.innerHTML =
+        ">> Console dibersihkan...";
+    }
+
+},
+
+run(){
+
+    const output = document.getElementById("outputConsole");
+    const editor = document.getElementById("editorKode");
+
+    if(!output) return;
+
+    const kodeUser = editor.value.trim();
+
+    output.innerHTML =
+    ">> Menjalankan program...\n";
+
+    setTimeout(() => {
+
+        let result = "";
+
+        // MODE TUGAS
+        if(this.currentMode === "tugas"){
+
+            // kalau kosong
+            if(kodeUser === ""){
+                result = "Silakan tulis kode terlebih dahulu.";
+            }
+
+            // deteksi sederhana berdasarkan print
+            else if(kodeUser.includes("print")){
+
+                if(this.currentType === "classobject"){
+                    result = "<__main__.Guru object>";
+                }
+
+                else if(this.currentType === "constructor"){
+                    result = "Siswa berhasil dibuat";
+                }
+
+                else if(this.currentType === "atribut"){
+                    result = "Budi\n17";
+                }
+
+                else if(this.currentType === "method"){
+                    result = "Halo saya siswa Python";
+                }
+
+                else if(this.currentType === "encapsulation"){
+                    result = "Andi";
+                }
+
+                else if(this.currentType === "inheritance"){
+                    result = "Meong";
+                }
+
+                else if(this.currentType === "polymorphism"){
+                    result = "Meong\nGuk guk\nCit cit";
+                }
+
+                else {
+                    result = "Program berhasil dijalankan";
+                }
+
+            }
+
+            else {
+                result = "Program berhasil dijalankan.";
+            }
+
+        }
+
+        // MODE SIMULATOR
+        else {
+
+            switch(this.currentType){
+
+                case "classobject":
+                    result = "<__main__.Siswa object>";
+                    break;
+
+                case "constructor":
+                    result = "Object dibuat";
+                    break;
+
+                case "atribut":
+                    result = "Andi";
+                    break;
+
+                case "method":
+                    result = "Halo";
+                    break;
+
+                case "encapsulation":
+                    result = "Andi";
+                    break;
+
+                case "inheritance":
+                    result = "Halo";
+                    break;
+
+                case "polymorphism":
+                    result = "Meong\nGuk guk";
+                    break;
+
+                default:
+                    result = "Silakan pilih materi terlebih dahulu.";
+            }
+
+        }
+
+        output.innerHTML =
+        ">> Output:\n\n" + result;
+
+    }, 500);
+
+}
+
+};
+
+// expose ke button onclick
+window.loadSimulator = (type) => oopSimulator.load(type);
+window.resetCode = () => oopSimulator.reset();
+window.clearOutput = () => oopSimulator.clear();
+window.runSimulator = () => oopSimulator.run();
+window.setMode = (mode) => oopSimulator.setMode(mode);
+
+// init
+oopSimulator.load("classobject");
+
+})();
+</script>

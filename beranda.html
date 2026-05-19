@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Beranda - KKA SMAN 9 Makassar</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+body{
+    font-family:'Inter',sans-serif;
+    background: linear-gradient(-45deg,#eff6ff,#ffffff,#f5f3ff,#ecfeff);
+    background-size: 400% 400%;
+    animation: gradientBG 12s ease infinite;
+}
+
+/* animated bg */
+@keyframes gradientBG{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+/* fade in */
+.fade-in{
+    animation: fadeIn 1s ease;
+}
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* floating */
+.float{
+    animation: float 4s ease-in-out infinite;
+}
+@keyframes float{
+    0%,100%{
+        transform:translateY(0px);
+    }
+    50%{
+        transform:translateY(-15px);
+    }
+}
+
+/* blob animation */
+.blob{
+    animation: blobMove 8s infinite ease-in-out;
+}
+@keyframes blobMove{
+    0%,100%{
+        transform:translate(0,0) scale(1);
+    }
+    50%{
+        transform:translate(30px,-20px) scale(1.1);
+    }
+}
+
+/* glow hover */
+.glow:hover{
+    box-shadow: 0 20px 50px rgba(59,130,246,0.25);
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- HERO -->
+
+<section class="relative overflow-hidden px-8 py-24 lg:py-32">
+
+<div class="absolute top-0 left-0 w-72 h-72 bg-blue-300 rounded-full blur-3xl opacity-30 blob"></div>
+<div class="absolute bottom-0 right-0 w-96 h-96 bg-purple-300 rounded-full blur-3xl opacity-30 blob"></div>
+
+<div class="max-w-7xl mx-auto grid grid-cols-12 gap-12 relative z-10">
+
+    <div class="col-span-12 lg:col-span-7 flex flex-col justify-center space-y-8 fade-in">
+
+        <div class="inline-flex items-center gap-2 bg-white/70 backdrop-blur-xl px-5 py-2 rounded-full w-fit shadow-lg border border-white/50">
+            <span class="text-sm font-bold uppercase tracking-widest text-blue-700">
+                🚀 Portal Resmi Pembelajaran
+            </span>
+        </div>
+
+        <h1 class="text-5xl lg:text-7xl font-bold leading-tight">
+            Selamat Datang di 
+            <span class="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+                KKA Koding
+            </span>
+            <br>
+            SMAN 9 Makassar 👋
+        </h1>
+
+        <p class="text-lg text-gray-600 max-w-2xl leading-relaxed">
+            Platform pembelajaran 
+            <strong>Koding & Kecerdasan Algoritma (KKA)</strong> 
+            untuk membantu siswa memahami logika, membangun kreativitas,
+            dan mengembangkan skill digital masa depan.
+        </p>
+
+        <div class="flex gap-4 flex-wrap">
+
+          <a href="#"
+onclick="loadPage('kelas.html','kelas'); return false;"
+class="bg-gradient-to-r from-blue-600 to-indigo-600 text-white px-7 py-4 rounded-2xl font-bold shadow-xl hover:scale-105 transition duration-300">
+    Mulai Belajar →
+</a>
+
+
+        </div>
+
+        <div class="flex gap-8 pt-4 flex-wrap">
+
+            <div>
+                <h3 class="text-3xl font-bold text-blue-600">20+</h3>
+                <p class="text-gray-500">Materi</p>
+            </div>
+
+            <div>
+                <h3 class="text-3xl font-bold text-purple-600">10+</h3>
+                <p class="text-gray-500">Project</p>
+            </div>
+
+            <div>
+                <h3 class="text-3xl font-bold text-cyan-600">100%</h3>
+                <p class="text-gray-500">Praktik</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-span-12 lg:col-span-5 flex justify-center items-center float">
+
+        <div class="relative group">
+
+            <div class="absolute inset-0 bg-gradient-to-r from-blue-500 to-purple-500 rounded-3xl blur-xl opacity-30 group-hover:opacity-50 transition duration-500"></div>
+
+            <img 
+                src="https://images.unsplash.com/photo-1518770660439-4636190af475"
+                class="relative rounded-3xl shadow-2xl hover:scale-105 transition duration-500 border border-white/40"
+            >
+
+        </div>
+
+    </div>
+
+</div>
+```
+
+</section>
+
+<!-- SECTION MATERI -->
+
+<section class="relative py-24 px-8">
+
+```
+<div class="max-w-7xl mx-auto text-center mb-16 fade-in">
+
+    <span class="px-4 py-2 bg-white/70 backdrop-blur-xl rounded-full shadow-md text-blue-600 font-semibold">
+        📚 Materi Pembelajaran
+    </span>
+
+    <h2 class="text-4xl lg:text-5xl font-bold mt-6 mb-4">
+        Apa yang Akan Dipelajari?
+    </h2>
+
+    <p class="text-gray-500 text-lg">
+        Materi disusun bertahap dari dasar hingga lanjutan
+    </p>
+
+</div>
+
+<div class="max-w-7xl mx-auto grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+
+    <div class="glow bg-white/70 backdrop-blur-xl p-7 rounded-3xl shadow-lg hover:-translate-y-3 transition duration-300 group border border-white/50">
+        <div class="text-4xl mb-4">💡</div>
+        <h3 class="font-bold text-xl mb-3 group-hover:text-blue-600 transition">
+            Dasar Pemrograman
+        </h3>
+        <p class="text-gray-600 leading-relaxed">
+            Logika, algoritma, struktur data, dan dasar berpikir komputasional.
+        </p>
+    </div>
+
+    <div class="glow bg-white/70 backdrop-blur-xl p-7 rounded-3xl shadow-lg hover:-translate-y-3 transition duration-300 group border border-white/50">
+        <div class="text-4xl mb-4">🌐</div>
+        <h3 class="font-bold text-xl mb-3 group-hover:text-blue-600 transition">
+            Web Development
+        </h3>
+        <p class="text-gray-600 leading-relaxed">
+            HTML, CSS, JavaScript, responsive design, hingga website modern.
+        </p>
+    </div>
+
+    <div class="glow bg-white/70 backdrop-blur-xl p-7 rounded-3xl shadow-lg hover:-translate-y-3 transition duration-300 group border border-white/50">
+        <div class="text-4xl mb-4">🐍</div>
+        <h3 class="font-bold text-xl mb-3 group-hover:text-blue-600 transition">
+            Python & Data
+        </h3>
+        <p class="text-gray-600 leading-relaxed">
+            Belajar Python untuk pengolahan data dan analisis sederhana.
+        </p>
+    </div>
+
+    <div class="glow bg-white/70 backdrop-blur-xl p-7 rounded-3xl shadow-lg hover:-translate-y-3 transition duration-300 group border border-white/50">
+        <div class="text-4xl mb-4">🤖</div>
+        <h3 class="font-bold text-xl mb-3 group-hover:text-blue-600 transition">
+            AI & Machine Learning
+        </h3>
+        <p class="text-gray-600 leading-relaxed">
+            Mengenal kecerdasan buatan dan teknologi masa depan.
+        </p>
+    </div>
+
+</div>
+```
+
+</section>
+
+</body>
+</html>

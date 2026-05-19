@@ -1,0 +1,247 @@
+<!-- SECTION KELAS XII -->
+<section id="kelas-xii" class="relative min-h-screen overflow-hidden py-16 px-6">
+
+    <style>
+        html{
+            scroll-behavior:smooth;
+        }
+
+        body{
+            overflow-x:hidden;
+        }
+
+        /* Smooth render */
+        #kelas-xii{
+            animation:fadePage .35s ease;
+        }
+
+        @keyframes fadePage{
+            from{
+                opacity:0;
+                transform:translateY(10px);
+            }
+            to{
+                opacity:1;
+                transform:translateY(0);
+            }
+        }
+    </style>
+
+    <!-- Background -->
+    <div class="absolute inset-0 bg-gradient-to-br from-blue-50 via-indigo-50 to-cyan-50"></div>
+
+    <!-- Blur Decoration -->
+    <div class="absolute top-20 left-10 w-72 h-72 bg-blue-300 rounded-full blur-3xl opacity-20 animate-pulse"></div>
+    <div class="absolute bottom-20 right-10 w-72 h-72 bg-cyan-300 rounded-full blur-3xl opacity-20 animate-pulse"></div>
+
+    <div class="relative max-w-7xl mx-auto">
+
+        <!-- 🔙 BACK BUTTON -->
+        <nav class="mb-10 flex justify-start">
+            <a href="#"
+               onclick="event.preventDefault(); loadPage('kelas.html','kelas');"
+               class="group relative inline-flex items-center gap-3 px-6 py-3 rounded-2xl
+               bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600
+               text-white font-semibold shadow-lg shadow-blue-200
+               hover:shadow-2xl hover:scale-105 active:scale-95
+               transition duration-300 overflow-hidden">
+
+                <!-- Glow -->
+                <div class="absolute inset-0 bg-white/20 translate-x-[-100%]
+                            group-hover:translate-x-[100%] transition duration-700">
+                </div>
+
+                <!-- Icon -->
+                <div class="relative z-10 w-10 h-10 rounded-xl bg-white/20
+                            flex items-center justify-center backdrop-blur-md">
+                    ⬅
+                </div>
+
+                <!-- Text -->
+                <div class="relative z-10 flex flex-col leading-tight">
+                    <span class="text-sm text-blue-100">Kembali ke</span>
+                    <span class="font-bold">Halaman Kelas</span>
+                </div>
+            </a>
+        </nav>
+
+        <!-- HEADER -->
+        <div class="mb-14">
+
+            <span class="inline-block px-4 py-2 bg-blue-100 text-blue-600 rounded-full font-semibold shadow-md mb-4">
+                📘 Materi Pembelajaran
+            </span>
+
+            <h2 class="text-5xl font-bold bg-gradient-to-r from-blue-600 to-cyan-600 bg-clip-text text-transparent mb-4">
+                Kelas XII
+            </h2>
+
+            <p class="text-gray-600 text-lg max-w-2xl leading-relaxed">
+                Materi kelas XII berfokus pada backend, database, AI,
+                cloud computing, serta pengembangan proyek akhir berbasis industri.
+            </p>
+
+        </div>
+
+        <!-- GRID -->
+        <div class="grid md:grid-cols-2 gap-10">
+
+            <!-- Semester 3 -->
+            <div class="bg-white/70 backdrop-blur-xl p-8 rounded-3xl shadow-xl 
+                        hover:shadow-2xl transition duration-500 
+                        hover:-translate-y-2 border border-white/50">
+
+                <div class="flex items-center justify-between mb-6">
+
+                    <h3 class="font-bold text-2xl text-blue-600">
+                        Semester 3
+                    </h3>
+
+                    <span class="bg-blue-100 text-blue-600 px-4 py-1 rounded-full text-sm font-semibold">
+                        5 Materi
+                    </span>
+
+                </div>
+
+                <ul class="space-y-4 text-gray-700">
+
+                    <li>
+                        <a href="#"
+                           onclick="loadPage('database.html','kelas'); return false;"
+                           class="flex items-center gap-3 p-4 rounded-2xl 
+                           hover:bg-blue-50 hover:translate-x-2 
+                           transition duration-300">
+
+                            🗄️ Database & SQL
+
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#"
+                           onclick="loadPage('python-backend.html','kelas'); return false;"
+                           class="flex items-center gap-3 p-4 rounded-2xl 
+                           hover:bg-blue-50 hover:translate-x-2 
+                           transition duration-300">
+
+                            🐍 Python Web Backend
+
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#"
+                           onclick="loadPage('js-lanjut.html','kelas'); return false;"
+                           class="flex items-center gap-3 p-4 rounded-2xl 
+                           hover:bg-blue-50 hover:translate-x-2 
+                           transition duration-300">
+
+                            ⚡ JavaScript Lanjut & Fetch API
+
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#"
+                           onclick="loadPage('keamanan.html','kelas'); return false;"
+                           class="flex items-center gap-3 p-4 rounded-2xl 
+                           hover:bg-blue-50 hover:translate-x-2 
+                           transition duration-300">
+
+                            🔐 Keamanan & Etika Digital
+
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#"
+                           onclick="loadPage('struktur-data.html','kelas'); return false;"
+                           class="flex items-center gap-3 p-4 rounded-2xl 
+                           hover:bg-blue-50 hover:translate-x-2 
+                           transition duration-300">
+
+                            🧠 Struktur Data & Algoritma
+
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+            <!-- Semester 4 -->
+            <div class="bg-white/70 backdrop-blur-xl p-8 rounded-3xl shadow-xl 
+                        hover:shadow-2xl transition duration-500 
+                        hover:-translate-y-2 border border-white/50">
+
+                <div class="flex items-center justify-between mb-6">
+
+                    <h3 class="font-bold text-2xl text-purple-600">
+                        Semester 4
+                    </h3>
+
+                    <span class="bg-purple-100 text-purple-600 px-4 py-1 rounded-full text-sm font-semibold">
+                        4 Materi
+                    </span>
+
+                </div>
+
+                <ul class="space-y-4 text-gray-700">
+
+                    <li>
+                        <a href="#"
+                           onclick="loadPage('ai.html','kelas'); return false;"
+                           class="flex items-center gap-3 p-4 rounded-2xl 
+                           hover:bg-purple-50 hover:translate-x-2 
+                           transition duration-300">
+
+                            🤖 Pengantar AI & Machine Learning
+
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#"
+                           onclick="loadPage('deployment.html','kelas'); return false;"
+                           class="flex items-center gap-3 p-4 rounded-2xl 
+                           hover:bg-purple-50 hover:translate-x-2 
+                           transition duration-300">
+
+                            ☁️ Deployment & Cloud Dasar
+
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#"
+                           onclick="loadPage('testing.html','kelas'); return false;"
+                           class="flex items-center gap-3 p-4 rounded-2xl 
+                           hover:bg-purple-50 hover:translate-x-2 
+                           transition duration-300">
+
+                            🧪 Pengujian & Debugging
+
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#"
+                           onclick="loadPage('proyek.html','kelas'); return false;"
+                           class="flex items-center gap-3 p-4 rounded-2xl 
+                           hover:bg-purple-50 hover:translate-x-2 
+                           transition duration-300">
+
+                            🎓 Proyek Akhir XII (Capstone)
+
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>

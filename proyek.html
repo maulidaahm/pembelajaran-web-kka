@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Proyek Akhir XII</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap');
+
+    @keyframes blob {
+      0% { transform: translate(0px, 0px) scale(1); }
+      33% { transform: translate(30px, -50px) scale(1.1); }
+      66% { transform: translate(-20px, 20px) scale(0.9); }
+      100% { transform: translate(0px, 0px) scale(1); }
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #f0f4f8;
+      color: #1e293b;
+      background-image:
+        radial-gradient(at 0% 0%, rgba(37,99,235,0.1) 0px, transparent 50%),
+        radial-gradient(at 100% 0%, rgba(124,58,237,0.1) 0px, transparent 50%);
+    }
+
+    .glass {
+      background: rgba(255,255,255,0.7);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.5);
+    }
+
+    .hero-gradient {
+      background: linear-gradient(135deg,#2563eb 0%,#7c3aed 100%);
+    }
+
+    .section-card:hover {
+      transform: translateY(-5px);
+      transition: .3s;
+    }
+
+    pre {
+      overflow-x: auto;
+    }
+  </style>
+</head>
+<body class="leading-relaxed">
+
+<!-- SIDEBAR NAVIGATION -->
+<nav class="fixed left-4 top-1/2 -translate-y-1/2 z-40 hidden lg:flex flex-col gap-3">
+
+    <!-- Tombol Kembali -->
+    <a href="#"
+    onclick="event.preventDefault(); loadPage('kelas_xii.html','kelas');"
+    class="group relative inline-flex items-center gap-3 px-4 py-3 rounded-2xl
+    bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600
+    text-white font-semibold shadow-lg hover:scale-105
+    transition duration-300 overflow-hidden mb-2">
+    
+    <div class="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center">
+    <i class="fa-solid fa-arrow-left"></i>
+    </div>
+    
+    <div class="leading-tight">
+    <span class="text-xs text-blue-100 block">Kembali ke</span>
+    <span class="font-bold text-sm">Kelas XII</span>
+    </div>
+    
+    </a>
+    
+    <a href="#desk"
+    class="glass px-4 py-3 rounded-xl text-sm font-semibold hover:scale-105 transition">
+    Deskripsi
+    </a>
+    
+    <a href="#fitur"
+    class="glass px-4 py-3 rounded-xl text-sm font-semibold hover:scale-105 transition">
+    Fitur
+    </a>
+    
+    <a href="#materi"
+    class="glass px-4 py-3 rounded-xl text-sm font-semibold hover:scale-105 transition">
+    Materi
+    </a>
+    
+    <a href="#output"
+    class="glass px-4 py-3 rounded-xl text-sm font-semibold hover:scale-105 transition">
+    Output
+    </a>
+    
+    <a href="#nilai"
+    class="glass px-4 py-3 rounded-xl text-sm font-semibold hover:scale-105 transition">
+    Penilaian
+    </a>
+    
+    
+    </nav>
+<header class="hero-gradient text-white py-24 px-6 text-center relative overflow-hidden">
+  <div class="relative z-10">
+    <h1 class="text-5xl md:text-7xl font-extrabold mb-4">Sistem Berbasis Web dengan AI</h1>
+    <p class="text-xl md:text-2xl text-blue-100 font-medium">Proyek Akhir Kelas XII</p>
+  </div>
+</header>
+
+<main class="max-w-7xl mx-auto pl-28 pr-6 py-12">
+
+    <section id="desk" class="mb-28 relative overflow-hidden">
+
+        <!-- BACKGROUND -->
+        
+        <div class="absolute inset-0 -z-10">
+        
+        <div class="absolute top-0 left-0 w-96 h-96 bg-blue-400/20 blur-[140px] rounded-full animate-pulse"></div>
+        
+        <div class="absolute bottom-0 right-0 w-96 h-96 bg-purple-400/20 blur-[140px] rounded-full animate-pulse"></div>
+        
+        </div>
+        
+        
+        
+        <!-- HERO -->
+        
+        <div class="glass rounded-[3rem] p-12 shadow-2xl overflow-hidden relative mb-16">
+        
+        <div class="absolute right-0 top-0 text-[180px] opacity-5 font-black">
+        XII
+        </div>
+        
+        <div class="flex flex-col lg:flex-row items-center gap-10">
+
+        <div class="flex-1">
+        
+        <div class="inline-flex px-5 py-2 rounded-full bg-gradient-to-r from-blue-600 to-purple-600 text-white mb-6">
+        Proyek Semester
+        </div>
+        
+        <h1 class="text-5xl font-extrabold mb-6 bg-gradient-to-r from-blue-600 via-cyan-500 to-purple-600 bg-clip-text text-transparent">
+        🚀  Deskripsi
+        </h1>
+        
+        <p class="text-2xl font-semibold text-gray-700 mb-4">
+        Sistem Berbasis Web dengan AI
+        </p>
+        
+        <p class="leading-8 text-gray-600 text-justify">
+        
+        Buat aplikasi berbasis web dengan tema bebas yang bermanfaat
+        dan menyelesaikan masalah nyata.
+        
+        Proyek wajib dikerjakan kelompok
+        (3–5 orang)
+        dan menggabungkan seluruh materi semester 3–4.
+        
+        </p>
+        
+        </div>
+        
+        
+        <div class="flex-1">
+        
+        <img
+        src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?q=80&w=1200"
+        class="rounded-[2rem] shadow-xl">
+        
+        </div>
+        
+        </div>
+        
+        </div>
+        
+        
+        
+        
+        <!-- FITUR -->
+        <section id="fitur" class="mb-28 relative overflow-hidden"></section>
+        <div class="mb-20">
+        
+        <div class="text-center mb-12">
+        
+        <h2 class="text-4xl font-bold text-blue-600">
+        ⚙ Fitur Wajib
+        </h2>
+        
+        </div>
+        
+        <div class="grid lg:grid-cols-3 md:grid-cols-2 gap-6">
+        
+        
+        <div class="glass p-6 rounded-3xl shadow-xl">
+        <i class="fa-solid fa-user-lock text-4xl text-blue-600 mb-5"></i>
+        <h3 class="font-bold text-xl">Login System</h3>
+        <p>Login, Register, Logout</p>
+        </div>
+        
+        
+        <div class="glass p-6 rounded-3xl shadow-xl">
+        <i class="fa-solid fa-database text-4xl text-green-600 mb-5"></i>
+        <h3 class="font-bold text-xl">CRUD</h3>
+        <p>Tambah, lihat, edit, hapus data</p>
+        </div>
+        
+        
+        <div class="glass p-6 rounded-3xl shadow-xl">
+        <i class="fa-solid fa-chart-line text-4xl text-purple-600 mb-5"></i>
+        <h3 class="font-bold text-xl">Dashboard</h3>
+        <p>Ringkasan & statistik</p>
+        </div>
+        
+        
+        <div class="glass p-6 rounded-3xl shadow-xl">
+        <i class="fa-solid fa-magnifying-glass text-4xl text-red-600 mb-5"></i>
+        <h3 class="font-bold text-xl">Search & Sort</h3>
+        </div>
+        
+        
+        <div class="glass p-6 rounded-3xl shadow-xl">
+        <i class="fa-solid fa-plug text-4xl text-cyan-600 mb-5"></i>
+        <h3 class="font-bold text-xl">
+        API + Fetch API
+        </h3>
+        </div>
+        
+        
+        <div class="glass p-6 rounded-3xl shadow-xl">
+        <i class="fa-solid fa-robot text-4xl text-pink-600 mb-5"></i>
+        <h3 class="font-bold text-xl">
+        Fitur AI
+        </h3>
+        <p>Chatbot / Prediksi / Analisis</p>
+        </div>
+        
+        </div>
+        
+        </div>
+        
+        
+        
+        
+        <!-- MATERI -->
+        <section id="materi" class="mb-28 relative overflow-hidden"></section>
+        <div class="mb-20">
+        
+        <div class="text-center mb-12">
+        
+        <h2 class="text-4xl font-bold text-purple-600">
+        📚 Materi yang Harus Digunakan
+        </h2>
+        
+        </div>
+        
+        <div class="grid lg:grid-cols-4 md:grid-cols-2 gap-6">
+        
+        <div class="bg-gradient-to-br from-blue-500 to-cyan-500 text-white p-6 rounded-3xl">
+        <i class="fa-solid fa-database text-4xl mb-5"></i>
+        <h3 class="font-bold text-xl">Database SQL</h3>
+        </div>
+        
+        <div class="bg-gradient-to-br from-green-500 to-emerald-500 text-white p-6 rounded-3xl">
+        <i class="fa-brands fa-python text-4xl mb-5"></i>
+        <h3 class="font-bold text-xl">Python Backend</h3>
+        <p>Flask / FastAPI</p>
+        </div>
+        
+        <div class="bg-gradient-to-br from-yellow-500 to-orange-500 text-white p-6 rounded-3xl">
+        <i class="fa-brands fa-js text-4xl mb-5"></i>
+        <h3 class="font-bold text-xl">
+        Fetch API
+        </h3>
+        </div>
+        
+        <div class="bg-gradient-to-br from-pink-500 to-purple-600 text-white p-6 rounded-3xl">
+        <i class="fa-solid fa-robot text-4xl mb-5"></i>
+        <h3 class="font-bold text-xl">
+        Machine Learning
+        </h3>
+        </div>
+        
+        </div>
+        
+        </div>
+        
+        
+        
+        
+        <!-- OUTPUT -->
+        <section id="output" class="mb-28 relative overflow-hidden"></section>
+        <div class="glass p-10 rounded-[3rem] shadow-xl mb-16">
+        
+        <h2 class="text-4xl font-bold text-green-600 mb-8">
+        📦 Output Pengumpulan
+        </h2>
+        
+        <div class="grid md:grid-cols-2 gap-8">
+        
+        <ul class="space-y-4">
+        
+        <li>🔗 Link aplikasi</li>
+        
+        <li>💻 Source code</li>
+        
+        </ul>
+        
+        
+        <ul class="space-y-4">
+        
+        <li>📝 Dokumentasi (ERD, flowchart, screenshot)</li>
+        
+        <li>🎤 Presentasi 5–10 menit</li>
+        
+        </ul>
+        
+        </div>
+        
+        </div>
+        
+        
+        
+        
+        <!-- PENILAIAN -->
+        <section id="nilai" class="mb-28 relative overflow-hidden"></section>
+        <div class="glass p-10 rounded-[3rem] shadow-xl">
+        
+        <h2 class="text-4xl font-bold text-red-600 mb-10 text-center">
+        📊 Penilaian
+        </h2>
+        
+        
+        <div class="space-y-8">
+        
+        <div>
+        <div class="flex justify-between mb-2">
+        <span>Fungsi Program</span>
+        <span>30%</span>
+        </div>
+        
+        <div class="h-5 bg-gray-200 rounded-full overflow-hidden">
+        <div class="w-[30%] h-full bg-blue-600"></div>
+        </div>
+        </div>
+        
+        
+        
+        <div>
+        <div class="flex justify-between mb-2">
+        <span>Kesesuaian Materi</span>
+        <span>25%</span>
+        </div>
+        
+        <div class="h-5 bg-gray-200 rounded-full overflow-hidden">
+        <div class="w-[25%] h-full bg-green-600"></div>
+        </div>
+        </div>
+        
+        
+        
+        <div>
+        <div class="flex justify-between mb-2">
+        <span>AI</span>
+        <span>15%</span>
+        </div>
+        
+        <div class="h-5 bg-gray-200 rounded-full overflow-hidden">
+        <div class="w-[15%] h-full bg-purple-600"></div>
+        </div>
+        </div>
+        
+        
+        
+        <div>
+        <div class="flex justify-between mb-2">
+        <span>UI/UX</span>
+        <span>15%</span>
+        </div>
+        
+        <div class="h-5 bg-gray-200 rounded-full overflow-hidden">
+        <div class="w-[15%] h-full bg-pink-600"></div>
+        </div>
+        </div>
+        
+        
+        <div>
+        <div class="flex justify-between mb-2">
+        <span>Deployment</span>
+        <span>10%</span>
+        </div>
+        
+        <div class="h-5 bg-gray-200 rounded-full overflow-hidden">
+        <div class="w-[10%] h-full bg-cyan-600"></div>
+        </div>
+        </div>
+        
+        
+        <div>
+        <div class="flex justify-between mb-2">
+        <span>Presentasi</span>
+        <span>5%</span>
+        </div>
+        
+        <div class="h-5 bg-gray-200 rounded-full overflow-hidden">
+        <div class="w-[5%] h-full bg-red-600"></div>
+        </div>
+        </div>
+        
+        
+        </div>
+        
+        </div>
+        
+        </section>
+</main>
+
+</body>
+</html>

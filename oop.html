@@ -1,0 +1,2371 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Materi OOP Python</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap');
+
+body{
+font-family:'Plus Jakarta Sans',sans-serif;
+background:#f8fafc;
+background-image:
+radial-gradient(at 0% 0%, rgba(59,130,246,.15) 0px, transparent 50%),
+radial-gradient(at 100% 0%, rgba(168,85,247,.15) 0px, transparent 50%);
+}
+
+.glass{
+background:rgba(255,255,255,.7);
+backdrop-filter:blur(12px);
+border:1px solid rgba(255,255,255,.5);
+}
+
+.hero-gradient{
+background:linear-gradient(135deg,#2563eb 0%,#7c3aed 100%);
+}
+
+pre{
+overflow-x:auto;
+}
+</style>
+</head>
+
+<body class="leading-relaxed text-slate-800">
+
+<!-- SIDEBAR -->
+<nav class="fixed left-6 top-24 w-64 h-[calc(100vh-120px)] 
+overflow-y-auto z-40 hidden lg:flex flex-col gap-3 pr-2">
+
+<a href="#"
+onclick="event.preventDefault(); loadPage('kelas_xi.html','kelas');"
+class="group relative inline-flex items-center gap-3 px-6 py-3 rounded-2xl
+bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600
+text-white font-semibold shadow-lg hover:scale-105 transition duration-300 overflow-hidden mb-2">
+
+<div class="absolute inset-0 bg-white/20 translate-x-[-100%] group-hover:translate-x-[100%] transition duration-700"></div>
+
+<div class="relative z-10 w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center">
+⬅
+</div>
+
+<div class="relative z-10 flex flex-col leading-tight">
+<span class="text-sm text-blue-100">Kembali ke</span>
+<span class="font-bold">Kelas XI</span>
+</div>
+
+</a>
+
+<a href="#oop" class="glass px-5 py-3 rounded-2xl font-semibold">🧠 OOP</a>
+<a href="#classobject" class="glass px-5 py-3 rounded-2xl font-semibold">📦 Class & Object</a>
+<a href="#constructor" class="glass px-5 py-3 rounded-2xl font-semibold">⚙ Constructor</a>
+<a href="#atribut" class="glass px-5 py-3 rounded-2xl font-semibold">📌 Atribut</a>
+<a href="#method" class="glass px-5 py-3 rounded-2xl font-semibold">🔄 Method</a>
+<a href="#encapsulation" class="glass px-5 py-3 rounded-2xl font-semibold">🔒 Encapsulation</a>
+<a href="#inheritance" class="glass px-5 py-3 rounded-2xl font-semibold">🧬 Inheritance</a>
+<a href="#polymorphism" class="glass px-5 py-3 rounded-2xl font-semibold">🎭 Polymorphism</a>
+
+<a href="#"
+onclick="event.preventDefault(); loadPage('simulatoroop.html','simulator');"
+class="bg-blue-600 text-white px-5 py-3 rounded-2xl font-bold shadow-lg">
+🎮 Simulator
+</a>
+
+</nav>
+
+<!-- HERO -->
+<header class="hero-gradient text-white py-24 px-6 text-center relative overflow-hidden">
+<div class="relative z-10">
+
+<h1 class="text-5xl md:text-7xl font-extrabold mb-4">
+🧱 OOP Python
+</h1>
+
+<p class="text-xl md:text-2xl text-blue-100 font-medium">
+Materi Informatika Kelas XI
+</p>
+
+</div>
+</header>
+<main class="max-w-6xl mx-auto px-6 py-12 lg:ml-80">
+<!-- TUJUAN -->
+<section class="mb-16">
+<div class="glass p-10 rounded-[2.5rem] border-l-[12px] border-blue-500">
+
+<h2 class="text-3xl font-bold mb-6 text-blue-600">
+🎯 Tujuan Pembelajaran
+</h2>
+
+<ul class="space-y-3 text-lg text-gray-700">
+<li>✅ Memahami konsep dasar OOP</li>
+<li>✅ Membuat class dan object</li>
+<li>✅ Menggunakan atribut dan method</li>
+<li>✅ Memahami constructor</li>
+<li>✅ Memahami inheritance</li>
+<li>✅ Memahami polymorphism</li>
+</ul>
+
+</div>
+</section>
+
+<!-- OOP -->
+<!-- SECTION OOP -->
+<section id="oop" class="mb-24 scroll-mt-24">
+<div class="glass p-10 rounded-[35px] shadow-2xl border border-white/40 relative overflow-hidden">
+
+<!-- decorative blur -->
+<div class="absolute -top-20 -right-20 w-72 h-72 bg-purple-300 opacity-20 rounded-full blur-3xl"></div>
+<div class="absolute -bottom-20 -left-20 w-72 h-72 bg-blue-300 opacity-20 rounded-full blur-3xl"></div>
+
+<!-- Header -->
+<div class="relative flex items-center gap-5 mb-10">
+
+<div class="w-20 h-20 rounded-[25px] bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 flex items-center justify-center text-4xl shadow-xl animate-pulse">
+🧠
+</div>
+
+<div>
+<h2 class="text-4xl font-bold bg-gradient-to-r from-indigo-700 to-purple-700 bg-clip-text text-transparent">
+Apa itu OOP?
+</h2>
+
+<p class="text-gray-500 mt-2 text-lg">
+Object Oriented Programming (Pemrograman Berorientasi Objek)
+</p>
+</div>
+
+</div>
+
+<!-- Intro -->
+<div class="relative space-y-5">
+
+<p class="text-lg text-gray-700 leading-9 text-justify">
+<b>Object Oriented Programming (OOP)</b> adalah paradigma pemrograman 
+yang berfokus pada <span class="font-semibold text-indigo-600">object</span>.
+Dalam OOP, program dibangun menggunakan object yang saling berinteraksi.
+Object tersebut merepresentasikan sesuatu di dunia nyata, seperti 
+mobil, siswa, buku, atau akun bank.
+</p>
+
+<p class="text-lg text-gray-700 leading-9 text-justify">
+Setiap object memiliki:
+</p>
+
+</div>
+
+<!-- Main Cards -->
+<div class="grid md:grid-cols-2 gap-8 mt-10">
+
+<!-- Attribute -->
+<div class="group bg-gradient-to-br from-blue-50 to-blue-100 p-8 rounded-3xl hover:scale-105 transition duration-500 shadow-lg">
+
+<div class="flex items-center gap-4 mb-5">
+<div class="w-14 h-14 rounded-2xl bg-blue-500 text-white flex items-center justify-center text-2xl">
+📦
+</div>
+
+<h3 class="font-bold text-2xl text-blue-700">
+Attribute
+</h3>
+</div>
+
+<p class="text-gray-700 leading-8">
+Attribute adalah data atau informasi yang dimiliki oleh object.
+Attribute menggambarkan karakteristik object.
+</p>
+
+<div class="mt-5 bg-white p-4 rounded-2xl border border-blue-100">
+<p class="font-semibold text-blue-700 mb-2">Contoh:</p>
+<ul class="space-y-2 text-gray-700">
+<li>• nama</li>
+<li>• umur</li>
+<li>• warna</li>
+<li>• harga</li>
+</ul>
+</div>
+
+</div>
+
+<!-- Method -->
+<div class="group bg-gradient-to-br from-purple-50 to-pink-100 p-8 rounded-3xl hover:scale-105 transition duration-500 shadow-lg">
+
+<div class="flex items-center gap-4 mb-5">
+<div class="w-14 h-14 rounded-2xl bg-purple-500 text-white flex items-center justify-center text-2xl">
+⚙
+</div>
+
+<h3 class="font-bold text-2xl text-purple-700">
+Method
+</h3>
+</div>
+
+<p class="text-gray-700 leading-8">
+Method adalah perilaku atau aksi yang dapat dilakukan oleh object.
+Method berisi fungsi yang bekerja pada object tersebut.
+</p>
+
+<div class="mt-5 bg-white p-4 rounded-2xl border border-purple-100">
+<p class="font-semibold text-purple-700 mb-2">Contoh:</p>
+<ul class="space-y-2 text-gray-700">
+<li>• berjalan()</li>
+<li>• makan()</li>
+<li>• belajar()</li>
+<li>• menyalakan()</li>
+</ul>
+</div>
+
+</div>
+
+</div>
+
+<!-- Konsep Inti -->
+<div class="mt-14">
+
+<h3 class="text-3xl font-bold text-indigo-700 mb-8">
+✨ Konsep Inti OOP
+</h3>
+
+<div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+
+<div class="bg-white p-6 rounded-3xl shadow-lg hover:-translate-y-2 transition">
+<div class="text-4xl mb-4">🏗</div>
+<h4 class="font-bold text-xl mb-3 text-indigo-700">Class</h4>
+<p class="text-gray-600">
+Blueprint atau cetakan untuk membuat object.
+</p>
+</div>
+
+<div class="bg-white p-6 rounded-3xl shadow-lg hover:-translate-y-2 transition">
+<div class="text-4xl mb-4">📱</div>
+<h4 class="font-bold text-xl mb-3 text-indigo-700">Object</h4>
+<p class="text-gray-600">
+Hasil nyata dari class yang bisa digunakan.
+</p>
+</div>
+
+<div class="bg-white p-6 rounded-3xl shadow-lg hover:-translate-y-2 transition">
+<div class="text-4xl mb-4">🔒</div>
+<h4 class="font-bold text-xl mb-3 text-indigo-700">Encapsulation</h4>
+<p class="text-gray-600">
+Membungkus data dan method dalam satu class.
+</p>
+</div>
+
+<div class="bg-white p-6 rounded-3xl shadow-lg hover:-translate-y-2 transition">
+<div class="text-4xl mb-4">🧬</div>
+<h4 class="font-bold text-xl mb-3 text-indigo-700">Inheritance</h4>
+<p class="text-gray-600">
+Class dapat mewarisi sifat dari class lain.
+</p>
+</div>
+
+</div>
+
+</div>
+
+<!-- Analogi -->
+<div class="mt-14 bg-gradient-to-r from-indigo-50 to-purple-50 p-8 rounded-[30px] border border-indigo-100">
+
+<h3 class="text-3xl font-bold text-indigo-700 mb-5">
+🎯 Analogi OOP
+</h3>
+
+<p class="text-gray-700 leading-9 text-lg text-justify">
+Bayangkan sebuah <b>mobil</b>.
+Mobil adalah object.
+Mobil memiliki:
+</p>
+
+<div class="grid md:grid-cols-2 gap-6 mt-6">
+
+<div class="bg-white p-6 rounded-2xl shadow">
+<h4 class="font-bold text-blue-700 mb-3">Attribute Mobil</h4>
+<ul class="space-y-2 text-gray-700">
+<li>• warna</li>
+<li>• merk</li>
+<li>• kecepatan</li>
+</ul>
+</div>
+
+<div class="bg-white p-6 rounded-2xl shadow">
+<h4 class="font-bold text-purple-700 mb-3">Method Mobil</h4>
+<ul class="space-y-2 text-gray-700">
+<li>• jalan()</li>
+<li>• rem()</li>
+<li>• klakson()</li>
+</ul>
+</div>
+
+</div>
+
+</div>
+
+<!-- Kesimpulan -->
+<div class="mt-14 bg-gradient-to-r from-indigo-600 to-purple-600 p-8 rounded-[30px] text-white shadow-xl">
+
+<h3 class="text-3xl font-bold mb-5">
+📚 Kesimpulan
+</h3>
+
+<p class="leading-9 text-lg">
+OOP membuat program lebih terstruktur, mudah dikelola, mudah dikembangkan, 
+dan lebih dekat dengan konsep dunia nyata. Dengan memahami OOP, 
+kita bisa membuat program yang lebih besar dan kompleks dengan lebih rapi.
+</p>
+
+</div>
+
+</div>
+</section>
+
+<!-- CLASS & OBJECT -->
+<section id="classobject" class="mb-24 scroll-mt-24">
+<div class="glass p-10 rounded-[35px] shadow-2xl border border-white/40 relative overflow-hidden">
+
+<!-- background effects -->
+<div class="absolute top-0 right-0 w-72 h-72 bg-blue-300 opacity-20 blur-3xl rounded-full"></div>
+<div class="absolute bottom-0 left-0 w-72 h-72 bg-indigo-300 opacity-20 blur-3xl rounded-full"></div>
+
+<!-- Header -->
+<div class="relative flex items-center gap-5 mb-10">
+
+<div class="w-20 h-20 rounded-[25px] bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-500 flex items-center justify-center text-4xl text-white shadow-xl">
+📦
+</div>
+
+<div>
+<h2 class="text-4xl font-bold bg-gradient-to-r from-blue-700 to-indigo-700 bg-clip-text text-transparent">
+Class dan Object
+</h2>
+
+<p class="text-gray-500 text-lg mt-2">
+Dasar utama dalam Object Oriented Programming (OOP)
+</p>
+</div>
+
+</div>
+
+<!-- Intro -->
+<div class="space-y-6 relative">
+
+<p class="text-lg text-gray-700 leading-9 text-justify">
+Dalam OOP, <b>Class</b> dan <b>Object</b> adalah fondasi utama.
+Tanpa class, object tidak bisa dibuat.
+Class berfungsi sebagai cetakan (blueprint), sedangkan object adalah hasil nyata dari cetakan tersebut.
+</p>
+
+<p class="text-lg text-gray-700 leading-9 text-justify">
+Sederhananya:
+</p>
+
+</div>
+
+<!-- Perbandingan -->
+<div class="grid md:grid-cols-2 gap-8 mt-10">
+
+<!-- Class -->
+<div class="bg-gradient-to-br from-blue-50 to-blue-100 p-8 rounded-3xl shadow-lg hover:scale-105 transition duration-500">
+
+<div class="flex items-center gap-4 mb-5">
+<div class="w-14 h-14 bg-blue-500 text-white rounded-2xl flex items-center justify-center text-2xl">
+🏗
+</div>
+
+<h3 class="text-2xl font-bold text-blue-700">
+Class
+</h3>
+</div>
+
+<p class="text-gray-700 leading-8">
+Class adalah blueprint atau rancangan untuk membuat object.
+Class berisi attribute dan method.
+</p>
+
+<div class="mt-5 bg-white p-4 rounded-2xl">
+<p class="font-semibold text-blue-700 mb-2">Contoh:</p>
+<p class="text-gray-700">
+Class Mobil → blueprint mobil
+</p>
+</div>
+
+</div>
+
+<!-- Object -->
+<div class="bg-gradient-to-br from-purple-50 to-pink-100 p-8 rounded-3xl shadow-lg hover:scale-105 transition duration-500">
+
+<div class="flex items-center gap-4 mb-5">
+<div class="w-14 h-14 bg-purple-500 text-white rounded-2xl flex items-center justify-center text-2xl">
+🚗
+</div>
+
+<h3 class="text-2xl font-bold text-purple-700">
+Object
+</h3>
+</div>
+
+<p class="text-gray-700 leading-8">
+Object adalah hasil nyata dari class yang bisa digunakan.
+Object memiliki data dan perilaku.
+</p>
+
+<div class="mt-5 bg-white p-4 rounded-2xl">
+<p class="font-semibold text-purple-700 mb-2">Contoh:</p>
+<p class="text-gray-700">
+Mobil Avanza, Mobil Xenia
+</p>
+</div>
+
+</div>
+
+</div>
+
+<!-- Analogi -->
+<div class="mt-14 bg-gradient-to-r from-blue-50 to-indigo-50 p-8 rounded-[30px] border border-blue-100">
+
+<h3 class="text-3xl font-bold text-blue-700 mb-5">
+🎯 Analogi Sederhana
+</h3>
+
+<p class="text-lg text-gray-700 leading-9 text-justify">
+Bayangkan class seperti cetakan kue 🍩.
+Cetakan itu adalah blueprint.
+Kue yang dihasilkan dari cetakan adalah object.
+Satu class bisa menghasilkan banyak object.
+</p>
+
+</div>
+
+<!-- Flow -->
+<div class="mt-14">
+
+<h3 class="text-3xl font-bold text-indigo-700 mb-8">
+🔄 Alur Class menjadi Object
+</h3>
+
+<div class="grid md:grid-cols-3 gap-6">
+
+<div class="bg-white p-6 rounded-3xl shadow-lg text-center hover:-translate-y-2 transition">
+<div class="text-5xl mb-4">🏗</div>
+<h4 class="font-bold text-xl text-blue-700 mb-3">Buat Class</h4>
+<p class="text-gray-600">
+Membuat blueprint object
+</p>
+</div>
+
+<div class="bg-white p-6 rounded-3xl shadow-lg text-center hover:-translate-y-2 transition">
+<div class="text-5xl mb-4">⚙</div>
+<h4 class="font-bold text-xl text-indigo-700 mb-3">Tambahkan Isi</h4>
+<p class="text-gray-600">
+Attribute dan method
+</p>
+</div>
+
+<div class="bg-white p-6 rounded-3xl shadow-lg text-center hover:-translate-y-2 transition">
+<div class="text-5xl mb-4">🚀</div>
+<h4 class="font-bold text-xl text-purple-700 mb-3">Buat Object</h4>
+<p class="text-gray-600">
+Gunakan class menjadi object nyata
+</p>
+</div>
+
+</div>
+
+</div>
+
+<!-- Code Example -->
+<div class="mt-14">
+
+<h3 class="text-3xl font-bold text-indigo-700 mb-6">
+💻 Contoh Class dan Object
+</h3>
+
+<div class="rounded-[30px] overflow-hidden shadow-2xl">
+
+<div class="bg-slate-800 px-6 py-4 flex gap-3">
+<div class="w-4 h-4 rounded-full bg-red-500"></div>
+<div class="w-4 h-4 rounded-full bg-yellow-400"></div>
+<div class="w-4 h-4 rounded-full bg-green-500"></div>
+</div>
+
+<pre class="bg-slate-950 text-white p-8 text-lg overflow-x-auto"><code>
+class Siswa:
+    pass
+
+data = Siswa()
+
+print(data)
+</code></pre>
+
+</div>
+
+</div>
+
+<!-- Penjelasan kode -->
+<div class="mt-10 grid md:grid-cols-3 gap-6">
+
+<div class="bg-blue-50 p-6 rounded-3xl shadow">
+<h4 class="font-bold text-blue-700 mb-3">
+1. class Siswa
+</h4>
+<p class="text-gray-700">
+Membuat blueprint bernama Siswa
+</p>
+</div>
+
+<div class="bg-indigo-50 p-6 rounded-3xl shadow">
+<h4 class="font-bold text-indigo-700 mb-3">
+2. pass
+</h4>
+<p class="text-gray-700">
+Placeholder jika isi class masih kosong
+</p>
+</div>
+
+<div class="bg-purple-50 p-6 rounded-3xl shadow">
+<h4 class="font-bold text-purple-700 mb-3">
+3. data = Siswa()
+</h4>
+<p class="text-gray-700">
+Membuat object dari class Siswa
+</p>
+</div>
+
+</div>
+
+<!-- Contoh dunia nyata -->
+<div class="mt-14 bg-gradient-to-r from-indigo-600 to-purple-600 p-8 rounded-[30px] text-white shadow-xl">
+
+<h3 class="text-3xl font-bold mb-5">
+🌍 Contoh Dunia Nyata
+</h3>
+
+<p class="leading-9 text-lg">
+Class: Manusia <br>
+Object: Andi, Budi, Siti <br><br>
+
+Class: Mobil <br>
+Object: Avanza, Xenia, Pajero <br><br>
+
+Class: Buku <br>
+Object: Buku Matematika, Buku Python
+</p>
+
+</div>
+
+<!-- Kesimpulan -->
+<div class="mt-14 bg-white p-8 rounded-[30px] shadow-xl border border-gray-100">
+
+<h3 class="text-3xl font-bold text-blue-700 mb-5">
+📚 Kesimpulan
+</h3>
+
+<p class="text-lg text-gray-700 leading-9">
+Class adalah cetakan untuk object.
+Object adalah hasil nyata dari class.
+Memahami hubungan class dan object adalah langkah awal untuk menguasai OOP.
+</p>
+
+</div>
+
+</div>
+</section>
+<!-- CONSTRUCTOR -->
+<!-- CONSTRUCTOR -->
+<section id="constructor" class="mb-24 scroll-mt-24">
+<div class="glass p-10 rounded-[35px] shadow-2xl border border-white/40 relative overflow-hidden">
+
+<!-- Background Effects -->
+<div class="absolute -top-20 right-0 w-72 h-72 bg-purple-300 opacity-20 rounded-full blur-3xl"></div>
+<div class="absolute -bottom-20 left-0 w-72 h-72 bg-pink-300 opacity-20 rounded-full blur-3xl"></div>
+
+<!-- Header -->
+<div class="relative flex items-center gap-5 mb-10">
+
+<div class="w-20 h-20 rounded-[25px] bg-gradient-to-r from-purple-500 via-pink-500 to-indigo-500 flex items-center justify-center text-4xl text-white shadow-xl animate-pulse">
+⚙
+</div>
+
+<div>
+<h2 class="text-4xl font-bold bg-gradient-to-r from-purple-700 to-pink-700 bg-clip-text text-transparent">
+Constructor
+</h2>
+
+<p class="text-gray-500 text-lg mt-2">
+Method khusus yang otomatis dijalankan saat object dibuat
+</p>
+</div>
+
+</div>
+
+<!-- Intro -->
+<div class="space-y-6 relative">
+
+<p class="text-lg text-gray-700 leading-9 text-justify">
+Dalam OOP, <b>Constructor</b> adalah method khusus yang akan dijalankan 
+secara otomatis ketika object dibuat. Di Python, constructor ditulis 
+menggunakan method <b>__init__()</b>.
+</p>
+
+<p class="text-lg text-gray-700 leading-9 text-justify">
+Constructor biasanya digunakan untuk:
+</p>
+
+</div>
+
+<!-- Fungsi Constructor -->
+<div class="grid md:grid-cols-3 gap-6 mt-10">
+
+<div class="bg-purple-50 p-6 rounded-3xl shadow-lg hover:-translate-y-2 transition">
+<div class="text-4xl mb-4">📦</div>
+<h3 class="font-bold text-xl text-purple-700 mb-3">
+Inisialisasi Data
+</h3>
+<p class="text-gray-600">
+Mengisi data awal object
+</p>
+</div>
+
+<div class="bg-pink-50 p-6 rounded-3xl shadow-lg hover:-translate-y-2 transition">
+<div class="text-4xl mb-4">⚡</div>
+<h3 class="font-bold text-xl text-pink-700 mb-3">
+Menjalankan Proses Awal
+</h3>
+<p class="text-gray-600">
+Menjalankan perintah saat object dibuat
+</p>
+</div>
+
+<div class="bg-indigo-50 p-6 rounded-3xl shadow-lg hover:-translate-y-2 transition">
+<div class="text-4xl mb-4">🔧</div>
+<h3 class="font-bold text-xl text-indigo-700 mb-3">
+Setup Object
+</h3>
+<p class="text-gray-600">
+Menyiapkan object agar siap digunakan
+</p>
+</div>
+
+</div>
+
+<!-- Alur Kerja -->
+<div class="mt-14">
+
+<h3 class="text-3xl font-bold text-purple-700 mb-8">
+🔄 Bagaimana Constructor Bekerja?
+</h3>
+
+<div class="grid md:grid-cols-4 gap-6">
+
+<div class="bg-white p-6 rounded-3xl shadow-lg text-center hover:scale-105 transition">
+<div class="text-4xl mb-4">🏗</div>
+<h4 class="font-bold text-purple-700 mb-2">Buat Class</h4>
+</div>
+
+<div class="bg-white p-6 rounded-3xl shadow-lg text-center hover:scale-105 transition">
+<div class="text-4xl mb-4">⚙</div>
+<h4 class="font-bold text-pink-700 mb-2">Tulis __init__()</h4>
+</div>
+
+<div class="bg-white p-6 rounded-3xl shadow-lg text-center hover:scale-105 transition">
+<div class="text-4xl mb-4">🚀</div>
+<h4 class="font-bold text-indigo-700 mb-2">Buat Object</h4>
+</div>
+
+<div class="bg-white p-6 rounded-3xl shadow-lg text-center hover:scale-105 transition">
+<div class="text-4xl mb-4">✅</div>
+<h4 class="font-bold text-green-700 mb-2">Constructor Jalan</h4>
+</div>
+
+</div>
+
+</div>
+
+<!-- Code -->
+<div class="mt-14">
+
+<h3 class="text-3xl font-bold text-purple-700 mb-6">
+💻 Contoh Constructor
+</h3>
+
+<div class="rounded-[30px] overflow-hidden shadow-2xl">
+
+<div class="bg-slate-800 px-6 py-4 flex gap-3">
+<div class="w-4 h-4 rounded-full bg-red-500"></div>
+<div class="w-4 h-4 rounded-full bg-yellow-400"></div>
+<div class="w-4 h-4 rounded-full bg-green-500"></div>
+</div>
+
+<pre class="bg-slate-950 text-white p-8 text-lg overflow-x-auto"><code>
+class Siswa:
+    def __init__(self):
+        print("Object dibuat")
+
+data = Siswa()
+</code></pre>
+
+</div>
+
+</div>
+
+<!-- Penjelasan kode -->
+<div class="mt-10 grid md:grid-cols-3 gap-6">
+
+<div class="bg-purple-50 p-6 rounded-3xl shadow">
+<h4 class="font-bold text-purple-700 mb-3">
+1. class Siswa
+</h4>
+<p class="text-gray-700">
+Membuat blueprint object
+</p>
+</div>
+
+<div class="bg-pink-50 p-6 rounded-3xl shadow">
+<h4 class="font-bold text-pink-700 mb-3">
+2. __init__()
+</h4>
+<p class="text-gray-700">
+Constructor otomatis dijalankan saat object dibuat
+</p>
+</div>
+
+<div class="bg-indigo-50 p-6 rounded-3xl shadow">
+<h4 class="font-bold text-indigo-700 mb-3">
+3. data = Siswa()
+</h4>
+<p class="text-gray-700">
+Membuat object dan memicu constructor
+</p>
+</div>
+
+</div>
+
+<!-- Analogi -->
+<div class="mt-14 bg-gradient-to-r from-purple-50 to-pink-50 p-8 rounded-[30px] border border-purple-100">
+
+<h3 class="text-3xl font-bold text-purple-700 mb-5">
+🎯 Analogi Constructor
+</h3>
+
+<p class="text-lg text-gray-700 leading-9 text-justify">
+Bayangkan kamu membeli handphone baru 📱.
+Saat pertama kali dinyalakan, handphone melakukan setup awal seperti 
+memilih bahasa, mengatur tanggal, dan konfigurasi sistem.
+Itulah fungsi constructor: menjalankan proses awal secara otomatis.
+</p>
+
+</div>
+
+<!-- Important Notes -->
+<div class="mt-14 bg-yellow-50 p-8 rounded-[30px] border border-yellow-200">
+
+<h3 class="text-3xl font-bold text-yellow-700 mb-5">
+💡 Hal Penting
+</h3>
+
+<ul class="space-y-4 text-lg text-gray-700">
+<li>✅ Constructor selalu bernama <b>__init__()</b></li>
+<li>✅ Constructor otomatis berjalan saat object dibuat</li>
+<li>✅ Constructor bisa menerima parameter</li>
+<li>✅ Constructor biasanya digunakan untuk mengisi attribute awal</li>
+</ul>
+
+</div>
+
+<!-- Example with parameter -->
+<div class="mt-14">
+
+<h3 class="text-3xl font-bold text-indigo-700 mb-6">
+🚀 Constructor dengan Parameter
+</h3>
+
+<div class="rounded-[30px] overflow-hidden shadow-2xl">
+
+<pre class="bg-slate-950 text-white p-8 text-lg overflow-x-auto"><code>
+class Siswa:
+    def __init__(self, nama):
+        self.nama = nama
+
+data = Siswa("Andi")
+
+print(data.nama)
+</code></pre>
+
+</div>
+
+</div>
+
+<!-- Kesimpulan -->
+<div class="mt-14 bg-gradient-to-r from-purple-600 to-pink-600 p-8 rounded-[30px] text-white shadow-xl">
+
+<h3 class="text-3xl font-bold mb-5">
+📚 Kesimpulan
+</h3>
+
+<p class="leading-9 text-lg">
+Constructor adalah method khusus untuk menyiapkan object saat pertama kali dibuat.
+Dengan constructor, object bisa langsung memiliki data awal dan siap digunakan.
+Constructor membuat program lebih rapi dan efisien.
+</p>
+
+</div>
+
+</div>
+</section>
+
+<!-- ATRIBUT -->
+<!-- ATRIBUT -->
+<section id="atribut" class="mb-24 scroll-mt-24">
+<div class="glass p-10 rounded-[35px] shadow-2xl border border-white/40 relative overflow-hidden">
+
+<!-- Background blur -->
+<div class="absolute -top-20 right-0 w-72 h-72 bg-pink-300 opacity-20 rounded-full blur-3xl"></div>
+<div class="absolute -bottom-20 left-0 w-72 h-72 bg-rose-300 opacity-20 rounded-full blur-3xl"></div>
+
+<!-- Header -->
+<div class="relative flex items-center gap-5 mb-10">
+
+<div class="w-20 h-20 rounded-[25px] bg-gradient-to-r from-pink-500 via-rose-500 to-purple-500 flex items-center justify-center text-4xl text-white shadow-xl animate-pulse">
+📌
+</div>
+
+<div>
+<h2 class="text-4xl font-bold bg-gradient-to-r from-pink-700 to-rose-700 bg-clip-text text-transparent">
+Atribut dalam OOP
+</h2>
+
+<p class="text-gray-500 text-lg mt-2">
+Data atau karakteristik yang dimiliki object
+</p>
+</div>
+
+</div>
+
+<!-- Intro -->
+<div class="space-y-6">
+
+<p class="text-lg text-gray-700 leading-9 text-justify">
+Dalam Object Oriented Programming (OOP), atribut adalah data yang dimiliki oleh object.
+Atribut digunakan untuk menyimpan informasi atau karakteristik dari object.
+Setiap object dapat memiliki nilai atribut yang berbeda walaupun berasal dari class yang sama.
+</p>
+
+<p class="text-lg text-gray-700 leading-9 text-justify">
+Atribut sangat penting karena membuat object memiliki identitas.
+Tanpa atribut, object hanya menjadi struktur kosong tanpa data.
+</p>
+
+</div>
+
+<!-- Fungsi atribut -->
+<div class="grid md:grid-cols-3 gap-6 mt-10">
+
+<div class="bg-pink-50 p-6 rounded-3xl shadow-lg hover:-translate-y-2 transition duration-300">
+<div class="text-4xl mb-4">📦</div>
+<h3 class="font-bold text-xl text-pink-700 mb-3">
+Menyimpan Data
+</h3>
+<p class="text-gray-600">
+Menyimpan informasi penting milik object
+</p>
+</div>
+
+<div class="bg-rose-50 p-6 rounded-3xl shadow-lg hover:-translate-y-2 transition duration-300">
+<div class="text-4xl mb-4">🆔</div>
+<h3 class="font-bold text-xl text-rose-700 mb-3">
+Identitas Object
+</h3>
+<p class="text-gray-600">
+Membedakan object satu dengan lainnya
+</p>
+</div>
+
+<div class="bg-purple-50 p-6 rounded-3xl shadow-lg hover:-translate-y-2 transition duration-300">
+<div class="text-4xl mb-4">⚙</div>
+<h3 class="font-bold text-xl text-purple-700 mb-3">
+Digunakan Method
+</h3>
+<p class="text-gray-600">
+Digunakan dalam proses method object
+</p>
+</div>
+
+</div>
+
+<!-- Jenis atribut -->
+<div class="mt-14">
+
+<h3 class="text-3xl font-bold text-pink-700 mb-8">
+✨ Jenis Atribut
+</h3>
+
+<div class="grid md:grid-cols-2 gap-8">
+
+<div class="bg-white p-8 rounded-3xl shadow-lg hover:scale-105 transition duration-300">
+<div class="text-4xl mb-4">👤</div>
+<h4 class="font-bold text-2xl text-pink-700 mb-4">
+Instance Attribute
+</h4>
+<p class="text-gray-700 leading-8">
+Atribut yang dimiliki masing-masing object dan nilainya bisa berbeda.
+</p>
+</div>
+
+<div class="bg-white p-8 rounded-3xl shadow-lg hover:scale-105 transition duration-300">
+<div class="text-4xl mb-4">🏢</div>
+<h4 class="font-bold text-2xl text-purple-700 mb-4">
+Class Attribute
+</h4>
+<p class="text-gray-700 leading-8">
+Atribut yang dimiliki class dan dibagikan ke semua object.
+</p>
+</div>
+
+</div>
+
+</div>
+
+<!-- Code Example Dasar -->
+<div class="mt-14">
+
+<h3 class="text-3xl font-bold text-pink-700 mb-6">
+💻 Contoh Dasar Atribut
+</h3>
+
+<div class="rounded-[30px] overflow-hidden shadow-2xl">
+
+<div class="bg-slate-800 px-6 py-4 flex gap-3">
+<div class="w-4 h-4 rounded-full bg-red-500"></div>
+<div class="w-4 h-4 rounded-full bg-yellow-400"></div>
+<div class="w-4 h-4 rounded-full bg-green-500"></div>
+</div>
+
+<pre class="bg-slate-950 text-white p-8 text-lg overflow-x-auto"><code>
+class Siswa:
+    def __init__(self, nama):
+        self.nama = nama
+
+data = Siswa("Andi")
+
+print(data.nama)
+</code></pre>
+
+</div>
+
+</div>
+
+<!-- Penjelasan kode -->
+<div class="mt-10 grid md:grid-cols-4 gap-6">
+
+<div class="bg-pink-50 p-6 rounded-3xl shadow">
+<h4 class="font-bold text-pink-700 mb-3">1. class Siswa</h4>
+<p class="text-gray-700">Membuat blueprint object</p>
+</div>
+
+<div class="bg-rose-50 p-6 rounded-3xl shadow">
+<h4 class="font-bold text-rose-700 mb-3">2. __init__()</h4>
+<p class="text-gray-700">Constructor menerima data awal</p>
+</div>
+
+<div class="bg-purple-50 p-6 rounded-3xl shadow">
+<h4 class="font-bold text-purple-700 mb-3">3. self.nama</h4>
+<p class="text-gray-700">Menyimpan data ke atribut</p>
+</div>
+
+<div class="bg-indigo-50 p-6 rounded-3xl shadow">
+<h4 class="font-bold text-indigo-700 mb-3">4. print()</h4>
+<p class="text-gray-700">Menampilkan isi atribut</p>
+</div>
+
+</div>
+
+<!-- self -->
+<div class="mt-14 bg-gradient-to-r from-pink-50 to-rose-50 p-8 rounded-[30px] border border-pink-100">
+
+<h3 class="text-3xl font-bold text-pink-700 mb-5">
+🧠 Apa itu self?
+</h3>
+
+<p class="text-lg text-gray-700 leading-9 text-justify">
+self adalah representasi dari object itu sendiri.
+Dengan self, atribut dapat disimpan dan digunakan oleh object yang dibuat.
+</p>
+
+</div>
+
+<!-- Contoh implementasi -->
+<div class="mt-14">
+
+<h3 class="text-3xl font-bold text-pink-700 mb-8">
+🚀 Contoh Implementasi Lengkap
+</h3>
+
+<p class="text-lg text-gray-700 leading-9 mb-8 text-justify">
+Berikut contoh implementasi atribut dengan beberapa object.
+Setiap object memiliki nilai atribut yang berbeda.
+</p>
+
+<div class="rounded-[30px] overflow-hidden shadow-2xl">
+
+<div class="bg-slate-800 px-6 py-4 flex gap-3">
+<div class="w-4 h-4 rounded-full bg-red-500"></div>
+<div class="w-4 h-4 rounded-full bg-yellow-400"></div>
+<div class="w-4 h-4 rounded-full bg-green-500"></div>
+</div>
+
+<pre class="bg-slate-950 text-white p-8 text-lg overflow-x-auto"><code>
+class Siswa:
+    def __init__(self, nama, umur, kelas):
+        self.nama = nama
+        self.umur = umur
+        self.kelas = kelas
+
+siswa1 = Siswa("Andi", 16, "XI RPL")
+siswa2 = Siswa("Budi", 17, "XI TKJ")
+
+print(siswa1.nama)
+print(siswa1.umur)
+print(siswa1.kelas)
+
+print(siswa2.nama)
+print(siswa2.umur)
+print(siswa2.kelas)
+</code></pre>
+
+</div>
+
+</div>
+
+<!-- Output -->
+<div class="mt-8 bg-gradient-to-r from-pink-50 to-rose-50 p-8 rounded-[30px] border border-pink-100">
+
+<h4 class="text-2xl font-bold text-pink-700 mb-5">
+🖥 Output
+</h4>
+
+<div class="bg-white p-6 rounded-2xl shadow font-mono space-y-2 text-gray-700">
+<p>Andi</p>
+<p>16</p>
+<p>XI RPL</p>
+<br>
+<p>Budi</p>
+<p>17</p>
+<p>XI TKJ</p>
+</div>
+
+</div>
+
+<!-- Analogi -->
+<div class="mt-14 bg-gradient-to-r from-purple-50 to-pink-50 p-8 rounded-[30px] border border-purple-100">
+
+<h3 class="text-3xl font-bold text-purple-700 mb-5">
+🎯 Analogi Atribut
+</h3>
+
+<p class="text-lg text-gray-700 leading-9 text-justify">
+Bayangkan object adalah seorang siswa.
+Siswa memiliki nama, umur, dan kelas.
+Data-data itulah yang disebut atribut.
+</p>
+
+</div>
+
+<!-- Tips -->
+<div class="mt-14 bg-yellow-50 p-8 rounded-[30px] border border-yellow-200">
+
+<h3 class="text-3xl font-bold text-yellow-700 mb-5">
+💡 Tips Penggunaan Atribut
+</h3>
+
+<ul class="space-y-4 text-lg text-gray-700">
+<li>✅ Gunakan nama atribut yang jelas</li>
+<li>✅ Simpan data penting object di atribut</li>
+<li>✅ Gunakan constructor untuk mengisi data awal</li>
+<li>✅ Akses atribut dengan object.nama_atribut</li>
+</ul>
+
+</div>
+
+<!-- Kesimpulan -->
+<div class="mt-14 bg-gradient-to-r from-pink-600 to-rose-600 p-8 rounded-[30px] text-white shadow-xl">
+
+<h3 class="text-3xl font-bold mb-5">
+📚 Kesimpulan
+</h3>
+
+<p class="leading-9 text-lg">
+Atribut adalah data milik object yang menyimpan informasi penting.
+Dengan atribut, setiap object memiliki identitas dan karakteristik yang berbeda walaupun berasal dari class yang sama.
+</p>
+
+</div>
+
+</div>
+</section>
+
+
+<!-- METHOD -->
+<!-- METHOD -->
+<section id="method" class="mb-24 scroll-mt-24">
+<div class="glass p-10 rounded-[35px] shadow-2xl border border-white/40 relative overflow-hidden">
+
+<!-- Background effect -->
+<div class="absolute -top-20 right-0 w-72 h-72 bg-green-300 opacity-20 rounded-full blur-3xl"></div>
+<div class="absolute -bottom-20 left-0 w-72 h-72 bg-emerald-300 opacity-20 rounded-full blur-3xl"></div>
+
+<!-- Header -->
+<div class="relative flex items-center gap-5 mb-10">
+
+<div class="w-20 h-20 rounded-[25px] bg-gradient-to-r from-green-500 via-emerald-500 to-teal-500 flex items-center justify-center text-4xl text-white shadow-xl animate-pulse">
+🔄
+</div>
+
+<div>
+<h2 class="text-4xl font-bold bg-gradient-to-r from-green-700 to-emerald-700 bg-clip-text text-transparent">
+Method dalam OOP
+</h2>
+
+<p class="text-gray-500 text-lg mt-2">
+Perilaku atau aksi yang dimiliki oleh object
+</p>
+</div>
+
+</div>
+
+<!-- Intro -->
+<div class="space-y-6">
+
+<p class="text-lg text-gray-700 leading-9 text-justify">
+Dalam Object Oriented Programming (OOP), <b>method</b> adalah fungsi yang berada di dalam class.
+Method digunakan untuk menentukan perilaku atau aksi yang bisa dilakukan oleh object.
+</p>
+
+<p class="text-lg text-gray-700 leading-9 text-justify">
+Jika atribut adalah data milik object, maka method adalah tindakan milik object.
+Method bekerja menggunakan data yang ada di atribut.
+</p>
+
+</div>
+
+<!-- Fungsi method -->
+<div class="grid md:grid-cols-3 gap-6 mt-10">
+
+<div class="bg-green-50 p-6 rounded-3xl shadow-lg hover:-translate-y-2 transition duration-300">
+<div class="text-4xl mb-4">⚙</div>
+<h3 class="font-bold text-xl text-green-700 mb-3">
+Menjalankan Aksi
+</h3>
+<p class="text-gray-600">
+Method digunakan untuk menjalankan perintah tertentu
+</p>
+</div>
+
+<div class="bg-emerald-50 p-6 rounded-3xl shadow-lg hover:-translate-y-2 transition duration-300">
+<div class="text-4xl mb-4">🔗</div>
+<h3 class="font-bold text-xl text-emerald-700 mb-3">
+Mengolah Data
+</h3>
+<p class="text-gray-600">
+Menggunakan atribut untuk diproses
+</p>
+</div>
+
+<div class="bg-teal-50 p-6 rounded-3xl shadow-lg hover:-translate-y-2 transition duration-300">
+<div class="text-4xl mb-4">🤖</div>
+<h3 class="font-bold text-xl text-teal-700 mb-3">
+Perilaku Object
+</h3>
+<p class="text-gray-600">
+Membuat object dapat melakukan sesuatu
+</p>
+</div>
+
+</div>
+
+<!-- Jenis Method -->
+<div class="mt-14">
+
+<h3 class="text-3xl font-bold text-green-700 mb-8">
+✨ Jenis Method
+</h3>
+
+<div class="grid md:grid-cols-3 gap-8">
+
+<div class="bg-white p-8 rounded-3xl shadow-lg hover:scale-105 transition">
+<div class="text-4xl mb-4">👤</div>
+<h4 class="font-bold text-2xl text-green-700 mb-4">
+Instance Method
+</h4>
+<p class="text-gray-700 leading-8">
+Method yang bekerja pada object dan menggunakan self.
+</p>
+</div>
+
+<div class="bg-white p-8 rounded-3xl shadow-lg hover:scale-105 transition">
+<div class="text-4xl mb-4">🏢</div>
+<h4 class="font-bold text-2xl text-emerald-700 mb-4">
+Class Method
+</h4>
+<p class="text-gray-700 leading-8">
+Method yang bekerja pada class.
+</p>
+</div>
+
+<div class="bg-white p-8 rounded-3xl shadow-lg hover:scale-105 transition">
+<div class="text-4xl mb-4">📌</div>
+<h4 class="font-bold text-2xl text-teal-700 mb-4">
+Static Method
+</h4>
+<p class="text-gray-700 leading-8">
+Method yang tidak bergantung pada object maupun class.
+</p>
+</div>
+
+</div>
+
+</div>
+
+<!-- Contoh dasar -->
+<div class="mt-14">
+
+<h3 class="text-3xl font-bold text-green-700 mb-6">
+💻 Contoh Dasar Method
+</h3>
+
+<div class="rounded-[30px] overflow-hidden shadow-2xl">
+
+<div class="bg-slate-800 px-6 py-4 flex gap-3">
+<div class="w-4 h-4 rounded-full bg-red-500"></div>
+<div class="w-4 h-4 rounded-full bg-yellow-400"></div>
+<div class="w-4 h-4 rounded-full bg-green-500"></div>
+</div>
+
+<pre class="bg-slate-950 text-white p-8 text-lg overflow-x-auto"><code>
+class Siswa:
+    def sapa(self):
+        print("Halo")
+
+data = Siswa()
+data.sapa()
+</code></pre>
+
+</div>
+
+</div>
+
+<!-- Penjelasan -->
+<div class="mt-10 grid md:grid-cols-4 gap-6">
+
+<div class="bg-green-50 p-6 rounded-3xl shadow">
+<h4 class="font-bold text-green-700 mb-3">1. class Siswa</h4>
+<p class="text-gray-700">Membuat class</p>
+</div>
+
+<div class="bg-emerald-50 p-6 rounded-3xl shadow">
+<h4 class="font-bold text-emerald-700 mb-3">2. def sapa()</h4>
+<p class="text-gray-700">Membuat method</p>
+</div>
+
+<div class="bg-teal-50 p-6 rounded-3xl shadow">
+<h4 class="font-bold text-teal-700 mb-3">3. Siswa()</h4>
+<p class="text-gray-700">Membuat object</p>
+</div>
+
+<div class="bg-lime-50 p-6 rounded-3xl shadow">
+<h4 class="font-bold text-lime-700 mb-3">4. data.sapa()</h4>
+<p class="text-gray-700">Memanggil method</p>
+</div>
+
+</div>
+
+<!-- Contoh implementasi -->
+<div class="mt-14">
+
+<h3 class="text-3xl font-bold text-green-700 mb-8">
+🚀 Contoh Implementasi Method
+</h3>
+
+<p class="text-lg text-gray-700 leading-9 mb-8 text-justify">
+Berikut contoh method yang menggunakan atribut object.
+Method dapat mengambil data dari atribut dan menampilkannya.
+</p>
+
+<div class="rounded-[30px] overflow-hidden shadow-2xl">
+
+<div class="bg-slate-800 px-6 py-4 flex gap-3">
+<div class="w-4 h-4 rounded-full bg-red-500"></div>
+<div class="w-4 h-4 rounded-full bg-yellow-400"></div>
+<div class="w-4 h-4 rounded-full bg-green-500"></div>
+</div>
+
+<pre class="bg-slate-950 text-white p-8 text-lg overflow-x-auto"><code>
+class Siswa:
+    def __init__(self, nama):
+        self.nama = nama
+
+    def sapa(self):
+        print("Halo, nama saya", self.nama)
+
+siswa1 = Siswa("Andi")
+siswa2 = Siswa("Budi")
+
+siswa1.sapa()
+siswa2.sapa()
+</code></pre>
+
+</div>
+
+</div>
+
+<!-- Output -->
+<div class="mt-8 bg-gradient-to-r from-green-50 to-emerald-50 p-8 rounded-[30px] border border-green-100">
+
+<h4 class="text-2xl font-bold text-green-700 mb-5">
+🖥 Output
+</h4>
+
+<div class="bg-white p-6 rounded-2xl shadow font-mono space-y-2 text-gray-700">
+<p>Halo, nama saya Andi</p>
+<p>Halo, nama saya Budi</p>
+</div>
+
+</div>
+
+<!-- Analogi -->
+<div class="mt-14 bg-gradient-to-r from-green-50 to-emerald-50 p-8 rounded-[30px] border border-green-100">
+
+<h3 class="text-3xl font-bold text-green-700 mb-5">
+🎯 Analogi Method
+</h3>
+
+<p class="text-lg text-gray-700 leading-9 text-justify">
+Bayangkan object adalah mobil 🚗.
+Mobil punya atribut seperti warna dan merk.
+Mobil juga punya method seperti jalan(), rem(), dan klakson().
+Aksi-aksi itulah yang disebut method.
+</p>
+
+</div>
+
+<!-- Tips -->
+<div class="mt-14 bg-yellow-50 p-8 rounded-[30px] border border-yellow-200">
+
+<h3 class="text-3xl font-bold text-yellow-700 mb-5">
+💡 Tips Penggunaan Method
+</h3>
+
+<ul class="space-y-4 text-lg text-gray-700">
+<li>✅ Gunakan nama method yang jelas</li>
+<li>✅ Gunakan method untuk aksi object</li>
+<li>✅ Method bisa menggunakan atribut object</li>
+<li>✅ Panggil method dengan object.method()</li>
+</ul>
+
+</div>
+
+<!-- Kesimpulan -->
+<div class="mt-14 bg-gradient-to-r from-green-600 to-emerald-600 p-8 rounded-[30px] text-white shadow-xl">
+
+<h3 class="text-3xl font-bold mb-5">
+📚 Kesimpulan
+</h3>
+
+<p class="leading-9 text-lg">
+Method adalah perilaku atau aksi milik object.
+Dengan method, object bisa menjalankan tugas tertentu dan menggunakan data dari atributnya.
+Method membuat object menjadi lebih hidup dan fungsional.
+</p>
+
+</div>
+
+</div>
+</section>
+
+<!-- ENCAPSULATION -->
+<!-- ENCAPSULATION -->
+<section id="encapsulation" class="mb-24 scroll-mt-24">
+<div class="glass p-10 rounded-[35px] shadow-2xl border border-white/40 relative overflow-hidden">
+
+<!-- Background Effects -->
+<div class="absolute -top-20 right-0 w-72 h-72 bg-yellow-300 opacity-20 rounded-full blur-3xl"></div>
+<div class="absolute -bottom-20 left-0 w-72 h-72 bg-orange-300 opacity-20 rounded-full blur-3xl"></div>
+
+<!-- Header -->
+<div class="relative flex items-center gap-5 mb-10">
+
+<div class="w-20 h-20 rounded-[25px] bg-gradient-to-r from-yellow-500 via-orange-500 to-amber-500 flex items-center justify-center text-4xl text-white shadow-xl animate-pulse">
+🔒
+</div>
+
+<div>
+<h2 class="text-4xl font-bold bg-gradient-to-r from-yellow-700 to-orange-700 bg-clip-text text-transparent">
+Encapsulation
+</h2>
+
+<p class="text-gray-500 text-lg mt-2">
+Menyatukan data dan method dalam satu class serta melindungi data
+</p>
+</div>
+
+</div>
+
+<!-- Intro -->
+<div class="space-y-6">
+
+<p class="text-lg text-gray-700 leading-9 text-justify">
+Dalam Object Oriented Programming (OOP), <b>Encapsulation</b> adalah konsep
+menggabungkan data (atribut) dan fungsi (method) ke dalam satu class.
+Encapsulation juga digunakan untuk melindungi data agar tidak diakses sembarangan dari luar class.
+</p>
+
+<p class="text-lg text-gray-700 leading-9 text-justify">
+Dengan encapsulation, data menjadi lebih aman, terkontrol, dan program menjadi lebih rapi.
+</p>
+
+</div>
+
+<!-- Tujuan -->
+<div class="grid md:grid-cols-3 gap-6 mt-10">
+
+<div class="bg-yellow-50 p-6 rounded-3xl shadow-lg hover:-translate-y-2 transition duration-300">
+<div class="text-4xl mb-4">🛡</div>
+<h3 class="font-bold text-xl text-yellow-700 mb-3">
+Melindungi Data
+</h3>
+<p class="text-gray-600">
+Mencegah perubahan data secara langsung
+</p>
+</div>
+
+<div class="bg-orange-50 p-6 rounded-3xl shadow-lg hover:-translate-y-2 transition duration-300">
+<div class="text-4xl mb-4">📦</div>
+<h3 class="font-bold text-xl text-orange-700 mb-3">
+Merapikan Program
+</h3>
+<p class="text-gray-600">
+Data dan fungsi berada dalam satu tempat
+</p>
+</div>
+
+<div class="bg-amber-50 p-6 rounded-3xl shadow-lg hover:-translate-y-2 transition duration-300">
+<div class="text-4xl mb-4">🎯</div>
+<h3 class="font-bold text-xl text-amber-700 mb-3">
+Kontrol Akses
+</h3>
+<p class="text-gray-600">
+Mengatur bagaimana data digunakan
+</p>
+</div>
+
+</div>
+
+<!-- Access Modifier -->
+<div class="mt-14">
+
+<h3 class="text-3xl font-bold text-yellow-700 mb-8">
+🔑 Tingkatan Akses Data
+</h3>
+
+<div class="grid md:grid-cols-3 gap-8">
+
+<div class="bg-white p-8 rounded-3xl shadow-lg hover:scale-105 transition">
+<div class="text-4xl mb-4">🌍</div>
+<h4 class="font-bold text-2xl text-green-700 mb-4">
+Public
+</h4>
+<p class="text-gray-700 leading-8">
+Bisa diakses dari mana saja.
+Contoh: nama
+</p>
+</div>
+
+<div class="bg-white p-8 rounded-3xl shadow-lg hover:scale-105 transition">
+<div class="text-4xl mb-4">⚠</div>
+<h4 class="font-bold text-2xl text-yellow-700 mb-4">
+Protected
+</h4>
+<p class="text-gray-700 leading-8">
+Diakses dalam class dan turunan.
+Ditandai dengan _
+</p>
+</div>
+
+<div class="bg-white p-8 rounded-3xl shadow-lg hover:scale-105 transition">
+<div class="text-4xl mb-4">🔒</div>
+<h4 class="font-bold text-2xl text-red-700 mb-4">
+Private
+</h4>
+<p class="text-gray-700 leading-8">
+Hanya bisa diakses dalam class.
+Ditandai dengan __
+</p>
+</div>
+
+</div>
+
+</div>
+
+<!-- Contoh Dasar -->
+<div class="mt-14">
+
+<h3 class="text-3xl font-bold text-yellow-700 mb-6">
+💻 Contoh Dasar Encapsulation
+</h3>
+
+<div class="rounded-[30px] overflow-hidden shadow-2xl">
+
+<div class="bg-slate-800 px-6 py-4 flex gap-3">
+<div class="w-4 h-4 rounded-full bg-red-500"></div>
+<div class="w-4 h-4 rounded-full bg-yellow-400"></div>
+<div class="w-4 h-4 rounded-full bg-green-500"></div>
+</div>
+
+<pre class="bg-slate-950 text-white p-8 text-lg overflow-x-auto"><code>
+class Siswa:
+    def __init__(self, nama):
+        self.__nama = nama
+
+    def tampilkan_nama(self):
+        print(self.__nama)
+
+data = Siswa("Andi")
+data.tampilkan_nama()
+</code></pre>
+
+</div>
+
+</div>
+
+<!-- Penjelasan -->
+<div class="mt-10 grid md:grid-cols-4 gap-6">
+
+<div class="bg-yellow-50 p-6 rounded-3xl shadow">
+<h4 class="font-bold text-yellow-700 mb-3">1. __nama</h4>
+<p class="text-gray-700">
+Atribut private
+</p>
+</div>
+
+<div class="bg-orange-50 p-6 rounded-3xl shadow">
+<h4 class="font-bold text-orange-700 mb-3">2. self.__nama</h4>
+<p class="text-gray-700">
+Menyimpan data private
+</p>
+</div>
+
+<div class="bg-amber-50 p-6 rounded-3xl shadow">
+<h4 class="font-bold text-amber-700 mb-3">3. Method tampilkan</h4>
+<p class="text-gray-700">
+Mengakses data private
+</p>
+</div>
+
+<div class="bg-lime-50 p-6 rounded-3xl shadow">
+<h4 class="font-bold text-lime-700 mb-3">4. Object</h4>
+<p class="text-gray-700">
+Memanggil method
+</p>
+</div>
+
+</div>
+
+<!-- Contoh Implementasi -->
+<div class="mt-14">
+
+<h3 class="text-3xl font-bold text-yellow-700 mb-8">
+🚀 Contoh Implementasi Nyata
+</h3>
+
+<p class="text-lg text-gray-700 leading-9 mb-8 text-justify">
+Contoh berikut menggunakan data saldo bank yang tidak boleh diakses langsung.
+Saldo hanya bisa dilihat dan ditambah melalui method.
+</p>
+
+<div class="rounded-[30px] overflow-hidden shadow-2xl">
+
+<div class="bg-slate-800 px-6 py-4 flex gap-3">
+<div class="w-4 h-4 rounded-full bg-red-500"></div>
+<div class="w-4 h-4 rounded-full bg-yellow-400"></div>
+<div class="w-4 h-4 rounded-full bg-green-500"></div>
+</div>
+
+<pre class="bg-slate-950 text-white p-8 text-lg overflow-x-auto"><code>
+class Bank:
+    def __init__(self, saldo):
+        self.__saldo = saldo
+
+    def lihat_saldo(self):
+        print("Saldo:", self.__saldo)
+
+    def tambah_saldo(self, jumlah):
+        self.__saldo += jumlah
+
+rekening = Bank(100000)
+
+rekening.lihat_saldo()
+rekening.tambah_saldo(50000)
+rekening.lihat_saldo()
+</code></pre>
+
+</div>
+
+</div>
+
+<!-- Output -->
+<div class="mt-8 bg-gradient-to-r from-yellow-50 to-orange-50 p-8 rounded-[30px] border border-yellow-100">
+
+<h4 class="text-2xl font-bold text-yellow-700 mb-5">
+🖥 Output
+</h4>
+
+<div class="bg-white p-6 rounded-2xl shadow font-mono space-y-2 text-gray-700">
+<p>Saldo: 100000</p>
+<p>Saldo: 150000</p>
+</div>
+
+</div>
+
+<!-- Analogi -->
+<div class="mt-14 bg-gradient-to-r from-yellow-50 to-orange-50 p-8 rounded-[30px] border border-yellow-100">
+
+<h3 class="text-3xl font-bold text-yellow-700 mb-5">
+🎯 Analogi Encapsulation
+</h3>
+
+<p class="text-lg text-gray-700 leading-9 text-justify">
+Bayangkan ATM 🏧.
+Kamu tidak bisa langsung mengambil uang dari mesin bagian dalam.
+Kamu harus menggunakan tombol/menu resmi.
+Itulah encapsulation: data dilindungi dan diakses lewat method.
+</p>
+
+</div>
+
+<!-- Manfaat -->
+<div class="mt-14 bg-white p-8 rounded-[30px] shadow-xl">
+
+<h3 class="text-3xl font-bold text-yellow-700 mb-5">
+✨ Manfaat Encapsulation
+</h3>
+
+<ul class="space-y-4 text-lg text-gray-700">
+<li>✅ Data lebih aman</li>
+<li>✅ Mengurangi kesalahan akses data</li>
+<li>✅ Program lebih rapi</li>
+<li>✅ Lebih mudah dikembangkan</li>
+</ul>
+
+</div>
+
+<!-- Tips -->
+<div class="mt-14 bg-yellow-50 p-8 rounded-[30px] border border-yellow-200">
+
+<h3 class="text-3xl font-bold text-yellow-700 mb-5">
+💡 Tips Penggunaan
+</h3>
+
+<ul class="space-y-4 text-lg text-gray-700">
+<li>✅ Gunakan private untuk data penting</li>
+<li>✅ Gunakan method untuk mengakses data</li>
+<li>✅ Jangan ubah data private secara langsung</li>
+</ul>
+
+</div>
+
+<!-- Kesimpulan -->
+<div class="mt-14 bg-gradient-to-r from-yellow-600 to-orange-600 p-8 rounded-[30px] text-white shadow-xl">
+
+<h3 class="text-3xl font-bold mb-5">
+📚 Kesimpulan
+</h3>
+
+<p class="leading-9 text-lg">
+Encapsulation adalah cara menyatukan data dan method dalam satu class serta melindungi data tersebut.
+Dengan encapsulation, program menjadi lebih aman, rapi, dan terkontrol.
+</p>
+
+</div>
+
+</div>
+</section>
+
+<!-- INHERITANCE -->
+<section id="inheritance" class="mb-24 scroll-mt-24">
+<div class="glass p-10 rounded-[35px] shadow-2xl border border-white/40 relative overflow-hidden">
+
+<!-- Background Effects -->
+<div class="absolute -top-20 right-0 w-72 h-72 bg-indigo-300 opacity-20 rounded-full blur-3xl"></div>
+<div class="absolute -bottom-20 left-0 w-72 h-72 bg-purple-300 opacity-20 rounded-full blur-3xl"></div>
+
+<!-- Header -->
+<div class="relative flex items-center gap-5 mb-10">
+
+<div class="w-20 h-20 rounded-[25px] bg-gradient-to-r from-indigo-500 via-purple-500 to-blue-500 flex items-center justify-center text-4xl text-white shadow-xl animate-pulse">
+🧬
+</div>
+
+<div>
+<h2 class="text-4xl font-bold bg-gradient-to-r from-indigo-700 to-purple-700 bg-clip-text text-transparent">
+Inheritance
+</h2>
+
+<p class="text-gray-500 text-lg mt-2">
+Mewarisi atribut dan method dari class lain
+</p>
+</div>
+
+</div>
+
+<!-- Intro -->
+<div class="space-y-6">
+
+<p class="text-lg text-gray-700 leading-9 text-justify">
+Dalam Object Oriented Programming (OOP), <b>Inheritance</b> adalah proses
+pewarisan atribut dan method dari class lain.
+Dengan inheritance, kita bisa membuat class baru berdasarkan class yang sudah ada.
+</p>
+
+<p class="text-lg text-gray-700 leading-9 text-justify">
+Class yang memberi warisan disebut <b>Parent Class</b> (induk),
+sedangkan class yang menerima warisan disebut <b>Child Class</b> (turunan).
+</p>
+
+</div>
+
+<!-- Tujuan -->
+<div class="grid md:grid-cols-3 gap-6 mt-10">
+
+<div class="bg-indigo-50 p-6 rounded-3xl shadow-lg hover:-translate-y-2 transition duration-300">
+<div class="text-4xl mb-4">♻</div>
+<h3 class="font-bold text-xl text-indigo-700 mb-3">
+Menghemat Kode
+</h3>
+<p class="text-gray-600">
+Tidak perlu menulis ulang kode yang sama
+</p>
+</div>
+
+<div class="bg-purple-50 p-6 rounded-3xl shadow-lg hover:-translate-y-2 transition duration-300">
+<div class="text-4xl mb-4">🏗</div>
+<h3 class="font-bold text-xl text-purple-700 mb-3">
+Membangun Struktur
+</h3>
+<p class="text-gray-600">
+Membuat hubungan antar class lebih terstruktur
+</p>
+</div>
+
+<div class="bg-blue-50 p-6 rounded-3xl shadow-lg hover:-translate-y-2 transition duration-300">
+<div class="text-4xl mb-4">🚀</div>
+<h3 class="font-bold text-xl text-blue-700 mb-3">
+Mempercepat Pengembangan
+</h3>
+<p class="text-gray-600">
+Lebih cepat membuat fitur baru
+</p>
+</div>
+
+</div>
+
+<!-- Parent & Child -->
+<div class="mt-14">
+
+<h3 class="text-3xl font-bold text-indigo-700 mb-8">
+👨‍👦 Parent Class dan Child Class
+</h3>
+
+<div class="grid md:grid-cols-2 gap-8">
+
+<div class="bg-white p-8 rounded-3xl shadow-lg hover:scale-105 transition">
+<div class="text-4xl mb-4">👨</div>
+<h4 class="font-bold text-2xl text-indigo-700 mb-4">
+Parent Class
+</h4>
+<p class="text-gray-700 leading-8">
+Class utama yang memberikan atribut dan method.
+</p>
+</div>
+
+<div class="bg-white p-8 rounded-3xl shadow-lg hover:scale-105 transition">
+<div class="text-4xl mb-4">👦</div>
+<h4 class="font-bold text-2xl text-purple-700 mb-4">
+Child Class
+</h4>
+<p class="text-gray-700 leading-8">
+Class turunan yang menerima warisan dari parent.
+</p>
+</div>
+
+</div>
+
+</div>
+
+<!-- Contoh dasar -->
+<div class="mt-14">
+
+<h3 class="text-3xl font-bold text-indigo-700 mb-6">
+💻 Contoh Dasar Inheritance
+</h3>
+
+<div class="rounded-[30px] overflow-hidden shadow-2xl">
+
+<div class="bg-slate-800 px-6 py-4 flex gap-3">
+<div class="w-4 h-4 rounded-full bg-red-500"></div>
+<div class="w-4 h-4 rounded-full bg-yellow-400"></div>
+<div class="w-4 h-4 rounded-full bg-green-500"></div>
+</div>
+
+<pre class="bg-slate-950 text-white p-8 text-lg overflow-x-auto"><code>
+class Orang:
+    def sapa(self):
+        print("Halo")
+
+class Siswa(Orang):
+    pass
+
+data = Siswa()
+data.sapa()
+</code></pre>
+
+</div>
+
+</div>
+
+<!-- Penjelasan -->
+<div class="mt-10 grid md:grid-cols-4 gap-6">
+
+<div class="bg-indigo-50 p-6 rounded-3xl shadow">
+<h4 class="font-bold text-indigo-700 mb-3">1. class Orang</h4>
+<p class="text-gray-700">
+Parent class
+</p>
+</div>
+
+<div class="bg-purple-50 p-6 rounded-3xl shadow">
+<h4 class="font-bold text-purple-700 mb-3">2. sapa()</h4>
+<p class="text-gray-700">
+Method milik parent
+</p>
+</div>
+
+<div class="bg-blue-50 p-6 rounded-3xl shadow">
+<h4 class="font-bold text-blue-700 mb-3">3. class Siswa(Orang)</h4>
+<p class="text-gray-700">
+Child mewarisi parent
+</p>
+</div>
+
+<div class="bg-cyan-50 p-6 rounded-3xl shadow">
+<h4 class="font-bold text-cyan-700 mb-3">4. data.sapa()</h4>
+<p class="text-gray-700">
+Memanggil method warisan
+</p>
+</div>
+
+</div>
+
+<!-- Contoh implementasi nyata -->
+<div class="mt-14">
+
+<h3 class="text-3xl font-bold text-indigo-700 mb-8">
+🚀 Contoh Implementasi Nyata
+</h3>
+
+<p class="text-lg text-gray-700 leading-9 mb-8 text-justify">
+Contoh berikut menunjukkan child class mewarisi atribut dan method dari parent class.
+</p>
+
+<div class="rounded-[30px] overflow-hidden shadow-2xl">
+
+<div class="bg-slate-800 px-6 py-4 flex gap-3">
+<div class="w-4 h-4 rounded-full bg-red-500"></div>
+<div class="w-4 h-4 rounded-full bg-yellow-400"></div>
+<div class="w-4 h-4 rounded-full bg-green-500"></div>
+</div>
+
+<pre class="bg-slate-950 text-white p-8 text-lg overflow-x-auto"><code>
+class Orang:
+    def __init__(self, nama):
+        self.nama = nama
+
+    def perkenalan(self):
+        print("Nama saya", self.nama)
+
+class Siswa(Orang):
+    def belajar(self):
+        print(self.nama, "sedang belajar")
+
+data = Siswa("Andi")
+
+data.perkenalan()
+data.belajar()
+</code></pre>
+
+</div>
+
+</div>
+
+<!-- Output -->
+<div class="mt-8 bg-gradient-to-r from-indigo-50 to-purple-50 p-8 rounded-[30px] border border-indigo-100">
+
+<h4 class="text-2xl font-bold text-indigo-700 mb-5">
+🖥 Output
+</h4>
+
+<div class="bg-white p-6 rounded-2xl shadow font-mono space-y-2 text-gray-700">
+<p>Nama saya Andi</p>
+<p>Andi sedang belajar</p>
+</div>
+
+</div>
+
+<!-- Override -->
+<div class="mt-14">
+
+<h3 class="text-3xl font-bold text-purple-700 mb-8">
+🔄 Method Overriding
+</h3>
+
+<p class="text-lg text-gray-700 leading-9 mb-8 text-justify">
+Child class dapat mengganti method dari parent class.
+Ini disebut method overriding.
+</p>
+
+<div class="rounded-[30px] overflow-hidden shadow-2xl">
+
+<pre class="bg-slate-950 text-white p-8 text-lg overflow-x-auto"><code>
+class Orang:
+    def sapa(self):
+        print("Halo dari Orang")
+
+class Siswa(Orang):
+    def sapa(self):
+        print("Halo dari Siswa")
+
+data = Siswa()
+data.sapa()
+</code></pre>
+
+</div>
+
+</div>
+
+<!-- Analogi -->
+<div class="mt-14 bg-gradient-to-r from-indigo-50 to-purple-50 p-8 rounded-[30px] border border-indigo-100">
+
+<h3 class="text-3xl font-bold text-indigo-700 mb-5">
+🎯 Analogi Inheritance
+</h3>
+
+<p class="text-lg text-gray-700 leading-9 text-justify">
+Bayangkan seorang anak 👦 mewarisi sifat dari orang tua 👨.
+Misalnya warna mata, tinggi badan, atau kebiasaan tertentu.
+Begitu juga child class mewarisi atribut dan method dari parent class.
+</p>
+
+</div>
+
+<!-- Keuntungan -->
+<div class="mt-14 bg-white p-8 rounded-[30px] shadow-xl">
+
+<h3 class="text-3xl font-bold text-indigo-700 mb-5">
+✨ Keuntungan Inheritance
+</h3>
+
+<ul class="space-y-4 text-lg text-gray-700">
+<li>✅ Mengurangi pengulangan kode</li>
+<li>✅ Program lebih terstruktur</li>
+<li>✅ Mudah dikembangkan</li>
+<li>✅ Mempermudah maintenance program</li>
+</ul>
+
+</div>
+
+<!-- Tips -->
+<div class="mt-14 bg-indigo-50 p-8 rounded-[30px] border border-indigo-200">
+
+<h3 class="text-3xl font-bold text-indigo-700 mb-5">
+💡 Tips Penggunaan
+</h3>
+
+<ul class="space-y-4 text-lg text-gray-700">
+<li>✅ Gunakan inheritance jika ada hubungan parent-child</li>
+<li>✅ Hindari inheritance berlebihan</li>
+<li>✅ Gunakan overriding jika perlu mengubah perilaku</li>
+</ul>
+
+</div>
+
+<!-- Kesimpulan -->
+<div class="mt-14 bg-gradient-to-r from-indigo-600 to-purple-600 p-8 rounded-[30px] text-white shadow-xl">
+
+<h3 class="text-3xl font-bold mb-5">
+📚 Kesimpulan
+</h3>
+
+<p class="leading-9 text-lg">
+Inheritance memungkinkan class baru mewarisi atribut dan method dari class lain.
+Dengan inheritance, kode menjadi lebih singkat, rapi, dan mudah dikembangkan.
+</p>
+
+</div>
+
+</div>
+</section>
+
+
+<!-- POLYMORPHISM -->
+<!-- POLYMORPHISM -->
+<section id="polymorphism" class="mb-24 scroll-mt-24">
+<div class="glass p-10 rounded-[35px] shadow-2xl border border-white/40 relative overflow-hidden">
+
+<!-- Background Effects -->
+<div class="absolute -top-20 right-0 w-72 h-72 bg-rose-300 opacity-20 rounded-full blur-3xl"></div>
+<div class="absolute -bottom-20 left-0 w-72 h-72 bg-pink-300 opacity-20 rounded-full blur-3xl"></div>
+
+<!-- Header -->
+<div class="relative flex items-center gap-5 mb-10">
+
+<div class="w-20 h-20 rounded-[25px] bg-gradient-to-r from-rose-500 via-pink-500 to-red-500 flex items-center justify-center text-4xl text-white shadow-xl animate-pulse">
+🎭
+</div>
+
+<div>
+<h2 class="text-4xl font-bold bg-gradient-to-r from-rose-700 to-pink-700 bg-clip-text text-transparent">
+Polymorphism
+</h2>
+
+<p class="text-gray-500 text-lg mt-2">
+Satu method, banyak bentuk perilaku
+</p>
+</div>
+
+</div>
+
+<!-- Intro -->
+<div class="space-y-6">
+
+<p class="text-lg text-gray-700 leading-9 text-justify">
+Dalam Object Oriented Programming (OOP), <b>Polymorphism</b> berarti
+satu nama method yang sama dapat memiliki perilaku yang berbeda
+tergantung object yang menggunakannya.
+</p>
+
+<p class="text-lg text-gray-700 leading-9 text-justify">
+Kata polymorphism berasal dari bahasa Yunani:
+<b>poly</b> = banyak, <b>morph</b> = bentuk.
+Artinya satu hal bisa memiliki banyak bentuk.
+</p>
+
+</div>
+
+<!-- Tujuan -->
+<div class="grid md:grid-cols-3 gap-6 mt-10">
+
+<div class="bg-rose-50 p-6 rounded-3xl shadow-lg hover:-translate-y-2 transition duration-300">
+<div class="text-4xl mb-4">🔄</div>
+<h3 class="font-bold text-xl text-rose-700 mb-3">
+Fleksibilitas
+</h3>
+<p class="text-gray-600">
+Method yang sama bisa dipakai banyak object
+</p>
+</div>
+
+<div class="bg-pink-50 p-6 rounded-3xl shadow-lg hover:-translate-y-2 transition duration-300">
+<div class="text-4xl mb-4">🧩</div>
+<h3 class="font-bold text-xl text-pink-700 mb-3">
+Kode Lebih Rapi
+</h3>
+<p class="text-gray-600">
+Mengurangi percabangan kode yang rumit
+</p>
+</div>
+
+<div class="bg-red-50 p-6 rounded-3xl shadow-lg hover:-translate-y-2 transition duration-300">
+<div class="text-4xl mb-4">⚡</div>
+<h3 class="font-bold text-xl text-red-700 mb-3">
+Mudah Dikembangkan
+</h3>
+<p class="text-gray-600">
+Menambah object baru lebih mudah
+</p>
+</div>
+
+</div>
+
+<!-- Cara kerja -->
+<div class="mt-14">
+
+<h3 class="text-3xl font-bold text-rose-700 mb-8">
+⚙ Cara Kerja Polymorphism
+</h3>
+
+<div class="grid md:grid-cols-3 gap-8">
+
+<div class="bg-white p-8 rounded-3xl shadow-lg hover:scale-105 transition">
+<div class="text-4xl mb-4">1️⃣</div>
+<h4 class="font-bold text-2xl text-rose-700 mb-4">
+Method Sama
+</h4>
+<p class="text-gray-700 leading-8">
+Beberapa class memiliki method dengan nama yang sama.
+</p>
+</div>
+
+<div class="bg-white p-8 rounded-3xl shadow-lg hover:scale-105 transition">
+<div class="text-4xl mb-4">2️⃣</div>
+<h4 class="font-bold text-2xl text-pink-700 mb-4">
+Object Berbeda
+</h4>
+<p class="text-gray-700 leading-8">
+Object berbeda akan menjalankan isi method berbeda.
+</p>
+</div>
+
+<div class="bg-white p-8 rounded-3xl shadow-lg hover:scale-105 transition">
+<div class="text-4xl mb-4">3️⃣</div>
+<h4 class="font-bold text-2xl text-red-700 mb-4">
+Hasil Berbeda
+</h4>
+<p class="text-gray-700 leading-8">
+Output tergantung object yang dipanggil.
+</p>
+</div>
+
+</div>
+
+</div>
+
+<!-- Contoh dasar -->
+<div class="mt-14">
+
+<h3 class="text-3xl font-bold text-rose-700 mb-6">
+💻 Contoh Dasar Polymorphism
+</h3>
+
+<div class="rounded-[30px] overflow-hidden shadow-2xl">
+
+<div class="bg-slate-800 px-6 py-4 flex gap-3">
+<div class="w-4 h-4 rounded-full bg-red-500"></div>
+<div class="w-4 h-4 rounded-full bg-yellow-400"></div>
+<div class="w-4 h-4 rounded-full bg-green-500"></div>
+</div>
+
+<pre class="bg-slate-950 text-white p-8 text-lg overflow-x-auto"><code>
+class Kucing:
+    def suara(self):
+        print("Meong")
+
+class Anjing:
+    def suara(self):
+        print("Guk guk")
+
+for hewan in [Kucing(), Anjing()]:
+    hewan.suara()
+</code></pre>
+
+</div>
+
+</div>
+
+<!-- Penjelasan -->
+<div class="mt-10 grid md:grid-cols-4 gap-6">
+
+<div class="bg-rose-50 p-6 rounded-3xl shadow">
+<h4 class="font-bold text-rose-700 mb-3">1. Kucing</h4>
+<p class="text-gray-700">
+Memiliki method suara()
+</p>
+</div>
+
+<div class="bg-pink-50 p-6 rounded-3xl shadow">
+<h4 class="font-bold text-pink-700 mb-3">2. Anjing</h4>
+<p class="text-gray-700">
+Method sama, isi berbeda
+</p>
+</div>
+
+<div class="bg-red-50 p-6 rounded-3xl shadow">
+<h4 class="font-bold text-red-700 mb-3">3. Loop</h4>
+<p class="text-gray-700">
+Memanggil object satu per satu
+</p>
+</div>
+
+<div class="bg-orange-50 p-6 rounded-3xl shadow">
+<h4 class="font-bold text-orange-700 mb-3">4. suara()</h4>
+<p class="text-gray-700">
+Output sesuai object
+</p>
+</div>
+
+</div>
+
+<!-- Output -->
+<div class="mt-8 bg-gradient-to-r from-rose-50 to-pink-50 p-8 rounded-[30px] border border-rose-100">
+
+<h4 class="text-2xl font-bold text-rose-700 mb-5">
+🖥 Output
+</h4>
+
+<div class="bg-white p-6 rounded-2xl shadow font-mono space-y-2 text-gray-700">
+<p>Meong</p>
+<p>Guk guk</p>
+</div>
+
+</div>
+
+<!-- Implementasi nyata -->
+<div class="mt-14">
+
+<h3 class="text-3xl font-bold text-rose-700 mb-8">
+🚀 Contoh Implementasi Nyata
+</h3>
+
+<p class="text-lg text-gray-700 leading-9 mb-8 text-justify">
+Berikut contoh polymorphism pada kendaraan.
+Semua kendaraan punya method bergerak(), tetapi hasilnya berbeda.
+</p>
+
+<div class="rounded-[30px] overflow-hidden shadow-2xl">
+
+<div class="bg-slate-800 px-6 py-4 flex gap-3">
+<div class="w-4 h-4 rounded-full bg-red-500"></div>
+<div class="w-4 h-4 rounded-full bg-yellow-400"></div>
+<div class="w-4 h-4 rounded-full bg-green-500"></div>
+</div>
+
+<pre class="bg-slate-950 text-white p-8 text-lg overflow-x-auto"><code>
+class Mobil:
+    def bergerak(self):
+        print("Mobil berjalan di jalan")
+
+class Pesawat:
+    def bergerak(self):
+        print("Pesawat terbang di udara")
+
+class Kapal:
+    def bergerak(self):
+        print("Kapal berlayar di laut")
+
+kendaraan = [Mobil(), Pesawat(), Kapal()]
+
+for item in kendaraan:
+    item.bergerak()
+</code></pre>
+
+</div>
+
+</div>
+
+<!-- Output implementasi -->
+<div class="mt-8 bg-gradient-to-r from-pink-50 to-red-50 p-8 rounded-[30px] border border-pink-100">
+
+<h4 class="text-2xl font-bold text-pink-700 mb-5">
+🖥 Output Implementasi
+</h4>
+
+<div class="bg-white p-6 rounded-2xl shadow font-mono space-y-2 text-gray-700">
+<p>Mobil berjalan di jalan</p>
+<p>Pesawat terbang di udara</p>
+<p>Kapal berlayar di laut</p>
+</div>
+
+</div>
+
+<!-- Analogi -->
+<div class="mt-14 bg-gradient-to-r from-rose-50 to-pink-50 p-8 rounded-[30px] border border-rose-100">
+
+<h3 class="text-3xl font-bold text-rose-700 mb-5">
+🎯 Analogi Polymorphism
+</h3>
+
+<p class="text-lg text-gray-700 leading-9 text-justify">
+Bayangkan tombol power 🔘.
+Pada TV, tombol power menyalakan TV.
+Pada laptop, tombol power menyalakan laptop.
+Nama tombol sama, tetapi efeknya berbeda.
+Itulah polymorphism.
+</p>
+
+</div>
+
+<!-- Manfaat -->
+<div class="mt-14 bg-white p-8 rounded-[30px] shadow-xl">
+
+<h3 class="text-3xl font-bold text-rose-700 mb-5">
+✨ Manfaat Polymorphism
+</h3>
+
+<ul class="space-y-4 text-lg text-gray-700">
+<li>✅ Kode lebih fleksibel</li>
+<li>✅ Mudah diperluas</li>
+<li>✅ Lebih mudah dipelihara</li>
+<li>✅ Mengurangi kode berulang</li>
+</ul>
+
+</div>
+
+<!-- Tips -->
+<div class="mt-14 bg-rose-50 p-8 rounded-[30px] border border-rose-200">
+
+<h3 class="text-3xl font-bold text-rose-700 mb-5">
+💡 Tips Penggunaan
+</h3>
+
+<ul class="space-y-4 text-lg text-gray-700">
+<li>✅ Gunakan nama method yang konsisten</li>
+<li>✅ Pastikan tiap class punya perilaku berbeda</li>
+<li>✅ Cocok dipadukan dengan inheritance</li>
+</ul>
+
+</div>
+
+<!-- Kesimpulan -->
+<div class="mt-14 bg-gradient-to-r from-rose-600 to-pink-600 p-8 rounded-[30px] text-white shadow-xl">
+
+<h3 class="text-3xl font-bold mb-5">
+📚 Kesimpulan
+</h3>
+
+<p class="leading-9 text-lg">
+Polymorphism memungkinkan method yang sama digunakan oleh object berbeda
+dengan hasil yang berbeda. Ini membuat program lebih fleksibel, rapi, dan mudah dikembangkan.
+</p>
+
+</div>
+
+</div>
+</section>
+
+<
+
+<!-- SIMULATOR -->
+<section id="simulator" class="mb-24 scroll-mt-24">
+<div class="text-center py-20 bg-blue-600 rounded-[3rem] text-white shadow-2xl">
+
+<h2 class="text-3xl font-bold mb-6">
+Sudah Paham OOP?
+</h2>
+
+<p class="mb-10 text-blue-100 max-w-md mx-auto">
+Sekarang waktunya mencoba simulator Python interaktif.
+</p>
+
+<a href="index.php?page=simulatoroop"
+class="inline-block bg-white text-blue-600 px-12 py-5 rounded-2xl text-xl font-extrabold hover:scale-105 transition">
+🎮 Mulai Simulator
+</a>
+
+</div>
+</section>
+
+</main>
+
+</body>
+</html>

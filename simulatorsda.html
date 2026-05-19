@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>Simulator Struktur Data & Algoritma</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+body{
+  font-family:'Plus Jakarta Sans',sans-serif;
+}
+
+.topbar{
+  background:white;
+  padding:15px 20px;
+  border-bottom:1px solid #ddd;
+}
+
+.data-box{
+  min-width:70px;
+  min-height:70px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:18px;
+  font-weight:bold;
+  color:white;
+  font-size:18px;
+  transition:.3s;
+  animation:muncul .3s ease;
+}
+
+.stack-box{
+  background:linear-gradient(135deg,#7c3aed,#4f46e5);
+}
+
+.queue-box{
+  background:linear-gradient(135deg,#059669,#0d9488);
+}
+
+.array-box{
+  background:linear-gradient(135deg,#2563eb,#06b6d4);
+}
+
+.sort-box{
+  background:linear-gradient(135deg,#f59e0b,#ef4444);
+}
+
+.active-box{
+  transform:scale(1.1);
+  box-shadow:0 0 0 5px rgba(59,130,246,.2);
+}
+
+@keyframes muncul{
+  from{
+    opacity:0;
+    transform:scale(.7);
+  }
+  to{
+    opacity:1;
+    transform:scale(1);
+  }
+}
+
+textarea{
+  resize:none;
+}
+
+::-webkit-scrollbar{
+  width:8px;
+}
+
+::-webkit-scrollbar-thumb{
+  background:#cbd5e1;
+  border-radius:10px;
+}
+</style>
+
+</head>
+
+<body class="bg-slate-100">
+
+<!-- ================= TOPBAR ================= -->
+<div class="topbar sticky top-0 z-50">
+
+<a href="#"
+onclick="event.preventDefault(); 
+if(typeof loadPage !== 'undefined'){
+   loadPage('struktur-data.html','kelas');
+}else{
+   window.location.href='struktur-data.html';
+}"
+class="group relative inline-flex items-center gap-3 px-6 py-3 rounded-2xl
+bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600
+text-white font-semibold shadow-lg
+hover:scale-105 transition duration-300 overflow-hidden">
+
+<div class="absolute inset-0 bg-white/20 translate-x-[-100%] group-hover:translate-x-[100%] transition duration-700"></div>
+
+<div class="relative z-10 w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center">
+⬅
+</div>
+
+<div class="relative z-10 flex flex-col leading-tight">
+<span class="text-sm text-blue-100">Kembali ke</span>
+<span class="font-bold">Materi Struktur Data</span>
+</div>
+
+</a>
+
+</div>
+
+<!-- ================= MAIN ================= -->
+<div class="min-h-screen p-6">
+
+<div class="max-w-7xl mx-auto">
+
+<!-- HEADER -->
+<div class="bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 rounded-3xl p-8 text-white shadow-xl mb-8">
+<h1 class="text-4xl font-bold mb-3">
+🧠 Simulator Struktur Data & Algoritma
+</h1>
+
+<p class="text-indigo-100 text-lg">
+Belajar Array, Stack, Queue, Linked List, Sorting, dan Searching secara interaktif.
+</p>
+</div>
+
+<!-- MENU -->
+<div class="grid md:grid-cols-3 lg:grid-cols-6 gap-4 mb-8">
+
+<button onclick="show('array')" class="menuBtn bg-white rounded-2xl p-5 shadow-lg hover:scale-105 transition">
+<div class="text-4xl mb-3">📦</div>
+<h3 class="font-bold">Array</h3>
+</button>
+
+<button onclick="show('stack')" class="menuBtn bg-white rounded-2xl p-5 shadow-lg hover:scale-105 transition">
+<div class="text-4xl mb-3">🥞</div>
+<h3 class="font-bold">Stack</h3>
+</button>
+
+<button onclick="show('queue')" class="menuBtn bg-white rounded-2xl p-5 shadow-lg hover:scale-105 transition">
+<div class="text-4xl mb-3">🚶</div>
+<h3 class="font-bold">Queue</h3>
+</button>
+
+<button onclick="show('linkedlist')" class="menuBtn bg-white rounded-2xl p-5 shadow-lg hover:scale-105 transition">
+<div class="text-4xl mb-3">🔗</div>
+<h3 class="font-bold">Linked List</h3>
+</button>
+
+<button onclick="show('sorting')" class="menuBtn bg-white rounded-2xl p-5 shadow-lg hover:scale-105 transition">
+<div class="text-4xl mb-3">📊</div>
+<h3 class="font-bold">Sorting</h3>
+</button>
+
+<button onclick="show('searching')" class="menuBtn bg-white rounded-2xl p-5 shadow-lg hover:scale-105 transition">
+<div class="text-4xl mb-3">🔍</div>
+<h3 class="font-bold">Searching</h3>
+</button>
+
+</div>
+
+<!-- CONTENT -->
+<div class="grid lg:grid-cols-2 gap-8">
+
+<!-- MATERI -->
+<div class="bg-white rounded-3xl shadow-xl overflow-hidden">
+
+<div class="bg-slate-900 text-white px-6 py-4">
+<h2 class="font-bold text-xl">
+📘 Materi
+</h2>
+</div>
+
+<div id="materi" class="p-8 leading-relaxed text-slate-700 min-h-[650px]">
+
+<h2 class="text-3xl font-bold mb-4 text-slate-800">
+Selamat Datang 👋
+</h2>
+
+<p class="mb-4">
+Pilih salah satu materi di atas untuk memulai simulasi struktur data dan algoritma.
+</p>
+
+<div class="grid grid-cols-2 gap-4 mt-6">
+
+<div class="bg-blue-50 p-5 rounded-2xl">
+<h3 class="font-bold mb-2">📦 Struktur Data</h3>
+<p class="text-sm">
+Cara menyimpan dan mengelola data.
+</p>
+</div>
+
+<div class="bg-purple-50 p-5 rounded-2xl">
+<h3 class="font-bold mb-2">⚡ Algoritma</h3>
+<p class="text-sm">
+Langkah penyelesaian masalah.
+</p>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- SIMULATOR -->
+<div class="bg-white rounded-3xl shadow-xl overflow-hidden">
+
+<div class="bg-slate-800 text-white px-6 py-4 flex justify-between items-center">
+<h2 class="font-bold text-xl">
+💻 Simulator
+</h2>
+
+<button onclick="resetData()"
+class="bg-red-500 hover:bg-red-600 px-4 py-2 rounded-xl text-sm">
+Reset
+</button>
+</div>
+
+<div class="p-8">
+
+<div id="simulator">
+
+<div class="bg-slate-50 border-2 border-dashed border-slate-300 rounded-3xl h-[550px] flex items-center justify-center text-slate-400 text-center p-10">
+Pilih materi terlebih dahulu untuk memulai simulasi.
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+let data = [];
+let currentType = "";
+
+function resetData(){
+  data = [];
+
+  const view = document.getElementById('view');
+  const result = document.getElementById('result');
+
+  if(view) view.innerHTML = "";
+  if(result) result.innerHTML = "";
+}
+
+function show(type){
+
+currentType = type;
+data = [];
+
+const materi = document.getElementById('materi');
+const simulator = document.getElementById('simulator');
+
+
+// ================= ARRAY =================
+if(type === 'array'){
+
+materi.innerHTML = `
+<h2 class="text-3xl font-bold mb-5 text-blue-700">
+📦 Array
+</h2>
+
+<p class="mb-4">
+Array adalah struktur data yang menyimpan banyak nilai dalam satu variabel.
+</p>
+
+<div class="bg-blue-50 p-5 rounded-2xl mb-5">
+<h3 class="font-bold mb-3">Karakteristik Array:</h3>
+
+<ul class="space-y-2">
+<li>✔ Data tersusun berurutan</li>
+<li>✔ Memiliki index dimulai dari 0</li>
+<li>✔ Akses data sangat cepat</li>
+<li>✔ Cocok untuk data tetap</li>
+</ul>
+</div>
+
+<div class="bg-slate-100 p-5 rounded-2xl">
+<h3 class="font-bold mb-2">Contoh:</h3>
+<p class="font-mono text-blue-600">
+[10, 20, 30, 40]
+</p>
+</div>
+`;
+
+simulator.innerHTML = `
+<div class="space-y-5">
+
+<input id="val"
+type="text"
+placeholder="Masukkan data"
+class="w-full border-2 border-slate-200 rounded-2xl px-5 py-4 outline-none focus:border-blue-500">
+
+<div class="flex gap-4 flex-wrap">
+
+<button onclick="addArray()"
+class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-3 rounded-2xl font-bold">
+Tambah Data
+</button>
+
+<button onclick="removeArray()"
+class="bg-red-500 hover:bg-red-600 text-white px-5 py-3 rounded-2xl font-bold">
+Hapus Terakhir
+</button>
+
+<button onclick="updateArray()"
+class="bg-green-600 hover:bg-green-700 text-white px-5 py-3 rounded-2xl font-bold">
+Update Index 0
+</button>
+
+</div>
+
+<div id="result" class="text-sm text-slate-600"></div>
+
+<div id="view" class="flex flex-wrap gap-4 pt-4"></div>
+
+</div>
+`;
+
+}
+
+
+// ================= STACK =================
+if(type === 'stack'){
+
+materi.innerHTML = `
+<h2 class="text-3xl font-bold mb-5 text-purple-700">
+🥞 Stack
+</h2>
+
+<p class="mb-4">
+Stack menggunakan konsep <b>LIFO</b> (Last In First Out).
+</p>
+
+<div class="bg-purple-50 p-5 rounded-2xl mb-5">
+<h3 class="font-bold mb-3">Operasi Stack:</h3>
+
+<ul class="space-y-2">
+<li>✔ Push → menambah data</li>
+<li>✔ Pop → menghapus data terakhir</li>
+<li>✔ Peek → melihat data paling atas</li>
+</ul>
+</div>
+
+<div class="bg-slate-100 p-5 rounded-2xl">
+<p class="font-bold mb-2">Ilustrasi:</p>
+<p>
+Data terakhir masuk akan keluar pertama.
+</p>
+</div>
+`;
+
+simulator.innerHTML = `
+<div class="space-y-5">
+
+<input id="val"
+type="text"
+placeholder="Masukkan data stack"
+class="w-full border-2 border-slate-200 rounded-2xl px-5 py-4 outline-none focus:border-purple-500">
+
+<div class="flex gap-4 flex-wrap">
+
+<button onclick="pushData()"
+class="bg-purple-600 hover:bg-purple-700 text-white px-5 py-3 rounded-2xl font-bold">
+Push
+</button>
+
+<button onclick="popData()"
+class="bg-red-500 hover:bg-red-600 text-white px-5 py-3 rounded-2xl font-bold">
+Pop
+</button>
+
+<button onclick="peekData()"
+class="bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-3 rounded-2xl font-bold">
+Peek
+</button>
+
+</div>
+
+<div id="result"></div>
+
+<div id="view"
+class="flex flex-col-reverse items-center gap-3 pt-5">
+</div>
+
+</div>
+`;
+
+}
+
+
+// ================= QUEUE =================
+if(type === 'queue'){
+
+materi.innerHTML = `
+<h2 class="text-3xl font-bold mb-5 text-emerald-700">
+🚶 Queue
+</h2>
+
+<p class="mb-4">
+Queue menggunakan konsep <b>FIFO</b> (First In First Out).
+</p>
+
+<div class="bg-emerald-50 p-5 rounded-2xl mb-5">
+<h3 class="font-bold mb-3">Operasi Queue:</h3>
+
+<ul class="space-y-2">
+<li>✔ Enqueue → tambah data</li>
+<li>✔ Dequeue → hapus data depan</li>
+<li>✔ Front → melihat data depan</li>
+</ul>
+</div>
+
+<div class="bg-slate-100 p-5 rounded-2xl">
+<p>
+Data pertama masuk akan keluar pertama.
+</p>
+</div>
+`;
+
+simulator.innerHTML = `
+<div class="space-y-5">
+
+<input id="val"
+type="text"
+placeholder="Masukkan data queue"
+class="w-full border-2 border-slate-200 rounded-2xl px-5 py-4 outline-none focus:border-emerald-500">
+
+<div class="flex gap-4 flex-wrap">
+
+<button onclick="enqueue()"
+class="bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-3 rounded-2xl font-bold">
+Enqueue
+</button>
+
+<button onclick="dequeue()"
+class="bg-red-500 hover:bg-red-600 text-white px-5 py-3 rounded-2xl font-bold">
+Dequeue
+</button>
+
+<button onclick="frontQueue()"
+class="bg-cyan-600 hover:bg-cyan-700 text-white px-5 py-3 rounded-2xl font-bold">
+Front
+</button>
+
+</div>
+
+<div id="result"></div>
+
+<div id="view"
+class="flex gap-4 flex-wrap pt-4">
+</div>
+
+</div>
+`;
+
+}
+
+
+// ================= LINKED LIST =================
+if(type === 'linkedlist'){
+
+materi.innerHTML = `
+<h2 class="text-3xl font-bold mb-5 text-pink-700">
+🔗 Linked List
+</h2>
+
+<p class="mb-4">
+Linked List adalah struktur data yang node-node nya saling terhubung.
+</p>
+
+<div class="bg-pink-50 p-5 rounded-2xl mb-5">
+
+<h3 class="font-bold mb-3">Karakteristik:</h3>
+
+<ul class="space-y-2">
+<li>✔ Setiap node memiliki data</li>
+<li>✔ Node terhubung dengan pointer/link</li>
+<li>✔ Fleksibel untuk tambah/hapus data</li>
+</ul>
+
+</div>
+
+<div class="bg-slate-100 p-5 rounded-2xl">
+<p class="font-mono">
+10 → 20 → 30 → NULL
+</p>
+</div>
+`;
+
+simulator.innerHTML = `
+<div class="space-y-5">
+
+<input id="val"
+type="text"
+placeholder="Masukkan node"
+class="w-full border-2 border-slate-200 rounded-2xl px-5 py-4 outline-none focus:border-pink-500">
+
+<div class="flex gap-4 flex-wrap">
+
+<button onclick="addNode()"
+class="bg-pink-600 hover:bg-pink-700 text-white px-5 py-3 rounded-2xl font-bold">
+Tambah Node
+</button>
+
+<button onclick="removeNode()"
+class="bg-red-500 hover:bg-red-600 text-white px-5 py-3 rounded-2xl font-bold">
+Hapus Node
+</button>
+
+</div>
+
+<div id="view"
+class="flex flex-wrap gap-3 items-center text-2xl font-bold pt-6">
+</div>
+
+</div>
+`;
+
+}
+
+
+// ================= SORTING =================
+if(type === 'sorting'){
+
+materi.innerHTML = `
+<h2 class="text-3xl font-bold mb-5 text-orange-600">
+📊 Bubble Sort
+</h2>
+
+<p class="mb-4">
+Bubble Sort mengurutkan data dengan membandingkan dua data berdekatan lalu menukarnya.
+</p>
+
+<div class="bg-orange-50 p-5 rounded-2xl mb-5">
+
+<h3 class="font-bold mb-3">Langkah:</h3>
+
+<ul class="space-y-2">
+<li>✔ Bandingkan data</li>
+<li>✔ Tukar jika salah urutan</li>
+<li>✔ Ulangi sampai rapi</li>
+</ul>
+
+</div>
+
+<div class="bg-slate-100 p-5 rounded-2xl">
+<p class="font-mono">
+5,3,1,8 → 1,3,5,8
+</p>
+</div>
+`;
+
+simulator.innerHTML = `
+<div class="space-y-5">
+
+<input id="val"
+type="text"
+placeholder="Contoh: 5,3,1,8"
+class="w-full border-2 border-slate-200 rounded-2xl px-5 py-4 outline-none focus:border-orange-500">
+
+<button onclick="bubbleSort()"
+class="bg-orange-500 hover:bg-orange-600 text-white px-5 py-3 rounded-2xl font-bold">
+Urutkan Data
+</button>
+
+<div id="result"></div>
+
+<div id="view"
+class="flex flex-wrap gap-4 pt-4">
+</div>
+
+</div>
+`;
+
+}
+
+
+// ================= SEARCHING =================
+if(type === 'searching'){
+
+materi.innerHTML = `
+<h2 class="text-3xl font-bold mb-5 text-cyan-700">
+🔍 Linear Search
+</h2>
+
+<p class="mb-4">
+Linear Search mencari data satu per satu dari awal sampai ditemukan.
+</p>
+
+<div class="bg-cyan-50 p-5 rounded-2xl mb-5">
+
+<h3 class="font-bold mb-3">Langkah:</h3>
+
+<ul class="space-y-2">
+<li>✔ Mulai dari index pertama</li>
+<li>✔ Bandingkan data</li>
+<li>✔ Berhenti jika ditemukan</li>
+</ul>
+
+</div>
+
+<div class="bg-slate-100 p-5 rounded-2xl">
+<p class="font-mono">
+10,20,30 → cari 20
+</p>
+</div>
+`;
+
+simulator.innerHTML = `
+<div class="space-y-5">
+
+<input id="val"
+type="text"
+placeholder="Contoh: 10,20,30"
+class="w-full border-2 border-slate-200 rounded-2xl px-5 py-4 outline-none focus:border-cyan-500">
+
+<input id="target"
+type="number"
+placeholder="Cari angka"
+class="w-full border-2 border-slate-200 rounded-2xl px-5 py-4 outline-none focus:border-cyan-500">
+
+<button onclick="linearSearch()"
+class="bg-cyan-600 hover:bg-cyan-700 text-white px-5 py-3 rounded-2xl font-bold">
+Cari Data
+</button>
+
+<div id="result"></div>
+
+<div id="view"
+class="flex flex-wrap gap-4 pt-4">
+</div>
+
+</div>
+`;
+
+}
+
+}
+
+
+// ================= ARRAY =================
+function addArray(){
+
+let val = document.getElementById('val').value.trim();
+
+if(val === ''){
+alert('Masukkan data!');
+return;
+}
+
+data.push(val);
+
+renderArray();
+
+document.getElementById('val').value = '';
+
+}
+
+function removeArray(){
+
+data.pop();
+
+renderArray();
+
+}
+
+function updateArray(){
+
+if(data.length === 0){
+alert('Array kosong!');
+return;
+}
+
+data[0] = "UPDATED";
+
+renderArray();
+
+}
+
+
+// ================= STACK =================
+function pushData(){
+
+let val = document.getElementById('val').value.trim();
+
+if(val === ''){
+alert('Masukkan data!');
+return;
+}
+
+data.push(val);
+
+renderStack();
+
+document.getElementById('val').value = '';
+
+}
+
+function popData(){
+
+if(data.length === 0){
+alert('Stack kosong!');
+return;
+}
+
+let removed = data.pop();
+
+renderStack();
+
+document.getElementById('result').innerHTML = `
+<div class="bg-red-50 text-red-700 p-4 rounded-2xl">
+Data keluar: <b>${removed}</b>
+</div>
+`;
+
+}
+
+function peekData(){
+
+if(data.length === 0){
+alert('Stack kosong!');
+return;
+}
+
+document.getElementById('result').innerHTML = `
+<div class="bg-indigo-50 text-indigo-700 p-4 rounded-2xl">
+Data teratas: <b>${data[data.length-1]}</b>
+</div>
+`;
+
+}
+
+
+// ================= QUEUE =================
+function enqueue(){
+
+let val = document.getElementById('val').value.trim();
+
+if(val === ''){
+alert('Masukkan data!');
+return;
+}
+
+data.push(val);
+
+renderQueue();
+
+document.getElementById('val').value = '';
+
+}
+
+function dequeue(){
+
+if(data.length === 0){
+alert('Queue kosong!');
+return;
+}
+
+let removed = data.shift();
+
+renderQueue();
+
+document.getElementById('result').innerHTML = `
+<div class="bg-red-50 text-red-700 p-4 rounded-2xl">
+Data keluar: <b>${removed}</b>
+</div>
+`;
+
+}
+
+function frontQueue(){
+
+if(data.length === 0){
+alert('Queue kosong!');
+return;
+}
+
+document.getElementById('result').innerHTML = `
+<div class="bg-cyan-50 text-cyan-700 p-4 rounded-2xl">
+Data depan: <b>${data[0]}</b>
+</div>
+`;
+
+}
+
+
+// ================= LINKED LIST =================
+function addNode(){
+
+let val = document.getElementById('val').value.trim();
+
+if(val === ''){
+alert('Masukkan node!');
+return;
+}
+
+data.push(val);
+
+renderLinked();
+
+document.getElementById('val').value = '';
+
+}
+
+function removeNode(){
+
+if(data.length === 0){
+alert('Linked List kosong!');
+return;
+}
+
+data.pop();
+
+renderLinked();
+
+}
+
+
+// ================= SORTING =================
+function bubbleSort(){
+
+let input = document.getElementById('val').value.trim();
+
+if(input === ''){
+alert('Masukkan angka!');
+return;
+}
+
+data = input.split(',').map(Number);
+
+for(let i=0;i<data.length;i++){
+
+for(let j=0;j<data.length-i-1;j++){
+
+if(data[j] > data[j+1]){
+
+[data[j],data[j+1]] = [data[j+1],data[j]];
+
+}
+
+}
+
+}
+
+document.getElementById('result').innerHTML = `
+<div class="bg-orange-50 text-orange-700 p-4 rounded-2xl">
+Data berhasil diurutkan menggunakan Bubble Sort.
+</div>
+`;
+
+renderSort();
+
+}
+
+
+// ================= SEARCHING =================
+function linearSearch(){
+
+let arr = document.getElementById('val').value
+.split(',')
+.map(Number);
+
+let target = Number(document.getElementById('target').value);
+
+let found = arr.indexOf(target);
+
+data = arr;
+
+renderSearch(found);
+
+if(found !== -1){
+
+document.getElementById('result').innerHTML = `
+<div class="bg-green-50 text-green-700 p-4 rounded-2xl">
+Data ditemukan pada index <b>${found}</b>
+</div>
+`;
+
+}else{
+
+document.getElementById('result').innerHTML = `
+<div class="bg-red-50 text-red-700 p-4 rounded-2xl">
+Data tidak ditemukan.
+</div>
+`;
+
+}
+
+}
+
+
+// ================= RENDER =================
+function renderArray(){
+
+document.getElementById('view').innerHTML =
+data.map((d,i)=>`
+<div class="flex flex-col items-center">
+<div class="data-box array-box">
+${d}
+</div>
+
+<div class="mt-2 text-sm text-slate-500">
+Index ${i}
+</div>
+</div>
+`).join('');
+
+}
+
+function renderStack(){
+
+document.getElementById('view').innerHTML =
+data.map((d,i)=>`
+<div class="data-box stack-box ${i===data.length-1?'active-box':''}">
+${d}
+</div>
+`).join('');
+
+}
+
+function renderQueue(){
+
+document.getElementById('view').innerHTML =
+data.map((d,i)=>`
+<div class="flex flex-col items-center">
+
+<div class="data-box queue-box ${i===0?'active-box':''}">
+${d}
+</div>
+
+<div class="text-xs mt-2 text-slate-500">
+${i===0?'Front':''}
+</div>
+
+</div>
+`).join('');
+
+}
+
+function renderLinked(){
+
+document.getElementById('view').innerHTML =
+data.map(d=>`
+<div class="flex items-center gap-3">
+
+<div class="bg-pink-600 text-white px-6 py-4 rounded-2xl shadow-lg">
+${d}
+</div>
+
+<div class="text-pink-600 text-3xl">
+→
+</div>
+
+</div>
+`).join('') + `
+<div class="bg-slate-800 text-white px-6 py-4 rounded-2xl">
+NULL
+</div>
+`;
+
+}
+
+function renderSort(){
+
+document.getElementById('view').innerHTML =
+data.map(d=>`
+<div class="data-box sort-box">
+${d}
+</div>
+`).join('');
+
+}
+
+function renderSearch(found){
+
+document.getElementById('view').innerHTML =
+data.map((d,i)=>`
+<div class="data-box array-box ${i===found?'active-box':''}">
+${d}
+</div>
+`).join('');
+
+}
+
+</script>
+
+</body>
+</html>

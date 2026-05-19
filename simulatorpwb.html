@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>Simulator Python Backend</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+
+textarea{
+    tab-size:4;
+}
+
+.output{
+    white-space:pre-wrap;
+}
+
+</style>
+
+</head>
+
+<body class="bg-slate-950 overflow-x-hidden">
+
+<!-- SECTION SIMULATOR -->
+<section class="relative min-h-screen py-16 px-6 overflow-hidden">
+
+    <!-- Background -->
+    <div class="absolute inset-0 bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50"></div>
+
+    <!-- Decoration -->
+    <div class="absolute top-20 left-20 w-72 h-72 bg-blue-300 rounded-full blur-3xl opacity-20 animate-pulse"></div>
+    <div class="absolute bottom-20 right-20 w-72 h-72 bg-purple-300 rounded-full blur-3xl opacity-20 animate-pulse"></div>
+
+    <div class="relative max-w-7xl mx-auto">
+
+        <!-- BACK BUTTON -->
+        <div class="mb-8">
+
+            <a href="#"
+               onclick="event.preventDefault();
+
+               if(typeof loadPage !== 'undefined'){
+                    loadPage('python-backend.html','kelas');
+               }else{
+                    window.location.href='python-backend.html';
+               }"
+
+               class="inline-flex items-center gap-3 px-6 py-4
+                      bg-gradient-to-r from-blue-600 to-cyan-500
+                      text-white rounded-2xl font-bold shadow-xl
+                      hover:scale-105 hover:shadow-2xl transition duration-300">
+
+                ⬅ Kembali ke Materi Python Backend
+
+            </a>
+
+        </div>
+
+        <!-- HEADER -->
+        <div class="text-center mb-12">
+
+            <span class="px-5 py-2 bg-white rounded-full shadow-md text-blue-600 font-semibold">
+                🐍 Backend Simulator
+            </span>
+
+            <h1 class="text-5xl font-black mt-6 mb-4 bg-gradient-to-r from-blue-600 to-cyan-500 bg-clip-text text-transparent">
+
+                Simulator Python Backend
+
+            </h1>
+
+            <p class="text-gray-600 max-w-3xl mx-auto text-lg leading-relaxed">
+
+                Belajar konsep Request, Response, API, JSON, Login,
+                Database, dan Backend Python secara interaktif.
+
+            </p>
+
+        </div>
+
+        <!-- MAIN GRID -->
+        <div class="grid lg:grid-cols-2 gap-8">
+
+            <!-- EDITOR -->
+            <div class="bg-slate-900 rounded-3xl shadow-2xl overflow-hidden border border-slate-700">
+
+                <!-- TOP -->
+                <div class="flex items-center justify-between px-6 py-4 bg-slate-800 border-b border-slate-700">
+
+                    <h2 class="text-cyan-400 font-bold text-xl">
+                        💻 Simulator Backend Python
+                    </h2>
+
+                    <div class="flex gap-2">
+                        <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                        <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                        <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                    </div>
+
+                </div>
+
+                <!-- TEXTAREA -->
+                <div class="p-6">
+
+<textarea id="editor"
+class="w-full h-[450px] bg-black text-green-400 rounded-2xl p-5
+font-mono text-sm border border-slate-700 outline-none
+focus:ring-2 focus:ring-cyan-500 resize-none">
+
+# Contoh Backend Login Python
+
+request = {
+    "username": "admin",
+    "password": "12345"
+}
+
+print("📥 Request diterima server")
+print(request)
+
+if request["username"] == "admin" and request["password"] == "12345":
+
+    response = {
+        "status": "success",
+        "message": "Login berhasil",
+        "token": "abc123"
+    }
+
+else:
+
+    response = {
+        "status": "failed",
+        "message": "Username atau password salah"
+    }
+
+print()
+print("📤 Response JSON dikirim ke frontend")
+print(response)
+
+</textarea>
+
+                    <!-- BUTTONS -->
+                    <div class="flex flex-wrap gap-4 mt-6">
+
+                        <button onclick="jalankan()"
+                            class="px-6 py-3 rounded-xl bg-green-500 text-white font-bold hover:scale-105 transition shadow-lg">
+
+                            ▶ Jalankan
+
+                        </button>
+
+                        <button onclick="bersihkan()"
+                            class="px-6 py-3 rounded-xl bg-red-500 text-white font-bold hover:scale-105 transition shadow-lg">
+
+                            🗑 Bersihkan
+
+                        </button>
+
+                        <button onclick="contohLogin()"
+                            class="px-5 py-3 rounded-xl bg-blue-500 text-white font-bold hover:scale-105 transition">
+
+                            Login API
+
+                        </button>
+
+                        <button onclick="contohJSON()"
+                            class="px-5 py-3 rounded-xl bg-indigo-500 text-white font-bold hover:scale-105 transition">
+
+                            JSON
+
+                        </button>
+
+                        <button onclick="contohDatabase()"
+                            class="px-5 py-3 rounded-xl bg-purple-500 text-white font-bold hover:scale-105 transition">
+
+                            Database
+
+                        </button>
+
+                        <button onclick="contohRequest()"
+                            class="px-5 py-3 rounded-xl bg-cyan-500 text-white font-bold hover:scale-105 transition">
+
+                            Request
+
+                        </button>
+
+                        <button onclick="contohDjango()"
+                            class="px-5 py-3 rounded-xl bg-orange-500 text-white font-bold hover:scale-105 transition">
+
+                            Django
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- OUTPUT -->
+            <div class="bg-slate-900 rounded-3xl shadow-2xl overflow-hidden border border-slate-700">
+
+                <!-- TOP -->
+                <div class="flex items-center justify-between px-6 py-4 bg-slate-800 border-b border-slate-700">
+
+                    <h2 class="text-cyan-400 font-bold text-xl">
+                        🖥 Output Server
+                    </h2>
+
+                    <span class="px-4 py-2 bg-green-500/20 text-green-400 rounded-full text-sm font-bold">
+                        ● SERVER ONLINE
+                    </span>
+
+                </div>
+
+                <!-- OUTPUT -->
+                <div class="p-6">
+
+                    <div id="output"
+                         class="output w-full h-[450px] overflow-auto
+                                bg-black text-white rounded-2xl p-5
+                                border border-slate-700 font-mono text-sm">
+
+🚀 Server siap menerima request...
+
+                    </div>
+
+                    <!-- FLOW -->
+                    <div class="grid md:grid-cols-3 gap-4 mt-6">
+
+                        <div class="bg-slate-800 rounded-2xl p-5 border border-slate-700 text-center">
+
+                            <div class="text-4xl mb-3">
+                                📥
+                            </div>
+
+                            <h3 class="font-bold text-cyan-400 mb-2">
+                                Request
+                            </h3>
+
+                            <p class="text-gray-400 text-sm">
+                                Frontend mengirim data ke server
+                            </p>
+
+                        </div>
+
+                        <div class="bg-slate-800 rounded-2xl p-5 border border-slate-700 text-center">
+
+                            <div class="text-4xl mb-3">
+                                ⚙
+                            </div>
+
+                            <h3 class="font-bold text-cyan-400 mb-2">
+                                Process
+                            </h3>
+
+                            <p class="text-gray-400 text-sm">
+                                Python memproses logika backend
+                            </p>
+
+                        </div>
+
+                        <div class="bg-slate-800 rounded-2xl p-5 border border-slate-700 text-center">
+
+                            <div class="text-4xl mb-3">
+                                📤
+                            </div>
+
+                            <h3 class="font-bold text-cyan-400 mb-2">
+                                Response
+                            </h3>
+
+                            <p class="text-gray-400 text-sm">
+                                JSON dikirim kembali ke frontend
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- INFO -->
+        <div class="grid md:grid-cols-2 gap-8 mt-10">
+
+            <!-- CARA PAKAI -->
+            <div class="bg-white rounded-3xl shadow-xl p-8">
+
+                <h3 class="text-2xl font-bold text-blue-600 mb-5">
+                    📘 Cara Menggunakan
+                </h3>
+
+                <ul class="space-y-4 text-gray-700">
+
+                    <li>✅ Edit kode Python backend di editor.</li>
+                    <li>✅ Klik tombol ▶ Jalankan.</li>
+                    <li>✅ Lihat hasil output server.</li>
+                    <li>✅ Pelajari konsep backend dan API.</li>
+                    <li>✅ Coba berbagai simulasi backend.</li>
+
+                </ul>
+
+            </div>
+
+            <!-- KONSEP -->
+            <div class="bg-white rounded-3xl shadow-xl p-8">
+
+                <h3 class="text-2xl font-bold text-purple-600 mb-5">
+                    🌐 Konsep Backend
+                </h3>
+
+                <ul class="space-y-4 text-gray-700">
+
+                    <li>🔐 Login dan autentikasi pengguna</li>
+                    <li>📦 Mengelola JSON dan API</li>
+                    <li>🗄 Mengakses database</li>
+                    <li>⚡ Mengatur request dan response</li>
+                    <li>🛡 Menjaga keamanan aplikasi</li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<script>
+
+const output = document.getElementById("output");
+
+/* ====================================
+   FORMAT OUTPUT
+==================================== */
+
+function tampilkan(data){
+
+    if(typeof data === "object"){
+
+        return JSON.stringify(data, null, 2);
+
+    }
+
+    return String(data);
+
+}
+
+/* ====================================
+   JALANKAN PYTHON SIMULATOR
+==================================== */
+
+function jalankan(){
+
+    output.textContent =
+    "⏳ Python backend sedang berjalan...\n\n";
+
+    const kode =
+    document.getElementById("editor").value;
+
+    try{
+
+        let hasil = "";
+
+        function print(...args){
+
+            if(args.length === 0){
+
+                hasil += "\n";
+                return;
+
+            }
+
+            hasil += args.map(item =>
+                tampilkan(item)
+            ).join(" ") + "\n";
+
+        }
+
+        let kodeJS = kode;
+
+        kodeJS = kodeJS.replace(/#(.*)/g, '// $1');
+
+        kodeJS = kodeJS.replace(
+            /for\s+(\w+)\s+in\s+(\w+)\s*:/g,
+            'for (let $1 of $2) {'
+        );
+
+        kodeJS = kodeJS.replace(
+            /if\s+(.*)\s*:/g,
+            'if ($1) {'
+        );
+
+        kodeJS = kodeJS.replace(
+            /else\s*:/g,
+            '} else {'
+        );
+
+        kodeJS = kodeJS.replace(
+            /print\s*\(/g,
+            'print('
+        );
+
+        // Tambahkan penutup otomatis
+        let totalIf =
+        (kodeJS.match(/if \(/g) || []).length;
+
+        let totalFor =
+        (kodeJS.match(/for \(/g) || []).length;
+
+        for(let i=0;i<totalIf + totalFor;i++){
+
+            kodeJS += "\n}";
+
+        }
+
+        eval(kodeJS);
+
+        output.textContent =
+        hasil || "✅ Program berhasil dijalankan";
+
+    }catch(error){
+
+        output.textContent =
+`❌ ERROR SERVER:
+
+${error.message}
+
+💡 Tips:
+- Gunakan print()
+- Periksa tanda :
+- Pastikan format dictionary benar`;
+
+    }
+
+}
+
+/* ====================================
+   CLEAR
+==================================== */
+
+function bersihkan(){
+
+    output.textContent =
+    "🧹 Output server dibersihkan...";
+
+}
+
+/* ====================================
+   CONTOH LOGIN
+==================================== */
+
+function contohLogin(){
+
+document.getElementById("editor").value =
+`# Simulasi Login Backend
+
+request = {
+    "username":"juni",
+    "password":"12345"
+}
+
+print("📥 Request Login")
+print(request)
+
+if request["password"] == "12345":
+
+    response = {
+        "status":"success",
+        "message":"Login berhasil"
+    }
+
+else:
+
+    response = {
+        "status":"failed",
+        "message":"Password salah"
+    }
+
+print()
+print("📤 JSON Response")
+print(response)
+`;
+
+}
+
+/* ====================================
+   CONTOH JSON
+==================================== */
+
+function contohJSON(){
+
+document.getElementById("editor").value =
+`# Simulasi JSON API
+
+data = {
+    "id":1,
+    "nama":"Juniati",
+    "kelas":"XI RPL"
+}
+
+print("📦 Data JSON")
+print(data)
+
+print()
+print("📤 Dikirim ke Frontend")
+`;
+
+}
+
+/* ====================================
+   CONTOH DATABASE
+==================================== */
+
+function contohDatabase(){
+
+document.getElementById("editor").value =
+`# Simulasi Database Backend
+
+database = [
+    {"nama":"Andi"},
+    {"nama":"Budi"},
+    {"nama":"Salsa"}
+]
+
+print("📂 Mengambil Data Database")
+print()
+
+for siswa in database:
+
+    print("Nama:", siswa["nama"])
+
+print()
+print("✅ Data berhasil diambil")
+`;
+
+}
+
+/* ====================================
+   REQUEST RESPONSE
+==================================== */
+
+function contohRequest(){
+
+document.getElementById("editor").value =
+`# Request dan Response
+
+request = {
+    "halaman":"profil"
+}
+
+print("📥 Browser meminta halaman profil")
+print(request)
+
+print()
+print("⚙ Python memproses data...")
+
+response = {
+    "nama":"Juniati",
+    "umur":17,
+    "status":"aktif"
+}
+
+print()
+print("📤 Response dikirim")
+print(response)
+`;
+
+}
+
+/* ====================================
+   DJANGO
+==================================== */
+
+function contohDjango(){
+
+document.getElementById("editor").value =
+`# Simulasi Django Backend
+
+print("🚀 Django Server Running...")
+print()
+
+url = "/api/users"
+
+print("📥 Request ke:", url)
+
+response = {
+    "status":"success",
+    "total_user":120
+}
+
+print()
+print("📤 JSON Response")
+print(response)
+`;
+
+}
+
+</script>
+
+</body>
+</html>

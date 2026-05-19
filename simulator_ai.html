@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>Simulator Machine Learning</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+  font-family:'Plus Jakarta Sans',sans-serif;
+}
+
+.editor{
+  font-family:'JetBrains Mono',monospace;
+}
+
+textarea{
+  tab-size:2;
+}
+
+pre{
+  font-family:'JetBrains Mono',monospace;
+}
+
+</style>
+</head>
+
+<body class="bg-slate-100 text-slate-800">
+
+<!-- ================= TOPBAR ================= -->
+<div class="sticky top-0 z-50 bg-white border-b border-slate-200 shadow-sm">
+
+  <div class="max-w-7xl mx-auto px-6 py-4 flex flex-wrap gap-4 items-center justify-between">
+
+    <a href="#"
+onclick="event.preventDefault();
+if(typeof loadPage !== 'undefined'){
+   loadPage('ai.html','ai');
+}else{
+   window.location.href='ai.html';
+}"
+class="group relative inline-flex items-center gap-3 px-6 py-3 rounded-2xl
+bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600
+text-white font-semibold shadow-lg hover:scale-105 transition duration-300 overflow-hidden">
+
+      <div class="absolute inset-0 bg-white/20 translate-x-[-100%] group-hover:translate-x-[100%] transition duration-700"></div>
+
+      <div class="relative z-10 w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center">
+        ⬅
+      </div>
+
+      <div class="relative z-10 flex flex-col leading-tight">
+        <span class="text-sm text-blue-100">Kembali ke</span>
+        <span class="font-bold">Materi AI & ML</span>
+      </div>
+
+    </a>
+
+    <button id="runBtn"
+    class="px-6 py-3 rounded-2xl bg-green-600 hover:bg-green-700 text-white font-bold shadow-lg transition flex items-center gap-2">
+      ▶ Jalankan Program
+    </button>
+
+  </div>
+
+</div>
+
+<!-- ================= MAIN ================= -->
+<div class="min-h-screen p-6">
+
+  <div class="max-w-7xl mx-auto">
+
+    <!-- HERO -->
+    <div class="bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 rounded-3xl p-8 text-white shadow-2xl mb-8">
+
+      <div class="flex flex-wrap items-center justify-between gap-6">
+
+        <div>
+          <h1 class="text-4xl font-extrabold mb-3">
+            🤖 Simulator Machine Learning
+          </h1>
+
+          <p class="text-blue-100 text-lg">
+            Belajar Linear Regression, KNN, dan K-Means secara interaktif.
+          </p>
+        </div>
+
+        <div class="bg-white/10 backdrop-blur-md rounded-2xl p-5 border border-white/20">
+          <div class="text-sm text-blue-100 mb-2">
+            Materi:
+          </div>
+
+          <div class="flex gap-3 flex-wrap">
+            <span class="px-4 py-2 rounded-xl bg-white/20">📈 Regression</span>
+            <span class="px-4 py-2 rounded-xl bg-white/20">🎯 Classification</span>
+            <span class="px-4 py-2 rounded-xl bg-white/20">🔵 Clustering</span>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- MODE -->
+    <div class="flex flex-wrap gap-4 justify-center mb-8">
+
+      <button onclick="setMode('simulator',this)"
+      class="mode-btn px-6 py-3 rounded-2xl bg-blue-600 text-white font-bold shadow-lg">
+        💻 Mode Simulator
+      </button>
+
+      <button onclick="setMode('tugas',this)"
+      class="mode-btn px-6 py-3 rounded-2xl bg-white border border-slate-300 font-bold shadow">
+        📝 Mode Tugas
+      </button>
+
+    </div>
+
+    <!-- TUGAS -->
+    <div id="taskBox" class="hidden mb-8">
+
+      <div class="bg-white rounded-3xl shadow-xl p-8">
+
+        <h2 class="text-3xl font-bold mb-6">
+          📝 Tugas Mandiri Machine Learning
+        </h2>
+
+        <div class="grid md:grid-cols-2 gap-6">
+
+          <div class="bg-blue-50 rounded-2xl p-6">
+            <h3 class="font-bold text-blue-700 text-xl mb-4">
+              📈 Linear Regression
+            </h3>
+
+            <ul class="space-y-3 text-slate-700">
+              <li>✔ Buat data jam belajar</li>
+              <li>✔ Hitung slope & intercept</li>
+              <li>✔ Buat fungsi predict()</li>
+              <li>✔ Prediksi nilai siswa</li>
+            </ul>
+          </div>
+
+          <div class="bg-green-50 rounded-2xl p-6">
+            <h3 class="font-bold text-green-700 text-xl mb-4">
+              🎯 KNN Classification
+            </h3>
+
+            <ul class="space-y-3 text-slate-700">
+              <li>✔ Buat dataset siswa</li>
+              <li>✔ Tentukan nilai K</li>
+              <li>✔ Hitung distance()</li>
+              <li>✔ Prediksi hasil klasifikasi</li>
+            </ul>
+          </div>
+
+          <div class="bg-yellow-50 rounded-2xl p-6">
+            <h3 class="font-bold text-yellow-700 text-xl mb-4">
+              🔵 K-Means Clustering
+            </h3>
+
+            <ul class="space-y-3 text-slate-700">
+              <li>✔ Buat dataset pelanggan</li>
+              <li>✔ Tentukan centroid</li>
+              <li>✔ Kelompokkan cluster</li>
+              <li>✔ Analisis hasil cluster</li>
+            </ul>
+          </div>
+
+          <div class="bg-purple-50 rounded-2xl p-6">
+            <h3 class="font-bold text-purple-700 text-xl mb-4">
+              🚀 Challenge
+            </h3>
+
+            <ul class="space-y-3 text-slate-700">
+              <li>✔ Buat dataset sendiri</li>
+              <li>✔ Tambah fitur baru</li>
+              <li>✔ Buat visualisasi</li>
+              <li>✔ Analisis hasil model</li>
+            </ul>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- ALGORITHM BUTTONS -->
+    <div class="flex flex-wrap gap-4 mb-8 justify-center">
+
+      <button data-algo="linear"
+      class="algo-btn activeAlgo px-6 py-3 rounded-2xl bg-blue-600 text-white font-bold shadow-lg transition">
+        📈 Linear Regression
+      </button>
+
+      <button data-algo="knn"
+      class="algo-btn px-6 py-3 rounded-2xl bg-white border border-slate-300 font-bold shadow transition">
+        🎯 KNN
+      </button>
+
+      <button data-algo="kmeans"
+      class="algo-btn px-6 py-3 rounded-2xl bg-white border border-slate-300 font-bold shadow transition">
+        🔵 K-Means
+      </button>
+
+    </div>
+
+    <!-- GRID -->
+    <div class="grid xl:grid-cols-2 gap-8">
+
+      <!-- EDITOR -->
+      <div class="bg-white rounded-3xl shadow-2xl overflow-hidden">
+
+        <div class="bg-slate-900 text-white px-6 py-4 flex flex-wrap gap-3 justify-between items-center">
+
+          <div>
+            <h2 class="font-bold text-lg">💻 Code Editor</h2>
+            <p class="text-slate-400 text-sm">Edit kode Machine Learning</p>
+          </div>
+
+          <div class="flex gap-3">
+
+            <button onclick="loadExample()"
+            class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 transition text-sm font-semibold">
+              Contoh
+            </button>
+
+            <button onclick="resetCode()"
+            class="px-4 py-2 rounded-xl bg-red-500 hover:bg-red-600 transition text-sm font-semibold">
+              Reset
+            </button>
+
+          </div>
+
+        </div>
+
+<textarea id="editor"
+class="editor w-full h-[700px] p-6 bg-[#0f172a] text-green-300 text-sm outline-none resize-none"></textarea>
+
+      </div>
+
+      <!-- OUTPUT -->
+      <div class="space-y-8">
+
+        <!-- CONSOLE -->
+        <div class="bg-white rounded-3xl shadow-2xl overflow-hidden">
+
+          <div class="bg-slate-800 text-white px-6 py-4">
+            <h2 class="font-bold text-lg">🖥 Console Output</h2>
+          </div>
+
+<pre id="output"
+class="bg-black text-green-400 p-6 h-[300px] overflow-auto text-sm">Klik tombol RUN untuk menjalankan program...</pre>
+
+        </div>
+
+        <!-- CHART -->
+        <div class="bg-white rounded-3xl shadow-2xl overflow-hidden">
+
+          <div class="bg-slate-800 text-white px-6 py-4">
+            <h2 class="font-bold text-lg">📊 Visualisasi Data</h2>
+          </div>
+
+          <div class="p-6 h-[380px]">
+            <canvas id="chart"></canvas>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+
+const editor = document.getElementById('editor');
+const output = document.getElementById('output');
+
+let currentAlgo = "linear";
+let currentMode = "simulator";
+
+// ================= EXAMPLES =================
+const examples = {
+
+linear: `// LINEAR REGRESSION
+
+const jamBelajar = [2,4,6,8,10]
+const nilai = [60,70,80,90,98]
+
+function mean(arr){
+  return arr.reduce((a,b)=>a+b,0)/arr.length
+}
+
+const meanX = mean(jamBelajar)
+const meanY = mean(nilai)
+
+let pembilang = 0
+let penyebut = 0
+
+for(let i=0;i<jamBelajar.length;i++){
+
+  pembilang += (jamBelajar[i]-meanX) * (nilai[i]-meanY)
+
+  penyebut += (jamBelajar[i]-meanX) ** 2
+}
+
+const slope = pembilang / penyebut
+const intercept = meanY - (slope * meanX)
+
+function predict(x){
+  return slope * x + intercept
+}
+
+const prediksi = predict(12)
+
+console.log("=== LINEAR REGRESSION ===")
+console.log("Slope:", slope.toFixed(2))
+console.log("Intercept:", intercept.toFixed(2))
+console.log("Prediksi:", prediksi.toFixed(0))
+
+const grafikX = jamBelajar
+const grafikY = nilai
+const grafikPrediksi = jamBelajar.map(x=>predict(x))`,
+
+knn: `// KNN CLASSIFICATION
+
+const siswa = [
+
+  {nama:"Andi", tugas:80, ujian:85, status:"Lulus"},
+  {nama:"Budi", tugas:45, ujian:40, status:"Tidak"},
+  {nama:"Citra", tugas:78, ujian:82, status:"Lulus"},
+  {nama:"Dina", tugas:50, ujian:55, status:"Tidak"}
+
+]
+
+const dataBaru = {
+  tugas:75,
+  ujian:78
+}
+
+const K = 3
+
+function distance(a,b){
+
+  return Math.sqrt(
+    (a.tugas-b.tugas)**2 +
+    (a.ujian-b.ujian)**2
+  )
+
+}
+
+const hasil = siswa.map(s=>({
+
+  ...s,
+  jarak:distance(s,dataBaru)
+
+})).sort((a,b)=>a.jarak-b.jarak)
+
+const tetangga = hasil.slice(0,K)
+
+const lulus = tetangga.filter(
+t=>t.status==="Lulus"
+).length
+
+const tidak = tetangga.filter(
+t=>t.status==="Tidak"
+).length
+
+const prediksi =
+lulus > tidak ? "Lulus" : "Tidak"
+
+console.log("Prediksi:", prediksi)
+
+const grafikLabel = siswa.map(s=>s.nama)
+const grafikNilai = siswa.map(s=>s.ujian)`,
+
+kmeans: `// K-MEANS CLUSTERING
+
+const pelanggan = [
+
+  [200,2],
+  [250,3],
+  [300,4],
+
+  [1000,10],
+  [1200,12],
+  [1400,15]
+
+]
+
+let centroid1 = [250,3]
+let centroid2 = [1200,12]
+
+function distance(a,b){
+
+  return Math.sqrt(
+    (a[0]-b[0])**2 +
+    (a[1]-b[1])**2
+  )
+
+}
+
+const cluster1 = []
+const cluster2 = []
+
+pelanggan.forEach(p=>{
+
+  const d1 = distance(p,centroid1)
+  const d2 = distance(p,centroid2)
+
+  if(d1 < d2){
+    cluster1.push(p)
+  }else{
+    cluster2.push(p)
+  }
+
+})
+
+console.log("Cluster 1:")
+console.log(JSON.stringify(cluster1))
+
+console.log("Cluster 2:")
+console.log(JSON.stringify(cluster2))
+
+const grafikLabel =
+pelanggan.map((p,i)=>"Pelanggan "+(i+1))
+
+const grafikNilai =
+pelanggan.map(p=>p[0])`
+
+};
+
+// ================= TEMPLATE TUGAS =================
+const taskTemplates = {
+
+linear: `// =====================================
+// TUGAS LINEAR REGRESSION
+// =====================================
+//
+// SOAL:
+// 1. Buat data jam belajar dan nilai siswa
+// 2. Hitung rata-rata
+// 3. Cari slope dan intercept
+// 4. Buat fungsi predict()
+// 5. Prediksi nilai untuk 10 jam belajar
+//
+// SILAKAN KERJAKAN SENDIRI DI BAWAH INI:
+
+
+
+
+
+
+
+
+
+`,
+
+knn: `// =====================================
+// TUGAS KNN CLASSIFICATION
+// =====================================
+//
+// SOAL:
+// 1. Buat dataset siswa
+// 2. Tambahkan data siswa baru
+// 3. Buat fungsi distance()
+// 4. Tentukan nilai K
+// 5. Cari tetangga terdekat
+// 6. Tentukan hasil klasifikasi
+//
+// SILAKAN KERJAKAN SENDIRI DI BAWAH INI:
+
+
+
+
+
+
+
+
+
+`,
+
+kmeans: `// =====================================
+// TUGAS K-MEANS CLUSTERING
+// =====================================
+//
+// SOAL:
+// 1. Buat dataset pelanggan
+// 2. Tentukan centroid awal
+// 3. Buat fungsi distance()
+// 4. Kelompokkan data ke cluster
+// 5. Tampilkan hasil cluster
+//
+// SILAKAN KERJAKAN SENDIRI DI BAWAH INI:
+
+
+
+
+
+
+
+
+
+`
+
+};
+
+editor.value = examples.linear;
+
+let chart = null;
+
+// ================= CHART =================
+function renderChart(type,labels,values,label,prediksi=null){
+
+  if(chart){
+    chart.destroy();
+  }
+
+  const datasets = [
+
+    {
+      label:label,
+      data:values,
+      borderColor:'#2563eb',
+      backgroundColor:'rgba(37,99,235,.2)',
+      borderWidth:3,
+      tension:.4,
+      fill:true
+    }
+
+  ];
+
+  if(prediksi){
+
+    datasets.push({
+
+      label:'Prediction',
+      data:prediksi,
+      borderColor:'#16a34a',
+      backgroundColor:'transparent',
+      borderDash:[8,6],
+      borderWidth:3,
+      tension:.4
+
+    });
+
+  }
+
+  chart = new Chart(
+    document.getElementById('chart'),
+    {
+
+      type:type,
+
+      data:{
+        labels:labels,
+        datasets:datasets
+      },
+
+      options:{
+
+        responsive:true,
+        maintainAspectRatio:false
+
+      }
+
+    }
+  );
+
+}
+
+// ================= RUN =================
+document.getElementById('runBtn').onclick = ()=>{
+
+  let logs = "";
+
+  const oldLog = console.log;
+
+  console.log = (...args)=>{
+
+    logs += args.join(" ") + "\n";
+
+  }
+
+  try{
+
+    const code = editor.value;
+
+    const fn = new Function(code + `
+
+      return {
+
+        grafikX:
+        typeof grafikX !== 'undefined'
+        ? grafikX : null,
+
+        grafikY:
+        typeof grafikY !== 'undefined'
+        ? grafikY : null,
+
+        grafikPrediksi:
+        typeof grafikPrediksi !== 'undefined'
+        ? grafikPrediksi : null,
+
+        grafikLabel:
+        typeof grafikLabel !== 'undefined'
+        ? grafikLabel : null,
+
+        grafikNilai:
+        typeof grafikNilai !== 'undefined'
+        ? grafikNilai : null
+
+      }
+
+    `);
+
+    const result = fn();
+
+    output.textContent =
+    "✅ Program berhasil dijalankan\n\n" + logs;
+
+    if(result.grafikX && result.grafikY){
+
+      renderChart(
+        'line',
+        result.grafikX,
+        result.grafikY,
+        'Training Data',
+        result.grafikPrediksi
+      );
+
+    }
+
+    else if(result.grafikLabel && result.grafikNilai){
+
+      renderChart(
+        'bar',
+        result.grafikLabel,
+        result.grafikNilai,
+        'Dataset'
+      );
+
+    }
+
+  }catch(err){
+
+    output.textContent =
+    "❌ ERROR PROGRAM\n\n" + err.message;
+
+  }
+
+  console.log = oldLog;
+
+}
+
+// ================= MODE =================
+function setMode(mode,btn){
+
+  currentMode = mode;
+
+  document.querySelectorAll('.mode-btn').forEach(button=>{
+
+    button.classList.remove('bg-blue-600','text-white');
+
+    button.classList.add('bg-white');
+
+  });
+
+  btn.classList.remove('bg-white');
+
+  btn.classList.add('bg-blue-600','text-white');
+
+  if(mode === "tugas"){
+
+    document.getElementById('taskBox')
+    .classList.remove('hidden');
+
+    editor.value = taskTemplates[currentAlgo];
+
+    output.textContent =
+    "📝 MODE TUGAS AKTIF\n\nSilakan kerjakan coding sendiri lalu tekan tombol RUN.";
+
+  }else{
+
+    document.getElementById('taskBox')
+    .classList.add('hidden');
+
+    editor.value = examples[currentAlgo];
+
+    output.textContent =
+    "💻 MODE SIMULATOR AKTIF\n\nKlik RUN untuk menjalankan contoh program.";
+
+  }
+
+}
+
+// ================= ALGORITHM =================
+document.querySelectorAll('.algo-btn').forEach(btn=>{
+
+  btn.onclick = ()=>{
+
+    document.querySelectorAll('.algo-btn').forEach(b=>{
+
+      b.classList.remove(
+        'bg-blue-600',
+        'text-white'
+      );
+
+      b.classList.add(
+        'bg-white',
+        'border',
+        'border-slate-300'
+      );
+
+    });
+
+    btn.classList.remove(
+      'bg-white',
+      'border',
+      'border-slate-300'
+    );
+
+    btn.classList.add(
+      'bg-blue-600',
+      'text-white'
+    );
+
+    currentAlgo = btn.dataset.algo;
+
+    if(currentMode === "tugas"){
+
+      editor.value = taskTemplates[currentAlgo];
+
+    }else{
+
+      editor.value = examples[currentAlgo];
+
+    }
+
+  }
+
+});
+
+// ================= BUTTON =================
+function resetCode(){
+
+  if(currentMode === "tugas"){
+
+    editor.value = taskTemplates[currentAlgo];
+
+  }else{
+
+    editor.value = examples[currentAlgo];
+
+  }
+
+}
+
+function loadExample(){
+
+  editor.value = examples[currentAlgo];
+
+  currentMode = "simulator";
+
+  document.getElementById('taskBox')
+  .classList.add('hidden');
+
+}
+
+// ================= INIT =================
+renderChart(
+  'line',
+  [2,4,6,8,10],
+  [60,70,80,90,98],
+  'Training Data',
+  [60,70,80,90,98]
+);
+
+</script>
+
+</body>
+</html>

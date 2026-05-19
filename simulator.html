@@ -1,0 +1,365 @@
+<!-- ========================================= -->
+<!-- SECTION SIMULATOR FINAL LENGKAP -->
+<!-- ========================================= -->
+
+<section class="relative min-h-screen py-16 px-6 overflow-hidden">
+
+    <!-- Background -->
+    <div class="absolute inset-0 bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50"></div>
+
+    <!-- Blur Decoration -->
+    <div class="absolute top-20 left-20 w-72 h-72 bg-blue-300 rounded-full blur-3xl opacity-20 animate-pulse"></div>
+    <div class="absolute bottom-20 right-20 w-72 h-72 bg-purple-300 rounded-full blur-3xl opacity-20 animate-pulse"></div>
+
+    <div class="relative max-w-7xl mx-auto">
+
+        <!-- HEADER -->
+        <div class="text-center mb-14">
+
+            <span class="px-5 py-2 bg-white rounded-full shadow-md text-blue-600 font-semibold">
+                🎮 Simulator Interaktif
+            </span>
+
+            <h2 class="text-5xl font-extrabold mt-6 mb-5 bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+                Pilih Simulator
+            </h2>
+
+            <p class="text-gray-600 max-w-3xl mx-auto text-lg leading-relaxed">
+                Pelajari berbagai materi informatika melalui simulator interaktif modern,
+                mulai dari HTML, Python, Database, AI, hingga Cloud Deployment.
+            </p>
+
+            <!-- SEARCH -->
+            <div class="max-w-xl mx-auto mt-10 relative">
+
+                <input 
+                    type="text"
+                    id="searchSimulator"
+                    placeholder="Cari simulator... (contoh: Python, AI, SQL)"
+                    class="w-full px-6 py-4 rounded-2xl border border-gray-200 shadow-xl
+                           focus:outline-none focus:ring-2 focus:ring-blue-500
+                           text-gray-700 text-lg transition"
+                    onkeyup="searchSimulator()">
+
+                <div class="absolute right-5 top-1/2 -translate-y-1/2 text-gray-400 text-xl">
+                    🔍
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- GRID -->
+        <div id="simulatorGrid"
+             class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+            <!-- CARD -->
+            <a href="#"
+               onclick="loadPage('simulatorberpikir.html','simulator'); return false;"
+               class="sim-card bg-white p-8 rounded-3xl shadow-lg
+                      hover:shadow-2xl hover:-translate-y-3 transition duration-300">
+
+                <div class="text-5xl mb-4">🧠</div>
+
+                <h3 class="text-2xl font-bold text-blue-600 mb-3">
+                    Berpikir Komputasional
+                </h3>
+
+                <p class="text-gray-600">
+                    Latihan logika, pola pikir algoritma, dan problem solving.
+                </p>
+
+            </a>
+
+            <!-- HTML -->
+            <a href="#"
+               onclick="loadPage('simulatorhtml.html','simulator'); return false;"
+               class="sim-card bg-white p-8 rounded-3xl shadow-lg
+                      hover:shadow-2xl hover:-translate-y-3 transition duration-300">
+
+                <div class="text-5xl mb-4">🌐</div>
+
+                <h3 class="text-2xl font-bold text-orange-500 mb-3">
+                    HTML
+                </h3>
+
+                <p class="text-gray-600">
+                    Belajar struktur dan elemen dasar halaman web.
+                </p>
+
+            </a>
+
+            <!-- CSS -->
+            <a href="#"
+               onclick="loadPage('simulatorcss.html','simulator'); return false;"
+               class="sim-card bg-white p-8 rounded-3xl shadow-lg
+                      hover:shadow-2xl hover:-translate-y-3 transition duration-300">
+
+                <div class="text-5xl mb-4">🎨</div>
+
+                <h3 class="text-2xl font-bold text-blue-500 mb-3">
+                    CSS
+                </h3>
+
+                <p class="text-gray-600">
+                    Eksperimen styling, warna, layout, dan animasi web.
+                </p>
+
+            </a>
+
+            <!-- PYTHON -->
+            <a href="#"
+               onclick="loadPage('simulatorpython.html','simulator'); return false;"
+               class="sim-card bg-white p-8 rounded-3xl shadow-lg
+                      hover:shadow-2xl hover:-translate-y-3 transition duration-300">
+
+                <div class="text-5xl mb-4">🐍</div>
+
+                <h3 class="text-2xl font-bold text-yellow-500 mb-3">
+                    Python
+                </h3>
+
+                <p class="text-gray-600">
+                    Belajar syntax Python dan pemrograman dasar.
+                </p>
+
+            </a>
+
+            <!-- JAVASCRIPT -->
+            <a href="#"
+               onclick="loadPage('simulatorjavascript.html','simulator'); return false;"
+               class="sim-card bg-white p-8 rounded-3xl shadow-lg
+                      hover:shadow-2xl hover:-translate-y-3 transition duration-300">
+
+                <div class="text-5xl mb-4">⚡</div>
+
+                <h3 class="text-2xl font-bold text-yellow-400 mb-3">
+                    JavaScript
+                </h3>
+
+                <p class="text-gray-600">
+                    Latihan interaktivitas dan manipulasi halaman web.
+                </p>
+
+            </a>
+
+            <!-- OOP -->
+            <a href="#"
+               onclick="loadPage('simulatoroop.html','simulator'); return false;"
+               class="sim-card bg-white p-8 rounded-3xl shadow-lg
+                      hover:shadow-2xl hover:-translate-y-3 transition duration-300">
+
+                <div class="text-5xl mb-4">🧩</div>
+
+                <h3 class="text-2xl font-bold text-purple-600 mb-3">
+                    OOP
+                </h3>
+
+                <p class="text-gray-600">
+                    Belajar object oriented programming dan class object.
+                </p>
+
+            </a>
+
+            <!-- DATA -->
+            <a href="#"
+               onclick="loadPage('simulatorpengelolaan.html','simulator'); return false;"
+               class="sim-card bg-white p-8 rounded-3xl shadow-lg
+                      hover:shadow-2xl hover:-translate-y-3 transition duration-300">
+
+                <div class="text-5xl mb-4">📊</div>
+
+                <h3 class="text-2xl font-bold text-green-600 mb-3">
+                    Pengelolaan Data
+                </h3>
+
+                <p class="text-gray-600">
+                    Simulasi pengolahan dan analisis data sederhana.
+                </p>
+
+            </a>
+
+            <!-- DATABASE -->
+            <a href="#"
+               onclick="loadPage('simulatordb.html','simulator'); return false;"
+               class="sim-card bg-white p-8 rounded-3xl shadow-lg
+                      hover:shadow-2xl hover:-translate-y-3 transition duration-300">
+
+                <div class="text-5xl mb-4">🗄️</div>
+
+                <h3 class="text-2xl font-bold text-indigo-600 mb-3">
+                    Database & SQL
+                </h3>
+
+                <p class="text-gray-600">
+                    Belajar query SQL dan pengelolaan database.
+                </p>
+
+            </a>
+
+            <!-- BACKEND -->
+            <a href="#"
+               onclick="loadPage('simulatorpwb.html','simulator'); return false;"
+               class="sim-card bg-white p-8 rounded-3xl shadow-lg
+                      hover:shadow-2xl hover:-translate-y-3 transition duration-300">
+
+                <div class="text-5xl mb-4">⚙️</div>
+
+                <h3 class="text-2xl font-bold text-sky-600 mb-3">
+                    Python Backend
+                </h3>
+
+                <p class="text-gray-600">
+                    Simulasi backend API, routing, dan server Python.
+                </p>
+
+            </a>
+
+            <!-- JS LANJUT -->
+            <a href="#"
+               onclick="loadPage('simulatorjsl.html','simulator'); return false;"
+               class="sim-card bg-white p-8 rounded-3xl shadow-lg
+                      hover:shadow-2xl hover:-translate-y-3 transition duration-300">
+
+                <div class="text-5xl mb-4">🚀</div>
+
+                <h3 class="text-2xl font-bold text-yellow-500 mb-3">
+                    JavaScript Lanjut & Fetch API
+                </h3>
+
+                <p class="text-gray-600">
+                    Belajar asynchronous JavaScript dan Fetch API.
+                </p>
+
+            </a>
+
+            <!-- KEAMANAN -->
+            <a href="#"
+               onclick="loadPage('simulatorkad.html','simulator'); return false;"
+               class="sim-card bg-white p-8 rounded-3xl shadow-lg
+                      hover:shadow-2xl hover:-translate-y-3 transition duration-300">
+
+                <div class="text-5xl mb-4">🔐</div>
+
+                <h3 class="text-2xl font-bold text-red-500 mb-3">
+                    Keamanan & Etika Digital
+                </h3>
+
+                <p class="text-gray-600">
+                    Belajar keamanan digital, privasi, dan etika internet.
+                </p>
+
+            </a>
+
+            <!-- SDA -->
+            <a href="#"
+               onclick="loadPage('simulatorsda.html','simulator'); return false;"
+               class="sim-card bg-white p-8 rounded-3xl shadow-lg
+                      hover:shadow-2xl hover:-translate-y-3 transition duration-300">
+
+                <div class="text-5xl mb-4">📚</div>
+
+                <h3 class="text-2xl font-bold text-emerald-600 mb-3">
+                    Struktur Data & Algoritma
+                </h3>
+
+                <p class="text-gray-600">
+                    Simulasi array, stack, queue, linked list, dan algoritma.
+                </p>
+
+            </a>
+
+            <!-- AI -->
+            <a href="#"
+               onclick="loadPage('simulator_ai.html','simulator'); return false;"
+               class="sim-card bg-white p-8 rounded-3xl shadow-lg
+                      hover:shadow-2xl hover:-translate-y-3 transition duration-300">
+
+                <div class="text-5xl mb-4">🤖</div>
+
+                <h3 class="text-2xl font-bold text-pink-600 mb-3">
+                    AI & Machine Learning
+                </h3>
+
+                <p class="text-gray-600">
+                    Belajar dasar artificial intelligence dan machine learning.
+                </p>
+
+            </a>
+
+            <!-- DEPLOY -->
+            <a href="#"
+               onclick="loadPage('simulator_deploy.html','simulator'); return false;"
+               class="sim-card bg-white p-8 rounded-3xl shadow-lg
+                      hover:shadow-2xl hover:-translate-y-3 transition duration-300">
+
+                <div class="text-5xl mb-4">☁️</div>
+
+                <h3 class="text-2xl font-bold text-cyan-600 mb-3">
+                    Deployment & Cloud
+                </h3>
+
+                <p class="text-gray-600">
+                    Simulasi deployment website dan cloud computing dasar.
+                </p>
+
+            </a>
+
+            <!-- DEBUG -->
+            <a href="#"
+               onclick="loadPage('simulatordebug.html','simulator'); return false;"
+               class="sim-card bg-white p-8 rounded-3xl shadow-lg
+                      hover:shadow-2xl hover:-translate-y-3 transition duration-300">
+
+                <div class="text-5xl mb-4">🐞</div>
+
+                <h3 class="text-2xl font-bold text-rose-600 mb-3">
+                    Pengujian & Debugging
+                </h3>
+
+                <p class="text-gray-600">
+                    Belajar testing, debugging, dan memperbaiki error program.
+                </p>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ========================================= -->
+<!-- SCRIPT SEARCH -->
+<!-- ========================================= -->
+
+<script>
+
+function searchSimulator() {
+
+    const input = document
+        .getElementById("searchSimulator")
+        .value
+        .toLowerCase();
+
+    const cards = document.querySelectorAll(".sim-card");
+
+    cards.forEach(card => {
+
+        const text = card.innerText.toLowerCase();
+
+        if (text.includes(input)) {
+
+            card.style.display = "block";
+
+        } else {
+
+            card.style.display = "none";
+
+        }
+
+    });
+
+}
+
+</script>

@@ -1,0 +1,766 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+  <title>Simulator Code Debugger</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+
+  <script src="https://cdn.jsdelivr.net/npm/acorn/dist/acorn.min.js"></script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap"
+  rel="stylesheet">
+
+  <style>
+
+    body{
+      font-family:'Plus Jakarta Sans',sans-serif;
+    }
+
+    .code-editor{
+      font-family:'Space Mono',monospace;
+      tab-size:4;
+      resize:none;
+    }
+
+    .topbar{
+      background:white;
+      padding:15px 20px;
+      border-bottom:1px solid #ddd;
+    }
+
+    .glass{
+      backdrop-filter: blur(12px);
+    }
+
+  </style>
+</head>
+
+<body class="bg-slate-100">
+
+<!-- ================= TOPBAR ================= -->
+<div class="topbar sticky top-0 z-50">
+
+  <a href="#"
+  onclick="event.preventDefault();
+  if(typeof loadPage !== 'undefined'){
+    loadPage('testing.html','kelas');
+  }else{
+    window.location.href='testing.html';
+  }"
+  class="group relative inline-flex items-center gap-3 px-6 py-3 rounded-2xl
+  bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600
+  text-white font-semibold shadow-lg
+  hover:scale-105 transition duration-300 overflow-hidden">
+
+    <div class="absolute inset-0 bg-white/20 translate-x-[-100%]
+    group-hover:translate-x-[100%] transition duration-700"></div>
+
+    <div class="relative z-10 w-10 h-10 rounded-xl
+    bg-white/20 flex items-center justify-center">
+      ⬅
+    </div>
+
+    <div class="relative z-10 flex flex-col leading-tight">
+      <span class="text-sm text-blue-100">Kembali ke</span>
+      <span class="font-bold">Debugging</span>
+    </div>
+
+  </a>
+
+</div>
+
+<!-- ================= MAIN ================= -->
+<div class="min-h-screen p-6">
+
+  <div class="max-w-7xl mx-auto">
+
+    <!-- HEADER -->
+    <div class="bg-gradient-to-r from-indigo-600 via-blue-600 to-cyan-600
+    rounded-3xl p-8 text-white shadow-2xl mb-8">
+
+      <h1 class="text-4xl font-extrabold mb-3">
+        🐞 Simulator Code Debugger
+      </h1>
+
+      <p class="text-blue-100 text-lg">
+        Tempel kode JavaScript Anda dan deteksi error syntax secara otomatis.
+      </p>
+
+    </div>
+
+    <!-- MODE -->
+    <div class="flex gap-4 mb-8 justify-center flex-wrap">
+
+      <button onclick="setMode('simulator',this)"
+      class="mode-btn px-6 py-3 rounded-xl bg-blue-600 text-white font-bold shadow-lg">
+        Mode Simulator
+      </button>
+
+      <button onclick="setMode('tugas',this)"
+      class="mode-btn px-6 py-3 rounded-xl bg-white border font-bold shadow">
+        Mode Tugas
+      </button>
+
+    </div>
+
+    <!-- TASK BOX -->
+    <div id="taskBox"
+    class="hidden mb-8 bg-white rounded-3xl shadow-xl p-8">
+
+      <h2 class="text-2xl font-bold mb-6">
+        📝 Tugas Mandiri Debugging
+      </h2>
+
+      <div class="bg-blue-50 rounded-2xl p-6 mb-6">
+
+        <h3 class="font-bold mb-4">
+          📌 Soal:
+        </h3>
+
+        <p class="mb-4">
+          Perbaiki kode JavaScript yang memiliki error berikut:
+        </p>
+
+        <ul class="space-y-3 text-slate-700">
+
+          <li>✔ Ada kurung yang belum ditutup</li>
+
+          <li>✔ Ada string yang tidak tertutup</li>
+
+          <li>✔ Ada semicolon yang hilang</li>
+
+          <li>✔ Ada syntax error pada function</li>
+
+          <li>✔ Pastikan kode berhasil tanpa error</li>
+
+        </ul>
+
+      </div>
+
+      <div class="bg-yellow-50 rounded-2xl p-6">
+
+        <h3 class="font-bold mb-4">
+          📖 Panduan Tugas:
+        </h3>
+
+        <ol class="list-decimal ml-6 space-y-3 text-slate-700">
+
+          <li>Tulis kode JavaScript sendiri pada editor.</li>
+
+          <li>Klik tombol Analisis Kode.</li>
+
+          <li>Perhatikan daftar error yang muncul.</li>
+
+          <li>Perbaiki semua error hingga sukses.</li>
+
+          <li>Screenshot hasil debugging.</li>
+
+          <li>Kumpulkan hasil ke Google Drive guru.</li>
+
+        </ol>
+
+      </div>
+
+    </div>
+
+    <!-- GRID -->
+    <div class="grid lg:grid-cols-2 gap-8">
+
+      <!-- EDITOR -->
+      <div class="bg-white rounded-3xl shadow-xl overflow-hidden">
+
+        <div class="bg-slate-900 text-white px-6 py-4
+        flex justify-between items-center">
+
+          <h2 class="font-bold flex items-center gap-2">
+            <i class="fa-solid fa-code"></i>
+            JavaScript Editor
+          </h2>
+
+          <div class="flex gap-2 flex-wrap">
+
+            <button id="exampleBtn"
+            onclick="loadExample()"
+            class="bg-blue-500 px-4 py-2 rounded-xl text-sm hover:bg-blue-600 transition">
+
+              Contoh
+
+            </button>
+
+            <button onclick="resetCode()"
+            class="bg-red-500 px-4 py-2 rounded-xl text-sm hover:bg-red-600 transition">
+
+              Reset
+
+            </button>
+
+          </div>
+
+        </div>
+
+        <textarea
+        id="code-input"
+        spellcheck="false"
+        class="code-editor w-full h-[550px] p-6 text-sm outline-none bg-slate-950 text-green-300"
+        placeholder="// Tulis kode JavaScript di sini..."></textarea>
+
+      </div>
+
+      <!-- RESULT -->
+      <div class="bg-white rounded-3xl shadow-xl overflow-hidden">
+
+        <div class="bg-slate-800 text-white px-6 py-4 flex items-center justify-between">
+
+          <h2 class="font-bold flex items-center gap-2">
+            <i class="fa-solid fa-bug"></i>
+            Hasil Analisis
+          </h2>
+
+          <button
+          onclick="analyzeCode()"
+          class="bg-emerald-500 hover:bg-emerald-600
+          px-5 py-2 rounded-xl font-bold transition">
+
+            Analisis Kode
+
+          </button>
+
+        </div>
+
+        <div class="p-8 min-h-[550px] bg-slate-50">
+
+          <!-- EMPTY -->
+          <div id="emptyState"
+          class="h-full flex flex-col items-center justify-center text-center">
+
+            <div class="w-24 h-24 rounded-full
+            bg-blue-100 flex items-center justify-center mb-6">
+
+              <i class="fa-solid fa-magnifying-glass text-4xl text-blue-600"></i>
+
+            </div>
+
+            <h3 class="text-2xl font-bold mb-3 text-slate-800">
+              Belum Ada Analisis
+            </h3>
+
+            <p class="text-slate-500 max-w-md">
+              Tempel kode JavaScript lalu klik tombol
+              <b>Analisis Kode</b> untuk mendeteksi error syntax.
+            </p>
+
+          </div>
+
+          <!-- RESULTS -->
+          <div id="results" class="hidden">
+
+            <!-- SUCCESS -->
+            <div id="success-msg"
+            class="hidden bg-emerald-100 border border-emerald-400
+            rounded-2xl p-6 mb-6">
+
+              <div class="flex items-center gap-4">
+
+                <div class="w-14 h-14 rounded-full
+                bg-emerald-500 text-white
+                flex items-center justify-center text-2xl">
+
+                  ✅
+
+                </div>
+
+                <div>
+
+                  <h3 class="font-bold text-emerald-700 text-xl">
+                    Tidak Ada Error
+                  </h3>
+
+                  <p class="text-emerald-600">
+                    Kode JavaScript Anda terlihat sudah benar.
+                  </p>
+
+                </div>
+
+              </div>
+
+            </div>
+
+            <!-- ERROR LIST -->
+            <div id="error-list" class="space-y-4"></div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- CHALLENGE -->
+    <div id="challengeBox"
+    class="mt-10 bg-white rounded-3xl shadow-xl p-8">
+
+      <h2 class="text-2xl font-bold mb-6">
+        🏆 Challenge Siswa
+      </h2>
+
+      <ul class="space-y-4 text-slate-700">
+
+        <li>✔ Buat function JavaScript tanpa error</li>
+
+        <li>✔ Tambahkan perulangan for</li>
+
+        <li>✔ Tambahkan kondisi if else</li>
+
+        <li>✔ Pastikan semua kurung tertutup</li>
+
+        <li>✔ Pastikan semua string valid</li>
+
+      </ul>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- ================= SCRIPT ================= -->
+<script>
+
+const editor = document.getElementById('code-input');
+
+const defaultCode = `function hitungNilai(a,b){
+
+  const hasil = a + b;
+
+  if(hasil > 10){
+    console.log("Nilai besar");
+  }
+
+  return hasil;
+
+}
+
+for(let i = 0; i < 5; i++){
+  console.log(i);
+}
+`;
+
+let currentMode = "simulator";
+
+editor.value = defaultCode;
+
+// =========================
+// MODE
+// =========================
+function setMode(mode,btn){
+
+  currentMode = mode;
+
+  document.querySelectorAll('.mode-btn').forEach(button=>{
+
+    button.classList.remove('bg-blue-600','text-white');
+
+    button.classList.add('bg-white');
+
+  });
+
+  btn.classList.remove('bg-white');
+
+  btn.classList.add('bg-blue-600','text-white');
+
+  if(mode === "tugas"){
+
+    document.getElementById('taskBox').classList.remove('hidden');
+
+    document.getElementById('challengeBox').classList.add('hidden');
+
+    document.getElementById('exampleBtn').style.display='none';
+
+    editor.value = '';
+
+  }else{
+
+    document.getElementById('taskBox').classList.add('hidden');
+
+    document.getElementById('challengeBox').classList.remove('hidden');
+
+    document.getElementById('exampleBtn').style.display='inline-block';
+
+    editor.value = defaultCode;
+
+  }
+
+  resetAnalysis();
+
+}
+
+// =========================
+// ANALYZE CODE
+// =========================
+function analyzeCode(){
+
+  const code = editor.value.trim();
+
+  const results = document.getElementById('results');
+
+  const successMsg = document.getElementById('success-msg');
+
+  const errorList = document.getElementById('error-list');
+
+  const emptyState = document.getElementById('emptyState');
+
+  emptyState.classList.add('hidden');
+
+  results.classList.remove('hidden');
+
+  successMsg.classList.add('hidden');
+
+  errorList.innerHTML = '';
+
+  // VALIDASI KOSONG
+  if(!code){
+
+    errorList.innerHTML = `
+    <div class="bg-yellow-100 border border-yellow-400 rounded-2xl p-5">
+
+      <div class="flex items-start gap-4">
+
+        <div class="text-3xl">
+          ⚠️
+        </div>
+
+        <div>
+
+          <h3 class="font-bold text-yellow-700 mb-1">
+            Editor Masih Kosong
+          </h3>
+
+          <p class="text-yellow-600">
+            Silakan masukkan kode JavaScript terlebih dahulu.
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>`;
+
+    return;
+  }
+
+  const errors = detectErrors(code);
+
+  // SUCCESS
+  if(errors.length === 0){
+
+    successMsg.classList.remove('hidden');
+
+  }else{
+
+    errors.forEach(err=>{
+
+      const el = document.createElement('div');
+
+      el.className = `
+      bg-red-100
+      border border-red-400
+      rounded-2xl
+      p-5`;
+
+      el.innerHTML = `
+      <div class="flex items-start gap-4">
+
+        <div class="w-12 h-12 rounded-xl
+        bg-red-500 text-white
+        flex items-center justify-center text-xl flex-shrink-0">
+
+          ❌
+
+        </div>
+
+        <div>
+
+          <h3 class="font-bold text-red-700 mb-1">
+            Error pada Baris ${err.line}
+          </h3>
+
+          <p class="text-red-600">
+            ${err.message}
+          </p>
+
+        </div>
+
+      </div>`;
+
+      errorList.appendChild(el);
+
+    });
+
+  }
+
+}
+
+// =========================
+// DETECT ERRORS
+// =========================
+function detectErrors(code){
+
+  const errors = [];
+
+  const lines = code.split('\n');
+
+  // =========================
+  // SYNTAX CHECK
+  // =========================
+  try{
+
+    acorn.parse(code,{
+      ecmaVersion:2026
+    });
+
+  }catch(e){
+
+    errors.push({
+      line:e.loc.line,
+      message:e.message
+    });
+
+    return errors;
+  }
+
+  // =========================
+  // BRACKET CHECK
+  // =========================
+  let bracketStack = [];
+
+  lines.forEach((line,i)=>{
+
+    const ln = i + 1;
+
+    let cleanLine = line
+    .replace(/'[^']*'/g,'')
+    .replace(/"[^"]*"/g,'')
+    .replace(/`[^`]*`/g,'');
+
+    for(let j = 0; j < cleanLine.length; j++){
+
+      const char = cleanLine[j];
+
+      if(char === '{' || char === '[' || char === '('){
+
+        bracketStack.push({
+          char,
+          line:ln
+        });
+
+      }
+
+      else if(char === '}' || char === ']' || char === ')'){
+
+        if(bracketStack.length === 0){
+
+          errors.push({
+            line:ln,
+            message:`Tanda tutup '${char}' tidak memiliki pasangan pembuka`
+          });
+
+        }else{
+
+          const last = bracketStack[bracketStack.length - 1];
+
+          const matches = {
+            '}':'{',
+            ']':'[',
+            ')':'('
+          }[char];
+
+          if(last.char !== matches){
+
+            errors.push({
+              line:ln,
+              message:`Kurung '${char}' tidak cocok`
+            });
+
+          }
+
+          bracketStack.pop();
+
+        }
+
+      }
+
+    }
+
+  });
+
+  // BELUM TERTUTUP
+  if(bracketStack.length > 0){
+
+    const last = bracketStack[bracketStack.length - 1];
+
+    const closingChar = {
+      '{':'}',
+      '[':']',
+      '(':')'
+    }[last.char];
+
+    errors.push({
+      line:last.line,
+      message:`Kurung buka '${last.char}' belum ditutup '${closingChar}'`
+    });
+
+  }
+
+  // =========================
+  // STRING CHECK
+  // =========================
+  lines.forEach((line,i)=>{
+
+    const ln = i + 1;
+
+    const singleQuotes = (line.match(/(?<!\\)'/g) || []).length;
+
+    const doubleQuotes = (line.match(/(?<!\\)"/g) || []).length;
+
+    const backticks = (line.match(/(?<!\\)`/g) || []).length;
+
+    if(singleQuotes % 2 !== 0){
+
+      errors.push({
+        line:ln,
+        message:"String tidak tertutup dengan tanda kutip tunggal (')"
+      });
+
+    }
+
+    if(doubleQuotes % 2 !== 0){
+
+      errors.push({
+        line:ln,
+        message:'String tidak tertutup dengan tanda kutip ganda (")'
+      });
+
+    }
+
+    if(backticks % 2 !== 0){
+
+      errors.push({
+        line:ln,
+        message:'Template literal tidak tertutup (`)'
+      });
+
+    }
+
+  });
+
+  // =========================
+  // SEMICOLON CHECK
+  // =========================
+  lines.forEach((line,i)=>{
+
+    const ln = i + 1;
+
+    const trimmed = line.trim();
+
+    if(
+      !trimmed ||
+      trimmed.startsWith('//') ||
+      trimmed.startsWith('if') ||
+      trimmed.startsWith('for') ||
+      trimmed.startsWith('while') ||
+      trimmed.startsWith('function') ||
+      trimmed.startsWith('class') ||
+      trimmed.endsWith('{') ||
+      trimmed === '}' ||
+      trimmed === '};'
+    ){
+      return;
+    }
+
+    if(
+      trimmed.match(/[a-zA-Z0-9_)}\]"'`]$/) &&
+      !trimmed.endsWith(';') &&
+      !errors.some(e=>e.line === ln)
+    ){
+
+      errors.push({
+        line:ln,
+        message:'Kemungkinan statement membutuhkan semicolon (;)'
+      });
+
+    }
+
+  });
+
+  // HAPUS DUPLIKAT
+  const seen = new Set();
+
+  return errors.filter(e=>{
+
+    if(seen.has(e.line)) return false;
+
+    seen.add(e.line);
+
+    return true;
+
+  });
+
+}
+
+// =========================
+// RESET
+// =========================
+function resetCode(){
+
+  if(currentMode === "tugas"){
+
+    editor.value = '';
+
+  }else{
+
+    editor.value = defaultCode;
+
+  }
+
+  resetAnalysis();
+
+}
+
+// =========================
+// LOAD EXAMPLE
+// =========================
+function loadExample(){
+
+  editor.value = defaultCode;
+
+  resetAnalysis();
+
+}
+
+// =========================
+// RESET ANALYSIS
+// =========================
+function resetAnalysis(){
+
+  document.getElementById('results').classList.add('hidden');
+
+  document.getElementById('success-msg').classList.add('hidden');
+
+  document.getElementById('error-list').innerHTML='';
+
+  document.getElementById('emptyState').classList.remove('hidden');
+
+}
+
+</script>
+
+</body>
+</html>

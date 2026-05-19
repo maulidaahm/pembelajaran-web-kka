@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Simulator Keamanan & Etika Digital</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+
+html{
+    scroll-behavior:smooth;
+}
+
+.output{
+    white-space:pre-wrap;
+}
+
+.chat-scroll::-webkit-scrollbar{
+    width:8px;
+}
+
+.chat-scroll::-webkit-scrollbar-thumb{
+    background:#475569;
+    border-radius:20px;
+}
+
+</style>
+
+</head>
+
+<body class="bg-slate-950 overflow-x-hidden">
+
+<!-- SECTION -->
+<section class="relative min-h-screen py-16 px-6 overflow-hidden">
+
+    <!-- BACKGROUND -->
+    <div class="absolute inset-0 bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50"></div>
+
+    <!-- DECORATION -->
+    <div class="absolute top-20 left-20 w-72 h-72 bg-blue-300 rounded-full blur-3xl opacity-20 animate-pulse"></div>
+
+    <div class="absolute bottom-20 right-20 w-72 h-72 bg-purple-300 rounded-full blur-3xl opacity-20 animate-pulse"></div>
+
+    <div class="relative max-w-7xl mx-auto">
+
+        <!-- BACK BUTTON -->
+        <div class="mb-10">
+
+            <a href="#"
+               onclick="event.preventDefault();
+
+               if(typeof loadPage !== 'undefined'){
+                    loadPage('keamanan.html','kelas');
+               }else{
+                    window.location.href='keamanan.html';
+               }"
+
+               class="group relative inline-flex items-center gap-3 px-6 py-4 rounded-2xl
+               bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600
+               text-white font-bold shadow-xl hover:scale-105
+               hover:shadow-2xl transition duration-300 overflow-hidden">
+
+                <!-- GLOW -->
+                <div class="absolute inset-0 bg-white/20
+                translate-x-[-100%]
+                group-hover:translate-x-[100%]
+                transition duration-700"></div>
+
+                <!-- ICON -->
+                <div class="relative z-10 w-11 h-11 rounded-2xl bg-white/20
+                flex items-center justify-center backdrop-blur-md text-xl">
+
+                    ⬅
+
+                </div>
+
+                <!-- TEXT -->
+                <div class="relative z-10 flex flex-col leading-tight">
+
+                    <span class="text-sm text-blue-100">
+                        Kembali ke
+                    </span>
+
+                    <span class="font-extrabold">
+                        Materi Keamanan Digital
+                    </span>
+
+                </div>
+
+            </a>
+
+        </div>
+
+        <!-- HEADER -->
+        <div class="text-center mb-14">
+
+            <span class="px-5 py-2 bg-white rounded-full shadow-md
+            text-indigo-600 font-semibold">
+
+                🔐 Keamanan & Etika Digital
+
+            </span>
+
+            <h1 class="text-5xl font-black mt-6 mb-5
+            bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600
+            bg-clip-text text-transparent">
+
+                Simulator Keamanan Digital
+
+            </h1>
+
+            <p class="text-lg text-gray-600 max-w-3xl mx-auto leading-relaxed">
+
+                Belajar ancaman digital, keamanan akun,
+                etika digital, phishing, cyberbullying,
+                dan jejak digital secara interaktif.
+
+            </p>
+
+        </div>
+
+        <!-- GRID -->
+        <div class="grid lg:grid-cols-2 gap-8">
+
+            <!-- KEAMANAN -->
+            <div class="bg-slate-900 rounded-3xl shadow-2xl border border-slate-700 overflow-hidden">
+
+                <div class="px-6 py-4 bg-slate-800 border-b border-slate-700 flex items-center justify-between">
+
+                    <h2 class="text-cyan-400 font-bold text-2xl">
+                        🛡 Simulasi Keamanan
+                    </h2>
+
+                    <span class="px-4 py-2 rounded-full bg-green-500/20
+                    text-green-400 text-sm font-bold">
+
+                        ● SYSTEM ACTIVE
+
+                    </span>
+
+                </div>
+
+                <div class="p-6">
+
+                    <p class="text-gray-300 mb-6">
+                        Pilih tindakan yang menurutmu aman saat menggunakan internet.
+                    </p>
+
+                    <!-- BUTTON -->
+                    <div class="grid sm:grid-cols-2 gap-4">
+
+                        <button onclick="cekKeamanan('password')"
+                        class="bg-red-500 hover:scale-105 transition
+                        text-white font-bold py-4 px-4 rounded-2xl shadow-lg">
+
+                            ❌ Password 123456
+
+                        </button>
+
+                        <button onclick="cekKeamanan('2fa')"
+                        class="bg-green-500 hover:scale-105 transition
+                        text-white font-bold py-4 px-4 rounded-2xl shadow-lg">
+
+                            ✅ Aktifkan 2FA
+
+                        </button>
+
+                        <button onclick="cekKeamanan('link')"
+                        class="bg-red-500 hover:scale-105 transition
+                        text-white font-bold py-4 px-4 rounded-2xl shadow-lg">
+
+                            ⚠ Klik Link Asing
+
+                        </button>
+
+                        <button onclick="cekKeamanan('update')"
+                        class="bg-green-500 hover:scale-105 transition
+                        text-white font-bold py-4 px-4 rounded-2xl shadow-lg">
+
+                            🔄 Update Sistem
+
+                        </button>
+
+                        <button onclick="cekKeamanan('phishing')"
+                        class="bg-red-500 hover:scale-105 transition
+                        text-white font-bold py-4 px-4 rounded-2xl shadow-lg">
+
+                            ❌ Berikan OTP
+
+                        </button>
+
+                        <button onclick="cekKeamanan('antivirus')"
+                        class="bg-green-500 hover:scale-105 transition
+                        text-white font-bold py-4 px-4 rounded-2xl shadow-lg">
+
+                            🛡 Gunakan Antivirus
+
+                        </button>
+
+                    </div>
+
+                    <!-- OUTPUT -->
+                    <div id="outputKeamanan"
+                    class="output mt-6 h-44 overflow-auto bg-black
+                    border border-slate-700 rounded-2xl p-5
+                    text-white font-mono text-sm">
+
+🚀 Menunggu simulasi keamanan...
+
+                    </div>
+
+                    <!-- SCORE -->
+                    <div class="mt-6 bg-blue-500/10 border border-blue-500/30
+                    rounded-2xl p-5">
+
+                        <h3 class="text-blue-400 font-bold text-xl mb-2">
+                            🏆 Skor Keamanan
+                        </h3>
+
+                        <p id="scoreKeamanan"
+                        class="text-4xl font-black text-white">
+
+                            0
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- ETIKA -->
+            <div class="bg-slate-900 rounded-3xl shadow-2xl border border-slate-700 overflow-hidden">
+
+                <div class="px-6 py-4 bg-slate-800 border-b border-slate-700">
+
+                    <h2 class="text-cyan-400 font-bold text-2xl">
+                        💬 Etika Digital
+                    </h2>
+
+                </div>
+
+                <div class="p-6">
+
+                    <!-- CHAT -->
+                    <div id="chatBox"
+                    class="chat-scroll h-72 overflow-auto bg-black
+                    border border-slate-700 rounded-2xl p-5">
+
+                        <div class="bg-blue-500/20 border border-blue-500/30
+                        text-blue-300 p-4 rounded-2xl mb-4">
+
+                            📩 Temanmu mengirim tugas hasil karya sendiri.
+
+                        </div>
+
+                    </div>
+
+                    <!-- BUTTON -->
+                    <div class="grid sm:grid-cols-2 gap-4 mt-6">
+
+                        <button onclick="etika('menghargai')"
+                        class="bg-green-500 hover:scale-105 transition
+                        text-white font-bold py-4 rounded-2xl">
+
+                            ✅ Cantumkan Nama
+
+                        </button>
+
+                        <button onclick="etika('plagiat')"
+                        class="bg-red-500 hover:scale-105 transition
+                        text-white font-bold py-4 rounded-2xl">
+
+                            ❌ Mengaku Milik Sendiri
+
+                        </button>
+
+                        <button onclick="etika('sopan')"
+                        class="bg-green-500 hover:scale-105 transition
+                        text-white font-bold py-4 rounded-2xl">
+
+                            😊 Komentar Sopan
+
+                        </button>
+
+                        <button onclick="etika('bully')"
+                        class="bg-red-500 hover:scale-105 transition
+                        text-white font-bold py-4 rounded-2xl">
+
+                            😡 Cyberbullying
+
+                        </button>
+
+                        <button onclick="etika('hoaks')"
+                        class="bg-green-500 hover:scale-105 transition
+                        text-white font-bold py-4 rounded-2xl">
+
+                            🔎 Cek Fakta
+
+                        </button>
+
+                        <button onclick="etika('sharehoaks')"
+                        class="bg-red-500 hover:scale-105 transition
+                        text-white font-bold py-4 rounded-2xl">
+
+                            🚫 Sebar Hoaks
+
+                        </button>
+
+                    </div>
+
+                    <!-- SCORE -->
+                    <div class="mt-6 bg-purple-500/10 border border-purple-500/30
+                    rounded-2xl p-5">
+
+                        <h3 class="text-purple-400 font-bold text-xl mb-2">
+                            ⭐ Skor Etika
+                        </h3>
+
+                        <p id="scoreEtika"
+                        class="text-4xl font-black text-white">
+
+                            0
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- BOTTOM GRID -->
+        <div class="grid lg:grid-cols-2 gap-8 mt-8">
+
+            <!-- QUIZ -->
+            <div class="bg-white rounded-3xl shadow-2xl p-8">
+
+                <h2 class="text-3xl font-black text-indigo-600 mb-6">
+                    🧠 Quiz Digital
+                </h2>
+
+                <!-- QUIZ 1 -->
+                <div class="bg-slate-100 rounded-2xl p-5 mb-6">
+
+                    <h3 class="font-bold text-lg mb-4">
+                        Apa itu phishing?
+                    </h3>
+
+                    <div class="flex flex-wrap gap-3">
+
+                        <button onclick="jawab(false)"
+                        class="bg-slate-700 hover:scale-105 transition
+                        text-white px-5 py-3 rounded-xl">
+
+                            Program Antivirus
+
+                        </button>
+
+                        <button onclick="jawab(true)"
+                        class="bg-green-500 hover:scale-105 transition
+                        text-white px-5 py-3 rounded-xl">
+
+                            Penipuan Mencuri Data
+
+                        </button>
+
+                        <button onclick="jawab(false)"
+                        class="bg-slate-700 hover:scale-105 transition
+                        text-white px-5 py-3 rounded-xl">
+
+                            Sistem Operasi
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- QUIZ 2 -->
+                <div class="bg-slate-100 rounded-2xl p-5">
+
+                    <h3 class="font-bold text-lg mb-4">
+                        Mana perilaku digital yang baik?
+                    </h3>
+
+                    <div class="flex flex-wrap gap-3">
+
+                        <button onclick="jawab(false)"
+                        class="bg-red-500 hover:scale-105 transition
+                        text-white px-5 py-3 rounded-xl">
+
+                            Menyebar Hoaks
+
+                        </button>
+
+                        <button onclick="jawab(true)"
+                        class="bg-green-500 hover:scale-105 transition
+                        text-white px-5 py-3 rounded-xl">
+
+                            Menghormati Privasi
+
+                        </button>
+
+                        <button onclick="jawab(false)"
+                        class="bg-red-500 hover:scale-105 transition
+                        text-white px-5 py-3 rounded-xl">
+
+                            Cyberbullying
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- OUTPUT -->
+                <div id="quizOutput"
+                class="output mt-6 bg-slate-900 text-white
+                rounded-2xl p-5 h-36 border border-slate-700">
+
+Jawab quiz untuk melihat hasil...
+
+                </div>
+
+            </div>
+
+            <!-- JEJAK -->
+            <div class="bg-white rounded-3xl shadow-2xl p-8">
+
+                <h2 class="text-3xl font-black text-blue-600 mb-6">
+                    🌐 Jejak Digital
+                </h2>
+
+                <p class="text-gray-600 mb-6 leading-relaxed">
+
+                    Semua aktivitas online meninggalkan jejak digital.
+                    Klik aktivitas untuk melihat dampaknya.
+
+                </p>
+
+                <div class="grid sm:grid-cols-2 gap-4">
+
+                    <button onclick="jejak('foto')"
+                    class="bg-blue-500 hover:scale-105 transition
+                    text-white font-bold py-4 rounded-2xl">
+
+                        📸 Upload Foto
+
+                    </button>
+
+                    <button onclick="jejak('komentar')"
+                    class="bg-indigo-500 hover:scale-105 transition
+                    text-white font-bold py-4 rounded-2xl">
+
+                        💬 Komentar Sosial Media
+
+                    </button>
+
+                    <button onclick="jejak('email')"
+                    class="bg-purple-500 hover:scale-105 transition
+                    text-white font-bold py-4 rounded-2xl">
+
+                        📧 Daftar Email
+
+                    </button>
+
+                    <button onclick="jejak('lokasi')"
+                    class="bg-cyan-500 hover:scale-105 transition
+                    text-white font-bold py-4 rounded-2xl">
+
+                        📍 Share Lokasi
+
+                    </button>
+
+                </div>
+
+                <!-- OUTPUT -->
+                <div id="jejakOutput"
+                class="output mt-6 bg-slate-900 text-white
+                rounded-2xl p-5 h-40 border border-slate-700">
+
+Belum ada aktivitas digital...
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<script>
+
+let skorKeamanan = 0;
+let skorEtika = 0;
+let skorQuiz = 0;
+
+/* =========================
+   KEAMANAN DIGITAL
+========================= */
+
+function cekKeamanan(aksi){
+
+    const output =
+    document.getElementById("outputKeamanan");
+
+    if(aksi === "password"){
+
+        output.textContent =
+        "❌ Password lemah sangat mudah diretas.";
+
+        skorKeamanan -= 10;
+
+    }
+
+    else if(aksi === "2fa"){
+
+        output.textContent =
+        "✅ 2FA menambah keamanan akun.";
+
+        skorKeamanan += 20;
+
+    }
+
+    else if(aksi === "link"){
+
+        output.textContent =
+        "⚠ Link mencurigakan bisa berisi phishing atau malware.";
+
+        skorKeamanan -= 15;
+
+    }
+
+    else if(aksi === "update"){
+
+        output.textContent =
+        "✅ Update sistem membantu menutup celah keamanan.";
+
+        skorKeamanan += 15;
+
+    }
+
+    else if(aksi === "phishing"){
+
+        output.textContent =
+        "❌ OTP bersifat rahasia dan tidak boleh diberikan.";
+
+        skorKeamanan -= 20;
+
+    }
+
+    else if(aksi === "antivirus"){
+
+        output.textContent =
+        "✅ Antivirus membantu melindungi perangkat.";
+
+        skorKeamanan += 10;
+
+    }
+
+    document.getElementById("scoreKeamanan")
+    .textContent = skorKeamanan;
+
+}
+
+/* =========================
+   ETIKA DIGITAL
+========================= */
+
+function etika(aksi){
+
+    const chat =
+    document.getElementById("chatBox");
+
+    let div =
+    document.createElement("div");
+
+    div.className =
+    "p-4 rounded-2xl mb-4 text-white";
+
+    if(aksi === "menghargai"){
+
+        div.classList.add(
+            "bg-green-500/20",
+            "border",
+            "border-green-500/30"
+        );
+
+        div.innerHTML =
+        "✅ Kamu menghargai hak cipta karya orang lain.";
+
+        skorEtika += 20;
+
+    }
+
+    else if(aksi === "plagiat"){
+
+        div.classList.add(
+            "bg-red-500/20",
+            "border",
+            "border-red-500/30"
+        );
+
+        div.innerHTML =
+        "❌ Plagiarisme melanggar etika digital.";
+
+        skorEtika -= 20;
+
+    }
+
+    else if(aksi === "sopan"){
+
+        div.classList.add(
+            "bg-green-500/20",
+            "border",
+            "border-green-500/30"
+        );
+
+        div.innerHTML =
+        "✅ Komunikasi sopan menciptakan lingkungan sehat.";
+
+        skorEtika += 15;
+
+    }
+
+    else if(aksi === "bully"){
+
+        div.classList.add(
+            "bg-red-500/20",
+            "border",
+            "border-red-500/30"
+        );
+
+        div.innerHTML =
+        "❌ Cyberbullying dapat merugikan orang lain.";
+
+        skorEtika -= 25;
+
+    }
+
+    else if(aksi === "hoaks"){
+
+        div.classList.add(
+            "bg-green-500/20",
+            "border",
+            "border-green-500/30"
+        );
+
+        div.innerHTML =
+        "✅ Mengecek fakta membantu mencegah hoaks.";
+
+        skorEtika += 15;
+
+    }
+
+    else if(aksi === "sharehoaks"){
+
+        div.classList.add(
+            "bg-red-500/20",
+            "border",
+            "border-red-500/30"
+        );
+
+        div.innerHTML =
+        "❌ Menyebarkan hoaks merugikan banyak orang.";
+
+        skorEtika -= 20;
+
+    }
+
+    chat.appendChild(div);
+
+    chat.scrollTop = chat.scrollHeight;
+
+    document.getElementById("scoreEtika")
+    .textContent = skorEtika;
+
+}
+
+/* =========================
+   QUIZ
+========================= */
+
+function jawab(benar){
+
+    const output =
+    document.getElementById("quizOutput");
+
+    if(benar){
+
+        skorQuiz += 10;
+
+        output.textContent =
+        "✅ Jawaban benar!\n\n🏆 Skor Quiz: " + skorQuiz;
+
+    }else{
+
+        output.textContent =
+        "❌ Jawaban kurang tepat.\n\n🏆 Skor Quiz: " + skorQuiz;
+
+    }
+
+}
+
+/* =========================
+   JEJAK DIGITAL
+========================= */
+
+function jejak(aktivitas){
+
+    const output =
+    document.getElementById("jejakOutput");
+
+    if(aktivitas === "foto"){
+
+        output.textContent =
+        "📸 Foto yang diupload bisa tersimpan lama di internet.";
+
+    }
+
+    else if(aktivitas === "komentar"){
+
+        output.textContent =
+        "💬 Komentar online dapat mempengaruhi reputasi digital.";
+
+    }
+
+    else if(aktivitas === "email"){
+
+        output.textContent =
+        "📧 Email yang didaftarkan menjadi bagian jejak digital.";
+
+    }
+
+    else if(aktivitas === "lokasi"){
+
+        output.textContent =
+        "📍 Membagikan lokasi terus-menerus dapat berisiko pada privasi.";
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>

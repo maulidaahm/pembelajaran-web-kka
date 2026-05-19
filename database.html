@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Materi SQL - Kelas XII</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap');
+
+body{
+    font-family:'Plus Jakarta Sans',sans-serif;
+    background:#f8fafc;
+    color:#1e293b;
+}
+
+.glass{
+    background:rgba(255,255,255,0.7);
+    backdrop-filter:blur(12px);
+    border:1px solid rgba(255,255,255,0.4);
+    box-shadow:0 8px 30px rgba(0,0,0,0.05);
+}
+
+.hero{
+    background:linear-gradient(135deg,#0891b2,#2563eb,#4f46e5);
+}
+
+.code-box{
+    background:#0f172a;
+    color:#e2e8f0;
+    border-radius:24px;
+    overflow:hidden;
+}
+
+.code-header{
+    background:#1e293b;
+}
+
+.section-card{
+    transition:0.3s;
+}
+
+.section-card:hover{
+    transform:translateY(-6px);
+}
+
+pre{
+    overflow-x:auto;
+}
+
+/* SCROLL SIDEBAR */
+.sidebar-scroll{
+    max-height:calc(100vh - 40px);
+    overflow-y:auto;
+    padding-right:4px;
+}
+
+.sidebar-scroll::-webkit-scrollbar{
+    width:8px;
+}
+
+.sidebar-scroll::-webkit-scrollbar-track{
+    background:#e2e8f0;
+    border-radius:999px;
+}
+
+.sidebar-scroll::-webkit-scrollbar-thumb{
+    background:linear-gradient(to bottom,#06b6d4,#2563eb);
+    border-radius:999px;
+}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+    main{
+        margin-left:0 !important;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<nav class="fixed left-5 top-5 z-40 hidden lg:block">
+
+<div class="sidebar-scroll">
+
+  <!-- Tombol Kembali -->
+  <a href="#"
+  onclick="event.preventDefault(); loadPage('kelas_xii.html','kelas-xii');"
+  class="group relative inline-flex items-center gap-3 px-6 py-4 rounded-2xl
+  bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600
+  text-white font-semibold shadow-lg shadow-blue-200
+  hover:shadow-2xl hover:scale-105 active:scale-95
+  transition duration-300 overflow-hidden mb-4 w-full">
+
+    <!-- Glow Effect -->
+    <div class="absolute inset-0 bg-white/20 translate-x-[-100%] group-hover:translate-x-[100%] transition duration-700"></div>
+
+    <!-- Icon -->
+    <div class="relative z-10 w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center backdrop-blur-md flex-shrink-0">
+      ⬅
+    </div>
+
+    <!-- Text -->
+    <div class="relative z-10 flex flex-col leading-tight">
+      <span class="text-sm text-blue-100">Kembali ke</span>
+      <span class="font-bold">Kelas XII</span>
+    </div>
+
+  </a>
+
+  <!-- MENU -->
+  <div class="flex flex-col gap-3 bg-white p-4 rounded-3xl shadow-xl border border-gray-100 w-[260px]">
+
+    <a href="#pengertian" class="px-5 py-4 rounded-2xl bg-gray-50 hover:bg-cyan-50 hover:text-cyan-600 font-semibold transition">
+    📖 Pendahuluan
+    </a>
+
+    <a href="#jenis" class="px-5 py-4 rounded-2xl bg-gray-50 hover:bg-cyan-50 hover:text-cyan-600 font-semibold transition">
+    📚 Jenis SQL
+    </a>
+
+    <a href="#database" class="px-5 py-4 rounded-2xl bg-gray-50 hover:bg-cyan-50 hover:text-cyan-600 font-semibold transition">
+    🛢 Database
+    </a>
+
+    <a href="#table" class="px-5 py-4 rounded-2xl bg-gray-50 hover:bg-cyan-50 hover:text-cyan-600 font-semibold transition">
+    📋 Table
+    </a>
+
+    <a href="#insert" class="px-5 py-4 rounded-2xl bg-gray-50 hover:bg-cyan-50 hover:text-cyan-600 font-semibold transition">
+    ➕ INSERT
+    </a>
+
+    <a href="#update" class="px-5 py-4 rounded-2xl bg-gray-50 hover:bg-cyan-50 hover:text-cyan-600 font-semibold transition">
+    📝 UPDATE
+    </a>
+
+    <a href="#delete" class="px-5 py-4 rounded-2xl bg-gray-50 hover:bg-cyan-50 hover:text-cyan-600 font-semibold transition">
+    ❌ DELETE
+    </a>
+
+    <a href="#select" class="px-5 py-4 rounded-2xl bg-gray-50 hover:bg-cyan-50 hover:text-cyan-600 font-semibold transition">
+    🔍 SELECT
+    </a>
+
+    <!-- TOMBOL SIMULATOR -->
+    <a href="#simulator"
+    onclick="loadPage('simulatordb.html','simulator'); return false;"
+    class="bg-gradient-to-r from-cyan-600 to-blue-600 text-white
+    px-5 py-4 rounded-2xl font-bold text-center
+    hover:scale-105 transition shadow-lg">
+
+    🛢 Mulai Simulator
+
+    </a>
+
+  </div>
+
+</div>
+
+</nav>
+
+<!-- HERO -->
+<header class="hero text-white py-24 px-6 text-center relative overflow-hidden">
+
+    <div class="absolute inset-0 opacity-10">
+        <svg width="100%" height="100%">
+            <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                <path d="M 40 0 L 0 0 0 40"
+                fill="none"
+                stroke="white"
+                stroke-width="1"/>
+            </pattern>
+            <rect width="100%" height="100%" fill="url(#grid)"/>
+        </svg>
+    </div>
+
+    <div class="relative z-10">
+        <h1 class="text-5xl md:text-7xl font-extrabold mb-4">
+            🛢 DASAR-DASAR SQL
+        </h1>
+
+        <p class="text-xl text-cyan-100">
+            Materi Informatika Kelas XII
+        </p>
+    </div>
+
+</header>
+
+<!-- MAIN -->
+<main class="max-w-6xl mx-auto px-6 py-12 lg:ml-[320px]">
+
+<!-- TUJUAN -->
+<section class="mb-16">
+
+<div class="glass p-10 rounded-[2.5rem] border-l-[10px] border-cyan-600">
+
+<h2 class="text-3xl font-bold mb-5 text-cyan-700">
+🎯 Tujuan Pembelajaran
+</h2>
+
+<p class="text-lg leading-relaxed text-gray-700 text-justify">
+Peserta didik mampu memahami dasar-dasar SQL, mengenal jenis perintah SQL,
+membuat database dan tabel, serta melakukan manipulasi data menggunakan
+INSERT, UPDATE, DELETE, dan SELECT.
+</p>
+
+</div>
+</section>
+
+<!-- PENDAHULUAN -->
+<section id="pengertian" class="mb-24">
+
+<div class="grid md:grid-cols-2 gap-10 items-center">
+
+<div>
+
+<h2 class="text-4xl font-bold mb-6">
+📖 Pendahuluan SQL
+</h2>
+
+<p class="text-gray-600 text-lg leading-relaxed text-justify mb-6">
+SQL merupakan singkatan dari Structured Query Language.
+SQL digunakan untuk mengakses dan mengelola database.
+Bahasa ini pertama kali dikembangkan oleh IBM dan menjadi standar
+internasional untuk pengolahan database.
+</p>
+
+<div class="grid grid-cols-3 gap-4">
+
+<div class="bg-cyan-100 p-4 rounded-2xl text-center font-bold text-cyan-700">
+SQL
+</div>
+
+<div class="bg-blue-100 p-4 rounded-2xl text-center font-bold text-blue-700">
+DATABASE
+</div>
+
+<div class="bg-indigo-100 p-4 rounded-2xl text-center font-bold text-indigo-700">
+QUERY
+</div>
+
+</div>
+
+</div>
+
+<div class="bg-white p-4 rounded-[2rem] shadow-xl rotate-2">
+<img src="https://img.freepik.com/free-vector/database-storage-concept-illustration_114360-4573.jpg"
+class="rounded-[1.5rem]">
+</div>
+
+</div>
+
+</section>
+
+<!-- JENIS SQL -->
+<section id="jenis" class="mb-24">
+
+<h2 class="text-4xl font-bold mb-12 text-center">
+📚 Jenis-Jenis Perintah SQL
+</h2>
+
+<div class="grid md:grid-cols-3 gap-8">
+
+<div class="glass p-8 rounded-3xl border-t-4 border-cyan-500 section-card">
+
+<h3 class="text-2xl font-bold mb-5 text-cyan-700">
+🗂 DDL
+</h3>
+
+<p class="text-gray-600 mb-5">
+Data Definition Language digunakan untuk membuat dan mengubah struktur database.
+</p>
+
+<ul class="space-y-3">
+<li class="bg-cyan-50 p-3 rounded-xl">CREATE</li>
+<li class="bg-cyan-50 p-3 rounded-xl">ALTER</li>
+<li class="bg-cyan-50 p-3 rounded-xl">RENAME</li>
+<li class="bg-cyan-50 p-3 rounded-xl">DROP</li>
+</ul>
+
+</div>
+
+<div class="glass p-8 rounded-3xl border-t-4 border-blue-500 section-card">
+
+<h3 class="text-2xl font-bold mb-5 text-blue-700">
+✏ DML
+</h3>
+
+<p class="text-gray-600 mb-5">
+Data Manipulation Language digunakan untuk mengolah data pada tabel.
+</p>
+
+<ul class="space-y-3">
+<li class="bg-blue-50 p-3 rounded-xl">SELECT</li>
+<li class="bg-blue-50 p-3 rounded-xl">INSERT</li>
+<li class="bg-blue-50 p-3 rounded-xl">UPDATE</li>
+<li class="bg-blue-50 p-3 rounded-xl">DELETE</li>
+</ul>
+
+</div>
+
+<div class="glass p-8 rounded-3xl border-t-4 border-indigo-500 section-card">
+
+<h3 class="text-2xl font-bold mb-5 text-indigo-700">
+🔐 DCL
+</h3>
+
+<p class="text-gray-600 mb-5">
+Data Control Language digunakan untuk mengatur hak akses user.
+</p>
+
+<ul class="space-y-3">
+<li class="bg-indigo-50 p-3 rounded-xl">GRANT</li>
+<li class="bg-indigo-50 p-3 rounded-xl">REVOKE</li>
+</ul>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- DATABASE -->
+<section id="database" class="mb-24">
+
+<div class="glass p-10 rounded-[3rem]">
+
+<h2 class="text-3xl font-bold mb-8 text-cyan-700">
+🛢 Membuat Database
+</h2>
+
+<p class="text-gray-600 mb-6 text-lg">
+Sintaks SQL untuk membuat database:
+</p>
+
+<div class="code-box shadow-2xl">
+
+<div class="code-header px-6 py-4 flex gap-2">
+<div class="w-3 h-3 rounded-full bg-red-400"></div>
+<div class="w-3 h-3 rounded-full bg-yellow-400"></div>
+<div class="w-3 h-3 rounded-full bg-green-400"></div>
+</div>
+
+<pre class="p-8 text-sm">
+CREATE DATABASE penjualan;
+</pre>
+
+</div>
+
+<div class="mt-8 grid md:grid-cols-2 gap-6">
+
+<div class="bg-cyan-50 p-6 rounded-2xl">
+<h3 class="font-bold mb-3 text-cyan-700">📌 Menampilkan Database</h3>
+
+<pre class="text-sm">
+SHOW DATABASES;
+</pre>
+</div>
+
+<div class="bg-blue-50 p-6 rounded-2xl">
+<h3 class="font-bold mb-3 text-blue-700">📌 Membuka Database</h3>
+
+<pre class="text-sm">
+USE penjualan;
+</pre>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- TABLE -->
+<section id="table" class="mb-24">
+
+<div class="glass p-10 rounded-[3rem]">
+
+<h2 class="text-3xl font-bold mb-8 text-blue-700">
+📋 Membuat Table
+</h2>
+
+<div class="code-box">
+
+<div class="code-header px-6 py-4 flex gap-2">
+<div class="w-3 h-3 rounded-full bg-red-400"></div>
+<div class="w-3 h-3 rounded-full bg-yellow-400"></div>
+<div class="w-3 h-3 rounded-full bg-green-400"></div>
+</div>
+
+<pre class="p-8 text-sm">
+CREATE TABLE pelanggan (
+id_pelanggan varchar(5) NOT NULL,
+nm_pelanggan varchar(30) NOT NULL,
+alamat text,
+telepon varchar(20),
+email varchar(50),
+PRIMARY KEY(id_pelanggan)
+);
+</pre>
+
+</div>
+
+<div class="mt-8 bg-blue-50 p-6 rounded-2xl">
+
+<h3 class="font-bold mb-4 text-blue-700">
+📌 Melihat Struktur Tabel
+</h3>
+
+<pre class="text-sm">
+DESC pelanggan;
+</pre>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- INSERT -->
+<section id="insert" class="mb-24">
+
+<div class="glass p-10 rounded-[3rem]">
+
+<h2 class="text-3xl font-bold mb-8 text-green-700">
+➕ INSERT DATA
+</h2>
+
+<div class="code-box">
+
+<div class="code-header px-6 py-4 flex gap-2">
+<div class="w-3 h-3 rounded-full bg-red-400"></div>
+<div class="w-3 h-3 rounded-full bg-yellow-400"></div>
+<div class="w-3 h-3 rounded-full bg-green-400"></div>
+</div>
+
+<pre class="p-8 text-sm">
+INSERT INTO pelanggan VALUES (
+'P0001',
+'Achmad Solichin',
+'Jakarta Selatan',
+'0217327762',
+'achmatim@gmail.com'
+);
+</pre>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- UPDATE -->
+<section id="update" class="mb-24">
+
+<div class="glass p-10 rounded-[3rem]">
+
+<h2 class="text-3xl font-bold mb-8 text-yellow-700">
+📝 UPDATE DATA
+</h2>
+
+<div class="code-box">
+
+<div class="code-header px-6 py-4 flex gap-2">
+<div class="w-3 h-3 rounded-full bg-red-400"></div>
+<div class="w-3 h-3 rounded-full bg-yellow-400"></div>
+<div class="w-3 h-3 rounded-full bg-green-400"></div>
+</div>
+
+<pre class="p-8 text-sm">
+UPDATE pelanggan
+SET alamat='Tangerang'
+WHERE id_pelanggan='P0001';
+</pre>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- DELETE -->
+<section id="delete" class="mb-24">
+
+<div class="glass p-10 rounded-[3rem]">
+
+<h2 class="text-3xl font-bold mb-8 text-red-700">
+❌ DELETE DATA
+</h2>
+
+<div class="code-box">
+
+<div class="code-header px-6 py-4 flex gap-2">
+<div class="w-3 h-3 rounded-full bg-red-400"></div>
+<div class="w-3 h-3 rounded-full bg-yellow-400"></div>
+<div class="w-3 h-3 rounded-full bg-green-400"></div>
+</div>
+
+<pre class="p-8 text-sm">
+DELETE FROM pelanggan
+WHERE id_pelanggan='P0005';
+</pre>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- SELECT -->
+<section id="select" class="mb-24">
+
+<div class="glass p-10 rounded-[3rem]">
+
+<h2 class="text-3xl font-bold mb-8 text-indigo-700">
+🔍 SELECT DATA
+</h2>
+
+<div class="code-box">
+
+<div class="code-header px-6 py-4 flex gap-2">
+<div class="w-3 h-3 rounded-full bg-red-400"></div>
+<div class="w-3 h-3 rounded-full bg-yellow-400"></div>
+<div class="w-3 h-3 rounded-full bg-green-400"></div>
+</div>
+
+<pre class="p-8 text-sm">
+SELECT * FROM pelanggan;
+</pre>
+
+</div>
+
+<div class="mt-8 grid md:grid-cols-2 gap-6">
+
+<div class="bg-indigo-50 p-6 rounded-2xl">
+
+<h3 class="font-bold mb-3 text-indigo-700">
+📌 ORDER BY
+</h3>
+
+<pre class="text-sm">
+SELECT id_pelanggan, nm_pelanggan
+FROM pelanggan
+ORDER BY nm_pelanggan;
+</pre>
+
+</div>
+
+<div class="bg-purple-50 p-6 rounded-2xl">
+
+<h3 class="font-bold mb-3 text-purple-700">
+📌 LIMIT
+</h3>
+
+<pre class="text-sm">
+SELECT id_pelanggan, nm_pelanggan
+FROM pelanggan
+ORDER BY nm_pelanggan
+LIMIT 0,3;
+</pre>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- PENUTUP -->
+<div class="text-center py-20 bg-gradient-to-r from-cyan-600 to-blue-700 rounded-[3rem] text-white shadow-2xl">
+
+<h2 class="text-4xl font-bold mb-6">
+🎯 Selamat Belajar SQL
+</h2>
+
+<p class="text-cyan-100 max-w-2xl mx-auto mb-10 text-lg">
+SQL membantu kita mengelola database dengan mudah mulai dari membuat tabel,
+menambah data, mengubah data, hingga menampilkan informasi.
+</p>
+
+<!-- TOMBOL SIMULATOR -->
+<a href="#simulator"
+onclick="event.preventDefault(); loadPage('simulatordb.html','simulator');"
+class="inline-block bg-white text-blue-700 px-10 py-5 rounded-2xl
+font-bold text-lg hover:scale-105 transition shadow-xl mb-5">
+
+🛢 Mulai Simulator
+
+</a>
+
+<br>
+
+<a href="#pengertian"
+class="inline-block bg-cyan-500 text-white px-10 py-5 rounded-2xl font-bold text-lg hover:scale-105 transition">
+⬆ Kembali ke Atas
+</a>
+
+</div>
+
+</main>
+
+</body>
+</html>

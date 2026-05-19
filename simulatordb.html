@@ -1,0 +1,1396 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+  <title>Simulator Database & SQL</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    :root{
+      --primary:#2563eb;
+      --primary2:#7c3aed;
+      --bg:#f4f7fb;
+      --card:#ffffff;
+      --text:#111827;
+      --soft:#6b7280;
+      --border:#dbe4f0;
+      --success:#16a34a;
+      --danger:#dc2626;
+      --warning:#f59e0b;
+    }
+
+    body{
+      font-family:'Poppins',sans-serif;
+      background:
+      radial-gradient(circle at top left,#dbeafe 0%,transparent 30%),
+      radial-gradient(circle at bottom right,#ede9fe 0%,transparent 35%),
+      var(--bg);
+
+      min-height:100vh;
+      padding:30px;
+      color:var(--text);
+    }
+
+    .wrapper{
+      max-width:1450px;
+      margin:auto;
+    }
+
+    .topbar{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:15px;
+      flex-wrap:wrap;
+      margin-bottom:25px;
+    }
+
+    .mode-switch{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+
+    .mode-btn{
+      border:none;
+      cursor:pointer;
+      padding:12px 18px;
+      border-radius:16px;
+      font-weight:600;
+      transition:0.3s;
+      font-family:'Poppins',sans-serif;
+    }
+
+    .mode-btn.active{
+      background:linear-gradient(135deg,#2563eb,#7c3aed);
+      color:white;
+      box-shadow:0 10px 25px rgba(37,99,235,0.25);
+    }
+
+    .mode-btn:not(.active){
+      background:white;
+      border:1px solid #dbe4f0;
+      color:#334155;
+    }
+
+    .hero{
+      text-align:center;
+      margin-bottom:30px;
+    }
+
+    .hero h1{
+      font-size:52px;
+      font-weight:700;
+      background:linear-gradient(90deg,#2563eb,#7c3aed);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      margin-bottom:10px;
+    }
+
+    .hero p{
+      color:var(--soft);
+      font-size:18px;
+    }
+
+    .layout{
+      display:grid;
+      grid-template-columns:1fr 380px;
+      gap:24px;
+    }
+
+    .card{
+      background:white;
+      border-radius:24px;
+      overflow:hidden;
+      box-shadow:
+      0 10px 30px rgba(0,0,0,0.08);
+    }
+
+    .card-header{
+      padding:25px;
+      border-bottom:1px solid #edf2f7;
+      background:linear-gradient(135deg,#ffffff,#f8fbff);
+    }
+
+    .card-header h2{
+      font-size:28px;
+      margin-bottom:6px;
+    }
+
+    .card-header p{
+      color:var(--soft);
+      font-size:14px;
+    }
+
+    .card-body{
+      padding:25px;
+    }
+
+    .editor-top{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-bottom:14px;
+    }
+
+    .badge{
+      background:#dbeafe;
+      color:#1d4ed8;
+      padding:8px 14px;
+      border-radius:999px;
+      font-size:13px;
+      font-weight:600;
+    }
+
+    textarea{
+      width:100%;
+      min-height:260px;
+      resize:vertical;
+      border:none;
+      outline:none;
+      border-radius:20px;
+      background:#0f172a;
+      color:#e2e8f0;
+      padding:24px;
+      font-size:15px;
+      line-height:1.8;
+      font-family:Consolas, monospace;
+      box-shadow:inset 0 0 0 2px #1e293b;
+    }
+
+    textarea:focus{
+      box-shadow:
+      inset 0 0 0 2px #3b82f6,
+      0 0 0 5px rgba(37,99,235,0.08);
+    }
+
+    .actions{
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+      margin-top:20px;
+    }
+
+    .btn{
+      border:none;
+      cursor:pointer;
+      transition:0.3s;
+      padding:14px 24px;
+      border-radius:16px;
+      font-weight:600;
+      font-family:'Poppins',sans-serif;
+      font-size:15px;
+    }
+
+    .btn:hover{
+      transform:translateY(-2px);
+    }
+
+    .btn-run{
+      background:linear-gradient(135deg,#2563eb,#1d4ed8);
+      color:white;
+    }
+
+    .btn-reset{
+      background:#eef2ff;
+      color:#4338ca;
+    }
+
+    .btn-clear{
+      background:#fee2e2;
+      color:#b91c1c;
+    }
+
+    .btn-task{
+      background:#fef3c7;
+      color:#92400e;
+    }
+
+    .message{
+      margin-top:20px;
+      padding:16px;
+      border-radius:16px;
+      font-size:15px;
+      display:none;
+      line-height:1.6;
+    }
+
+    .success{
+      display:block;
+      background:#dcfce7;
+      color:#166534;
+      border:1px solid #bbf7d0;
+    }
+
+    .error{
+      display:block;
+      background:#fee2e2;
+      color:#991b1b;
+      border:1px solid #fecaca;
+    }
+
+    .warning{
+      display:block;
+      background:#fef3c7;
+      color:#92400e;
+      border:1px solid #fde68a;
+    }
+
+    .result-wrapper{
+      overflow:auto;
+      border-radius:20px;
+      margin-top:20px;
+      border:1px solid var(--border);
+    }
+
+    table{
+      width:100%;
+      border-collapse:collapse;
+      min-width:700px;
+    }
+
+    th{
+      background:linear-gradient(135deg,#2563eb,#1d4ed8);
+      color:white;
+      padding:16px;
+      text-align:left;
+      font-size:14px;
+    }
+
+    td{
+      padding:16px;
+      border-bottom:1px solid #edf2f7;
+      font-size:15px;
+    }
+
+    tr:hover td{
+      background:#f8fbff;
+    }
+
+    .sidebar{
+      display:flex;
+      flex-direction:column;
+      gap:24px;
+    }
+
+    .mini-card{
+      background:white;
+      border-radius:24px;
+      padding:24px;
+      box-shadow:
+      0 10px 30px rgba(0,0,0,0.08);
+    }
+
+    .mini-card h3{
+      margin-bottom:16px;
+      font-size:22px;
+    }
+
+    .stats{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:14px;
+    }
+
+    .stat{
+      background:#f8fafc;
+      border:1px solid #e2e8f0;
+      padding:18px;
+      border-radius:18px;
+    }
+
+    .stat small{
+      display:block;
+      color:var(--soft);
+      margin-bottom:8px;
+    }
+
+    .stat span{
+      font-size:30px;
+      font-weight:700;
+      color:#2563eb;
+    }
+
+    .example{
+      width:100%;
+      text-align:left;
+      border:none;
+      background:#f8fafc;
+      border:1px solid #e2e8f0;
+      border-radius:16px;
+      padding:15px;
+      cursor:pointer;
+      transition:0.3s;
+      margin-bottom:12px;
+      font-family:'Poppins',sans-serif;
+    }
+
+    .example:hover{
+      background:#eff6ff;
+      border-color:#93c5fd;
+      transform:translateX(3px);
+    }
+
+    .chips{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+    }
+
+    .chip{
+      padding:8px 14px;
+      border-radius:999px;
+      font-size:13px;
+      font-weight:600;
+    }
+
+    .select{
+      background:#dbeafe;
+      color:#1d4ed8;
+    }
+
+    .insert{
+      background:#dcfce7;
+      color:#166534;
+    }
+
+    .update{
+      background:#fef3c7;
+      color:#92400e;
+    }
+
+    .delete{
+      background:#fee2e2;
+      color:#991b1b;
+    }
+
+    .create{
+      background:#ede9fe;
+      color:#5b21b6;
+    }
+
+    .tips{
+      background:linear-gradient(135deg,#eff6ff,#eef2ff);
+      padding:18px;
+      border-radius:18px;
+      line-height:1.8;
+      border:1px solid #c7d2fe;
+      color:#1e3a8a;
+      font-size:14px;
+    }
+
+    .task-box{
+      background:linear-gradient(135deg,#fff7ed,#fffbeb);
+      border:2px solid #fed7aa;
+      border-radius:22px;
+      padding:24px;
+      margin-bottom:24px;
+    }
+
+    .task-title{
+      font-size:24px;
+      font-weight:700;
+      color:#9a3412;
+      margin-bottom:12px;
+    }
+
+    .task-box ol{
+      padding-left:22px;
+      line-height:1.9;
+      color:#7c2d12;
+    }
+
+    .task-note{
+      margin-top:18px;
+      background:white;
+      border-radius:16px;
+      padding:16px;
+      border:1px dashed #f59e0b;
+      color:#92400e;
+      line-height:1.7;
+    }
+
+    .footer{
+      margin-top:40px;
+      text-align:center;
+      color:#94a3b8;
+      font-size:14px;
+    }
+
+    .hidden{
+      display:none;
+    }
+
+    @media(max-width:1100px){
+
+      .layout{
+        grid-template-columns:1fr;
+      }
+
+    }
+
+    @media(max-width:768px){
+
+      body{
+        padding:18px;
+      }
+
+      .hero h1{
+        font-size:36px;
+      }
+
+      .stats{
+        grid-template-columns:1fr;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="wrapper">
+
+    <!-- TOPBAR -->
+    <div class="topbar">
+
+      <a href="#"
+      onclick="event.preventDefault(); 
+      if(typeof loadPage !== 'undefined'){
+         loadPage('database.html','kelas');
+      }else{
+         window.location.href='database.html';
+      }"
+      class="group relative inline-flex items-center gap-3 px-6 py-3 rounded-2xl
+      bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600
+      text-white font-semibold shadow-lg
+      hover:scale-105 transition duration-300 overflow-hidden"
+      style="text-decoration:none;">
+
+        <div style="
+        width:42px;
+        height:42px;
+        border-radius:14px;
+        background:rgba(255,255,255,0.2);
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        font-size:18px;
+        ">
+          ⬅
+        </div>
+
+        <div style="line-height:1.2;">
+          <div style="font-size:13px;color:#dbeafe;">
+            Kembali ke
+          </div>
+          <div style="font-weight:700;">
+            Materi 
+          </div>
+        </div>
+
+      </a>
+
+      <!-- MODE -->
+      <div class="mode-switch">
+
+        <button class="mode-btn active" id="btnBelajar"
+        onclick="setMode('belajar')">
+          📘 Mode Belajar
+        </button>
+
+        <button class="mode-btn" id="btnTugas"
+        onclick="setMode('tugas')">
+          📝 Mode Tugas
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- HERO -->
+    <div class="hero">
+
+      <h1>Simulator Database & SQL</h1>
+
+      <p>
+        Belajar SQL Interaktif Modern untuk Siswa
+      </p>
+
+    </div>
+
+    <div class="layout">
+
+      <!-- MAIN -->
+      <div class="card">
+
+        <div class="card-header">
+
+          <h2 id="editorTitle">SQL Editor</h2>
+
+          <p id="editorDesc">
+            Jalankan query SQL dan lihat hasilnya secara langsung.
+          </p>
+
+        </div>
+
+        <div class="card-body">
+
+          <!-- MODE TUGAS -->
+          <div id="taskSection" class="task-box hidden">
+
+            <div class="task-title">
+              📝 Tugas SQL Siswa
+            </div>
+
+            <ol>
+              <li>Tampilkan seluruh data dari tabel pelanggan.</li>
+
+              <li>Tambahkan 1 data pelanggan baru dengan ID bebas.</li>
+
+              <li>Ubah nama pelanggan dengan ID P0001 menjadi nama kalian sendiri.</li>
+
+              <li>Hapus data pelanggan dengan ID P0002.</li>
+
+              <li>Buat tabel baru bernama produk dengan kolom:
+                id_produk, nama_produk, harga.
+              </li>
+            </ol>
+
+            <div class="task-note">
+              <strong>Petunjuk Pengumpulan:</strong><br><br>
+
+              1. Kerjakan semua query sendiri pada editor kosong.<br>
+              2. Klik tombol <b>Run Query</b> untuk menjalankan query.<br>
+              3. Screenshot hasil query yang berhasil.<br>
+              4. Gabungkan screenshot tugas.<br>
+              5. Upload hasil ke Google Drive guru sesuai arahan guru.
+            </div>
+
+          </div>
+
+          <div class="editor-top">
+
+            <div>
+              <strong>Editor Query</strong>
+            </div>
+
+            <div class="badge">
+              Database : pelanggan
+            </div>
+
+          </div>
+
+<textarea id="queryInput">SELECT * FROM pelanggan;</textarea>
+
+          <div class="actions">
+
+            <button class="btn btn-run" onclick="runQuery()">
+              ▶ Run Query
+            </button>
+
+            <button class="btn btn-reset" onclick="resetDatabase()">
+              ⟳ Reset Database
+            </button>
+
+            <button class="btn btn-clear" onclick="clearEditor()">
+              ✖ Clear Editor
+            </button>
+
+            <button class="btn btn-task" onclick="showTaskGuide()">
+              📋 Petunjuk Tugas
+            </button>
+
+          </div>
+
+          <div id="message"></div>
+
+          <div style="margin-top:30px;">
+
+            <div class="editor-top">
+
+              <div>
+                <strong>Hasil Query</strong>
+              </div>
+
+              <div class="badge" id="rowInfo">
+                0 Rows
+              </div>
+
+            </div>
+
+            <div class="result-wrapper">
+              <div id="result"></div>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- SIDEBAR -->
+      <div class="sidebar">
+
+        <!-- STATS -->
+        <div class="mini-card">
+
+          <h3>Statistik</h3>
+
+          <div class="stats">
+
+            <div class="stat">
+              <small>Total Data</small>
+              <span id="totalData">0</span>
+            </div>
+
+            <div class="stat">
+              <small>Total Kolom</small>
+              <span id="totalColumns">4</span>
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- SUPPORTED -->
+        <div class="mini-card">
+
+          <h3>Perintah Didukung</h3>
+
+          <div class="chips">
+
+            <div class="chip select">SELECT</div>
+            <div class="chip insert">INSERT</div>
+            <div class="chip update">UPDATE</div>
+            <div class="chip delete">DELETE</div>
+            <div class="chip create">CREATE</div>
+
+          </div>
+
+        </div>
+
+        <!-- EXAMPLES -->
+        <div class="mini-card" id="exampleSection">
+
+          <h3>Contoh Query</h3>
+
+          <button class="example"
+          onclick="setQuery(`SELECT * FROM pelanggan;`)">
+            SELECT semua data
+          </button>
+
+          <button class="example"
+          onclick="setQuery(`INSERT INTO pelanggan (id, nama, alamat, email)
+VALUES ('P0004', 'Dewi', 'Surabaya', 'dewi@gmail.com');`)">
+            INSERT data baru
+          </button>
+
+          <button class="example"
+          onclick="setQuery(`UPDATE pelanggan
+SET nama='Andi Baru'
+WHERE id='P0001';`)">
+            UPDATE data
+          </button>
+
+          <button class="example"
+          onclick="setQuery(`DELETE FROM pelanggan
+WHERE id='P0002';`)">
+            DELETE data
+          </button>
+
+          <button class="example"
+          onclick="setQuery(`CREATE TABLE produk (
+id_produk VARCHAR(10),
+nama_produk VARCHAR(50),
+harga INT
+);`)">
+            CREATE TABLE
+          </button>
+
+        </div>
+
+        <!-- TIPS -->
+        <div class="mini-card">
+
+          <h3>Tips SQL</h3>
+
+          <div class="tips">
+
+            • Gunakan tanda petik satu untuk teks.<br><br>
+
+            • Query tidak sensitif huruf besar/kecil.<br><br>
+
+            • ID harus unik saat INSERT data baru.<br><br>
+
+            • CREATE TABLE akan membuat struktur tabel baru.<br><br>
+
+            • Pada mode tugas siswa harus mengetik query sendiri.<br><br>
+
+            • Screenshot hasil query lalu kumpulkan ke Drive guru.
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="footer">
+      Simulator SQL Interaktif • Database Pelanggan
+    </div>
+
+  </div>
+
+  <script>
+
+    let currentMode = 'belajar';
+
+    let database = {
+      pelanggan: {
+        columns: ['id', 'nama', 'alamat', 'email'],
+        data: [
+          {
+            id:'P0001',
+            nama:'Andi',
+            alamat:'Jakarta',
+            email:'andi@gmail.com'
+          },
+          {
+            id:'P0002',
+            nama:'Budi',
+            alamat:'Bandung',
+            email:'budi@yahoo.com'
+          },
+          {
+            id:'P0003',
+            nama:'Citra',
+            alamat:'Makassar',
+            email:'citra@gmail.com'
+          }
+        ]
+      }
+    };
+
+    const defaultDatabase =
+    JSON.parse(JSON.stringify(database));
+
+    function setMode(mode){
+
+      currentMode = mode;
+
+      const taskSection =
+      document.getElementById('taskSection');
+
+      const exampleSection =
+      document.getElementById('exampleSection');
+
+      const editor =
+      document.getElementById('queryInput');
+
+      const btnBelajar =
+      document.getElementById('btnBelajar');
+
+      const btnTugas =
+      document.getElementById('btnTugas');
+
+      if(mode === 'tugas'){
+
+        btnTugas.classList.add('active');
+        btnBelajar.classList.remove('active');
+
+        taskSection.classList.remove('hidden');
+
+        exampleSection.style.opacity = '0.4';
+        exampleSection.style.pointerEvents = 'none';
+
+        editor.value = '';
+
+        document.getElementById('editorTitle').textContent =
+        'SQL Editor - Mode Tugas';
+
+        document.getElementById('editorDesc').textContent =
+        'Siswa mengetik query sendiri lalu menjalankan dan screenshot hasilnya.';
+
+        showMessage(
+        '📝 Mode tugas aktif. Ketik query SQL sendiri kemudian jalankan dan screenshot hasilnya untuk dikumpulkan.',
+        'warning'
+        );
+
+      }
+
+      else{
+
+        btnBelajar.classList.add('active');
+        btnTugas.classList.remove('active');
+
+        taskSection.classList.add('hidden');
+
+        exampleSection.style.opacity = '1';
+        exampleSection.style.pointerEvents = 'auto';
+
+        editor.value = 'SELECT * FROM pelanggan;';
+
+        document.getElementById('editorTitle').textContent =
+        'SQL Editor';
+
+        document.getElementById('editorDesc').textContent =
+        'Jalankan query SQL dan lihat hasilnya secara langsung.';
+
+        showMessage(
+        '📘 Mode belajar aktif.',
+        'success'
+        );
+
+      }
+
+    }
+
+    function updateStats(){
+
+      const rows =
+      database.pelanggan.data.length;
+
+      document.getElementById('totalData').textContent =
+      rows;
+
+      document.getElementById('totalColumns').textContent =
+      database.pelanggan.columns.length;
+
+      document.getElementById('rowInfo').textContent =
+      rows + ' Rows';
+
+    }
+
+    function showMessage(text,type='success'){
+
+      const el =
+      document.getElementById('message');
+
+      el.className = `message ${type}`;
+      el.innerHTML = text;
+
+    }
+
+    function clearMessage(){
+
+      const el =
+      document.getElementById('message');
+
+      el.className = 'message';
+      el.innerHTML = '';
+
+    }
+
+    function clearEditor(){
+
+      document.getElementById('queryInput').value = '';
+
+    }
+
+    function setQuery(query){
+
+      if(currentMode === 'tugas'){
+
+        showMessage(
+        '⚠ Mode tugas aktif. Siswa harus mengetik query sendiri.',
+        'warning'
+        );
+
+        return;
+      }
+
+      document.getElementById('queryInput').value =
+      query;
+
+    }
+
+    function showTaskGuide(){
+
+      showMessage(
+      '📌 Kerjakan query sendiri → Run Query → Screenshot hasil → Upload ke Google Drive guru.',
+      'warning'
+      );
+
+    }
+
+    function resetDatabase(){
+
+      database =
+      JSON.parse(JSON.stringify(defaultDatabase));
+
+      renderTable(
+      database.pelanggan.data,
+      database.pelanggan.columns
+      );
+
+      showMessage(
+      '✅ Database berhasil di-reset.'
+      );
+
+    }
+
+    function escapeHTML(str){
+
+      return String(str)
+      .replace(/&/g,'&amp;')
+      .replace(/</g,'&lt;')
+      .replace(/>/g,'&gt;');
+
+    }
+
+    function renderTable(data,columns){
+
+      const result =
+      document.getElementById('result');
+
+      updateStats();
+
+      if(!data.length){
+
+        result.innerHTML = `
+        <div style="
+        padding:30px;
+        text-align:center;
+        color:#64748b;
+        ">
+          Tidak ada data.
+        </div>
+        `;
+
+        return;
+      }
+
+      let html = `
+      <table>
+        <thead>
+          <tr>
+      `;
+
+      columns.forEach(col=>{
+
+        html += `<th>${col.toUpperCase()}</th>`;
+
+      });
+
+      html += `
+          </tr>
+        </thead>
+        <tbody>
+      `;
+
+      data.forEach(row=>{
+
+        html += `<tr>`;
+
+        columns.forEach(col=>{
+
+          html += `
+          <td>
+            ${escapeHTML(row[col] || '')}
+          </td>
+          `;
+
+        });
+
+        html += `</tr>`;
+
+      });
+
+      html += `
+        </tbody>
+      </table>
+      `;
+
+      result.innerHTML = html;
+
+    }
+
+    function parseSelect(query){
+
+      const regex =
+      /^select\s+\*\s+from\s+(\w+)\s*;?$/i;
+
+      const match =
+      query.match(regex);
+
+      if(!match){
+
+        throw new Error(
+        'Format SELECT tidak valid.'
+        );
+
+      }
+
+      const tableName =
+      match[1];
+
+      if(!database[tableName]){
+
+        throw new Error(
+        'Tabel tidak ditemukan.'
+        );
+
+      }
+
+      renderTable(
+      database[tableName].data,
+      database[tableName].columns
+      );
+
+      showMessage(
+      `✅ Menampilkan ${database[tableName].data.length} data dari tabel ${tableName}.`
+      );
+
+    }
+
+    function parseInsert(query){
+
+      const regex =
+      /insert\s+into\s+(\w+)\s*\(([^)]+)\)\s*values\s*\(([^)]+)\)\s*;?$/i;
+
+      const match =
+      query.match(regex);
+
+      if(!match){
+
+        throw new Error(
+        'Format INSERT tidak valid.'
+        );
+
+      }
+
+      const tableName =
+      match[1];
+
+      if(!database[tableName]){
+
+        throw new Error(
+        'Tabel tidak ditemukan.'
+        );
+
+      }
+
+      const columns =
+      match[2]
+      .split(',')
+      .map(c=>c.trim());
+
+      const values =
+      match[3]
+      .split(/,(?=(?:[^']*'[^']*')*[^']*$)/)
+      .map(v=>v.trim().replace(/^'(.*)'$/,'$1'));
+
+      if(columns.length !== values.length){
+
+        throw new Error(
+        'Jumlah kolom dan value tidak sama.'
+        );
+
+      }
+
+      const newData = {};
+
+      columns.forEach((col,index)=>{
+
+        newData[col] = values[index];
+
+      });
+
+      database[tableName].data.push(newData);
+
+      renderTable(
+      database[tableName].data,
+      database[tableName].columns
+      );
+
+      showMessage(
+      '✅ 1 data berhasil ditambahkan.'
+      );
+
+    }
+
+    function parseUpdate(query){
+
+      const regex =
+      /update\s+(\w+)\s+set\s+(.+)\s+where\s+(\w+)\s*=\s*'([^']+)'\s*;?$/i;
+
+      const match =
+      query.match(regex);
+
+      if(!match){
+
+        throw new Error(
+        'Format UPDATE tidak valid.'
+        );
+
+      }
+
+      const tableName =
+      match[1];
+
+      const setPart =
+      match[2];
+
+      const whereColumn =
+      match[3];
+
+      const whereValue =
+      match[4];
+
+      if(!database[tableName]){
+
+        throw new Error(
+        'Tabel tidak ditemukan.'
+        );
+
+      }
+
+      const row =
+      database[tableName].data.find(
+      item => item[whereColumn] == whereValue
+      );
+
+      if(!row){
+
+        throw new Error(
+        'Data tidak ditemukan.'
+        );
+
+      }
+
+      const assignments =
+      setPart.split(',');
+
+      assignments.forEach(assign=>{
+
+        const parts =
+        assign.match(
+        /(\w+)\s*=\s*'([^']*)'/i
+        );
+
+        if(parts){
+
+          row[parts[1]] =
+          parts[2];
+
+        }
+
+      });
+
+      renderTable(
+      database[tableName].data,
+      database[tableName].columns
+      );
+
+      showMessage(
+      '✅ Data berhasil diperbarui.'
+      );
+
+    }
+
+    function parseDelete(query){
+
+      const regex =
+      /delete\s+from\s+(\w+)\s+where\s+(\w+)\s*=\s*'([^']+)'\s*;?$/i;
+
+      const match =
+      query.match(regex);
+
+      if(!match){
+
+        throw new Error(
+        'Format DELETE tidak valid.'
+        );
+
+      }
+
+      const tableName =
+      match[1];
+
+      const whereColumn =
+      match[2];
+
+      const whereValue =
+      match[3];
+
+      if(!database[tableName]){
+
+        throw new Error(
+        'Tabel tidak ditemukan.'
+        );
+
+      }
+
+      const index =
+      database[tableName].data.findIndex(
+      item => item[whereColumn] == whereValue
+      );
+
+      if(index === -1){
+
+        throw new Error(
+        'Data tidak ditemukan.'
+        );
+
+      }
+
+      database[tableName].data.splice(index,1);
+
+      renderTable(
+      database[tableName].data,
+      database[tableName].columns
+      );
+
+      showMessage(
+      '✅ Data berhasil dihapus.'
+      );
+
+    }
+
+    function parseCreate(query){
+
+      const regex =
+      /create\s+table\s+(\w+)\s*\(([\s\S]+)\)\s*;?$/i;
+
+      const match =
+      query.match(regex);
+
+      if(!match){
+
+        throw new Error(
+        'Format CREATE TABLE tidak valid.'
+        );
+
+      }
+
+      const tableName =
+      match[1];
+
+      const columnDefs =
+      match[2]
+      .split(',');
+
+      const columns = [];
+
+      columnDefs.forEach(def=>{
+
+        const parts =
+        def.trim().split(/\s+/);
+
+        columns.push(parts[0]);
+
+      });
+
+      database[tableName] = {
+        columns:columns,
+        data:[]
+      };
+
+      renderTable([],columns);
+
+      showMessage(
+      `✅ Tabel ${tableName} berhasil dibuat.`
+      );
+
+    }
+
+    function runQuery(){
+
+      clearMessage();
+
+      const query =
+      document.getElementById('queryInput')
+      .value
+      .trim();
+
+      try{
+
+        if(!query){
+
+          throw new Error(
+          'Query tidak boleh kosong.'
+          );
+
+        }
+
+        const normalized =
+        query.toLowerCase();
+
+        if(normalized.startsWith('select')){
+
+          parseSelect(query);
+
+        }
+
+        else if(normalized.startsWith('insert')){
+
+          parseInsert(query);
+
+        }
+
+        else if(normalized.startsWith('update')){
+
+          parseUpdate(query);
+
+        }
+
+        else if(normalized.startsWith('delete')){
+
+          parseDelete(query);
+
+        }
+
+        else if(normalized.startsWith('create table')){
+
+          parseCreate(query);
+
+        }
+
+        else{
+
+          throw new Error(
+          'Query tidak didukung.'
+          );
+
+        }
+
+      }
+
+      catch(error){
+
+        showMessage(
+        '❌ ' + error.message,
+        'error'
+        );
+
+      }
+
+    }
+
+    renderTable(
+    database.pelanggan.data,
+    database.pelanggan.columns
+    );
+
+  </script>
+
+</body>
+</html>
